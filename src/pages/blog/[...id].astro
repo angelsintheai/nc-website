@@ -1,0 +1,74 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Section from '../../components/Section.astro';
+import Badge from '../../components/Badge.astro';
+import Button from '../../components/Button.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { id: post.id.replace(/\.md$/, '') },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout title={`${post.data.title} - Neural Commander`}>
+
+  <article class="pt-32 sm:pt-40 pb-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto">
+
+      <!-- Header -->
+      <div class="mb-12">
+        <a href="/blog" class="text-nc-accent font-mono text-sm hover:text-nc-fg transition-colors mb-6 inline-block">
+          &larr; All posts
+        </a>
+        <p class="text-nc-fg-muted font-mono text-sm mb-4">
+          {post.data.date.toLocaleDateString('en-AU', { year: 'numeric', month: 'long', day: 'numeric' })}
+          &middot; {post.data.author}
+        </p>
+        <h1 class="font-display text-4xl sm:text-5xl text-nc-fg leading-[1.12] mb-6">
+          {post.data.title}
+        </h1>
+        <p class="text-lg text-nc-fg-dim leading-relaxed">{post.data.description}</p>
+        {post.data.tags.length > 0 && (
+          <div class="flex flex-wrap gap-2 mt-6">
+            {post.data.tags.map((tag: string) => (
+              <Badge variant="dim">{tag}</Badge>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <!-- Content -->
+      <div class="prose prose-invert max-w-none
+        prose-headings:font-display prose-headings:text-nc-fg
+        prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4
+        prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
+        prose-p:text-nc-fg-dim prose-p:leading-relaxed
+        prose-a:text-nc-accent prose-a:no-underline hover:prose-a:text-nc-fg
+        prose-strong:text-nc-fg
+        prose-code:text-nc-warm prose-code:font-mono prose-code:text-sm
+        prose-li:text-nc-fg-dim
+        prose-blockquote:border-nc-accent prose-blockquote:text-nc-fg-dim
+        prose-hr:border-nc-border
+      ">
+        <Content />
+      </div>
+
+      <!-- Footer -->
+      <div class="mt-16 pt-8 border-t border-nc-border flex flex-col sm:flex-row items-center justify-between gap-4">
+        <a href="/blog" class="text-nc-accent font-mono text-sm hover:text-nc-fg transition-colors">
+          &larr; All posts
+        </a>
+        <Button href="/waitlist" variant="secondary">Join Waitlist</Button>
+      </div>
+
+    </div>
+  </article>
+
+</Layout>

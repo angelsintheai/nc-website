@@ -1,0 +1,299 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const lastUpdated = 'February 28, 2026';
+---
+
+<Layout title="Terms of Service - Neural Commander">
+  <section class="pt-32 sm:pt-40 pb-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="font-display text-4xl sm:text-5xl text-nc-fg mb-4">Terms of Service</h1>
+      <p class="text-nc-fg-muted mb-12 font-mono text-sm">Last updated: {lastUpdated}</p>
+
+      <div class="space-y-8">
+
+        <div class="rounded-xl bg-nc-surface p-8 border border-nc-border">
+          <h2 class="font-display text-2xl text-nc-fg mb-4">1. Agreement to Terms</h2>
+          <p class="text-nc-fg-dim mb-4">
+            These Terms of Service ("Terms") constitute a legally binding agreement between you and
+            Artilect Ventures Pty Ltd (ABN pending) ("Artilect Ventures", "we", "us", "our") governing
+            your access to and use of the Neural Commander website, software, and services.
+          </p>
+          <p class="text-nc-fg-dim mb-4">
+            <strong class="text-nc-fg">Intellectual Property:</strong> Neural Commander intellectual property
+            is held by Artilect Ventures Pty Ltd.
+          </p>
+          <p class="text-nc-fg-dim">
+            By accessing our website or using our software, you agree to be bound by these Terms. If you
+            do not agree, do not use our services. These Terms are governed by the laws of New South Wales,
+            Australia and comply with Australian Consumer Law.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-nc-surface p-8 border border-nc-border">
+          <h2 class="font-display text-2xl text-nc-fg mb-4">2. Our Services</h2>
+          <p class="text-nc-fg-dim mb-4">Neural Commander provides:</p>
+          <ul class="list-disc list-inside text-nc-fg-dim space-y-2 mb-4">
+            <li><strong class="text-nc-fg">Self-Sovereign AI Infrastructure:</strong> Go daemon with persistent memory vault, session intelligence, and provider gateway</li>
+            <li><strong class="text-nc-fg">Commander Intelligence Suite:</strong> Six specialised commanders (Strategic, Relationships, Finances, Investments, Projects, Health)</li>
+            <li><strong class="text-nc-fg">Agent Interface:</strong> Telegram bot and CLI for remote control of your AI basestation</li>
+            <li><strong class="text-nc-fg">AI Coordination:</strong> Provider Gateway routing across local and cloud models using your own API keys (BYOK)</li>
+          </ul>
+          <div class="rounded-lg bg-nc-accent/10 p-4">
+            <p class="text-nc-accent font-semibold mb-2">Local-First Architecture</p>
+            <p class="text-nc-fg-dim text-sm">
+              Neural Commander runs entirely on your local machine. Your source code, vault data, and
+              session context never leave your computer. We do not have access to your data.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-nc-surface p-8 border border-nc-border">
+          <h2 class="font-display text-2xl text-nc-fg mb-4">3. Service Tiers</h2>
+
+          <h3 class="text-nc-fg font-medium mb-3">3.1 Community (Free)</h3>
+          <p class="text-nc-fg-dim mb-4">
+            Free forever tier with NC Core infrastructure, SC-Go CE, Provider Gateway (local models),
+            single persona agent, and Agent Interface (Telegram + CLI). Apache 2.0 licensed.
+          </p>
+
+          <h3 class="text-nc-fg font-medium mb-3">3.2 Pro (Paid)</h3>
+          <p class="text-nc-fg-dim mb-4">
+            Enhanced features including multi-entity vaults, cloud-accelerated analysis, multi-persona agents,
+            PII encryption gate, cross-device sync, and priority support.
+          </p>
+
+          <h3 class="text-nc-fg font-medium mb-3">3.3 Team/Enterprise</h3>
+          <p class="text-nc-fg-dim">
+            Multi-user features with team shared context (Layer 3 architecture), centralised vault management,
+            SSO, and dedicated support.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-nc-surface p-8 border border-nc-border">
+          <h2 class="font-display text-2xl text-nc-fg mb-4">4. Your Account</h2>
+
+          <h3 class="text-nc-fg font-medium mb-3">4.1 Account Creation</h3>
+          <p class="text-nc-fg-dim mb-4">
+            You must provide accurate information when creating an account. You are responsible for
+            maintaining the confidentiality of your account credentials.
+          </p>
+
+          <h3 class="text-nc-fg font-medium mb-3">4.2 Account Security</h3>
+          <p class="text-nc-fg-dim mb-4">
+            You are responsible for all activities under your account. Notify us immediately of any
+            unauthorized access at <a href="mailto:hello@neuralcommander.ai" class="text-nc-accent hover:text-nc-fg">hello@neuralcommander.ai</a>.
+          </p>
+
+          <h3 class="text-nc-fg font-medium mb-3">4.3 API Keys (BYOK)</h3>
+          <p class="text-nc-fg-dim">
+            Neural Commander uses a Bring Your Own Key (BYOK) model. You are responsible for:
+          </p>
+          <ul class="list-disc list-inside text-nc-fg-dim space-y-2 mt-2">
+            <li>Obtaining and managing your own API keys from AI providers</li>
+            <li>Securing your API keys on your local machine</li>
+            <li>Complying with the terms of service of your AI providers</li>
+            <li>All charges from AI providers for API usage</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-nc-surface p-8 border border-nc-border">
+          <h2 class="font-display text-2xl text-nc-fg mb-4">5. Acceptable Use</h2>
+          <p class="text-nc-fg-dim mb-4">You agree NOT to:</p>
+          <ul class="list-disc list-inside text-nc-fg-dim space-y-2">
+            <li>Reverse engineer, decompile, or disassemble the software (beyond Apache 2.0 rights)</li>
+            <li>Circumvent licensing or usage restrictions</li>
+            <li>Use the software for illegal purposes</li>
+            <li>Redistribute or resell the software without authorization</li>
+            <li>Introduce malware or malicious code</li>
+            <li>Attempt unauthorized access to our systems</li>
+            <li>Use automated systems to scrape or abuse our website</li>
+            <li>Impersonate others or provide false information</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-nc-surface p-8 border border-nc-border">
+          <h2 class="font-display text-2xl text-nc-fg mb-4">6. Pricing and Payment</h2>
+
+          <h3 class="text-nc-fg font-medium mb-3">6.1 Pricing</h3>
+          <p class="text-nc-fg-dim mb-4">
+            Current pricing is displayed on our <a href="/pricing" class="text-nc-accent hover:text-nc-fg">pricing page</a>.
+            Prices are in USD and may change with notice. Existing subscriptions are honored at their
+            contracted rate.
+          </p>
+
+          <h3 class="text-nc-fg font-medium mb-3">6.2 Payment Processing</h3>
+          <p class="text-nc-fg-dim mb-4">
+            Payments are processed securely by Stripe. We do not store your credit card details.
+          </p>
+
+          <h3 class="text-nc-fg font-medium mb-3">6.3 Founders' Rate</h3>
+          <p class="text-nc-fg-dim mb-4">
+            The Founders' Rate ($12/mo) is a limited offer for the first 100 paying users, providing
+            a permanently locked Pro price. This rate persists for as long as the subscription remains active.
+          </p>
+
+          <h3 class="text-nc-fg font-medium mb-3">6.4 Refunds</h3>
+          <p class="text-nc-fg-dim">
+            Monthly subscriptions may be cancelled at any time. Refunds for annual subscriptions are
+            prorated. Your rights under Australian Consumer Law are not affected.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-nc-surface p-8 border border-nc-border">
+          <h2 class="font-display text-2xl text-nc-fg mb-4">7. Intellectual Property</h2>
+
+          <h3 class="text-nc-fg font-medium mb-3">7.1 Our IP</h3>
+          <p class="text-nc-fg-dim mb-4">
+            Neural Commander software, website, documentation, and all related intellectual property
+            remain the property of Artilect Ventures Pty Ltd. You receive a license to use, not ownership.
+          </p>
+
+          <h3 class="text-nc-fg font-medium mb-3">7.2 Your IP</h3>
+          <p class="text-nc-fg-dim mb-4">
+            You retain all rights to your source code, projects, vault contents, and work product.
+            Neural Commander does not claim any rights to your data.
+          </p>
+
+          <h3 class="text-nc-fg font-medium mb-3">7.3 Feedback</h3>
+          <p class="text-nc-fg-dim">
+            If you provide feedback or suggestions, you grant us a non-exclusive, royalty-free license
+            to use and incorporate that feedback into our products.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-nc-surface p-8 border border-nc-border">
+          <h2 class="font-display text-2xl text-nc-fg mb-4">8. Warranties and Disclaimers</h2>
+
+          <h3 class="text-nc-fg font-medium mb-3">8.1 Service Delivery</h3>
+          <p class="text-nc-fg-dim mb-4">
+            We will provide our services with reasonable care and skill. The software will perform
+            substantially as described in our documentation.
+          </p>
+
+          <h3 class="text-nc-fg font-medium mb-3">8.2 No Guarantee of Results</h3>
+          <div class="rounded-lg bg-nc-warm/10 p-4 mb-4">
+            <p class="text-nc-fg-dim">
+              <strong class="text-nc-warm">Important:</strong> While Neural Commander helps improve
+              workflows, we do not guarantee specific outcomes. Results depend on many factors including
+              your projects, configuration, and how you use the software.
+            </p>
+          </div>
+
+          <h3 class="text-nc-fg font-medium mb-3">8.3 Third-Party Services</h3>
+          <p class="text-nc-fg-dim mb-4">
+            Neural Commander integrates with third-party AI providers. We are not responsible for their
+            availability, performance, or changes to their services.
+          </p>
+
+          <h3 class="text-nc-fg font-medium mb-3">8.4 Pre-Release Software</h3>
+          <p class="text-nc-fg-dim">
+            Pre-release versions are provided "as is" and may contain bugs or incomplete features.
+            Use pre-release software at your own risk.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-nc-surface p-8 border border-nc-border">
+          <h2 class="font-display text-2xl text-nc-fg mb-4">9. Limitation of Liability</h2>
+
+          <h3 class="text-nc-fg font-medium mb-3">9.1 Liability Cap</h3>
+          <p class="text-nc-fg-dim mb-4">
+            To the maximum extent permitted by law, our total liability is limited to the amount you
+            paid us in the 12 months preceding the claim.
+          </p>
+
+          <h3 class="text-nc-fg font-medium mb-3">9.2 Exclusions</h3>
+          <p class="text-nc-fg-dim mb-4">
+            We are not liable for indirect, incidental, special, consequential, or punitive damages,
+            including lost profits, data loss, or business interruption.
+          </p>
+
+          <h3 class="text-nc-fg font-medium mb-3">9.3 Consumer Protections</h3>
+          <div class="rounded-lg bg-nc-accent/10 p-4">
+            <p class="text-nc-fg-dim">
+              <strong class="text-nc-fg">Australian Consumer Law:</strong> Nothing in these Terms excludes
+              or limits consumer guarantees under Australian Consumer Law. If you are a consumer, you have
+              statutory rights that cannot be excluded.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-nc-surface p-8 border border-nc-border">
+          <h2 class="font-display text-2xl text-nc-fg mb-4">10. Termination</h2>
+
+          <h3 class="text-nc-fg font-medium mb-3">10.1 By You</h3>
+          <p class="text-nc-fg-dim mb-4">
+            You may cancel your subscription at any time. Monthly subscriptions end at the current
+            billing period. Annual subscriptions may be eligible for prorated refunds.
+          </p>
+
+          <h3 class="text-nc-fg font-medium mb-3">10.2 By Us</h3>
+          <p class="text-nc-fg-dim mb-4">We may suspend or terminate your access for:</p>
+          <ul class="list-disc list-inside text-nc-fg-dim space-y-2 mb-4">
+            <li>Violation of these Terms</li>
+            <li>Non-payment (30+ days overdue)</li>
+            <li>Fraudulent or illegal activity</li>
+            <li>At our discretion with 30 days notice</li>
+          </ul>
+
+          <h3 class="text-nc-fg font-medium mb-3">10.3 Effect of Termination</h3>
+          <p class="text-nc-fg-dim">
+            Upon termination, your license to use paid features ends. Your local data remains on your
+            machine. The Apache 2.0 Community Edition continues to function.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-nc-surface p-8 border border-nc-border">
+          <h2 class="font-display text-2xl text-nc-fg mb-4">11. Dispute Resolution</h2>
+          <p class="text-nc-fg-dim mb-4">If you have a dispute with us:</p>
+          <ol class="list-decimal list-inside text-nc-fg-dim space-y-2 mb-4">
+            <li><strong class="text-nc-fg">Contact Us:</strong> Email <a href="mailto:hello@neuralcommander.ai" class="text-nc-accent hover:text-nc-fg">hello@neuralcommander.ai</a></li>
+            <li><strong class="text-nc-fg">Formal Complaint:</strong> We will respond within 10 business days</li>
+            <li><strong class="text-nc-fg">Escalation:</strong> Unresolved complaints escalate to management</li>
+            <li><strong class="text-nc-fg">Mediation:</strong> External mediation before litigation</li>
+          </ol>
+          <p class="text-nc-fg-dim">
+            These Terms are governed by the laws of New South Wales, Australia. Courts of NSW have
+            exclusive jurisdiction.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-nc-surface p-8 border border-nc-border">
+          <h2 class="font-display text-2xl text-nc-fg mb-4">12. Changes to Terms</h2>
+          <p class="text-nc-fg-dim">
+            We may update these Terms periodically. Material changes will be notified via email or
+            website notice 30 days before taking effect. Continued use after changes constitutes
+            acceptance. If you disagree, you may cancel your subscription.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-nc-surface p-8 border border-nc-border">
+          <h2 class="font-display text-2xl text-nc-fg mb-4">13. General Provisions</h2>
+          <ul class="list-disc list-inside text-nc-fg-dim space-y-2">
+            <li><strong class="text-nc-fg">Entire Agreement:</strong> These Terms, our Privacy Policy, and any order forms constitute the complete agreement</li>
+            <li><strong class="text-nc-fg">Severability:</strong> If any provision is unenforceable, others remain in effect</li>
+            <li><strong class="text-nc-fg">No Waiver:</strong> Failure to enforce a right does not waive it</li>
+            <li><strong class="text-nc-fg">Assignment:</strong> You may not assign your rights without our consent</li>
+            <li><strong class="text-nc-fg">Force Majeure:</strong> Neither party liable for delays due to circumstances beyond reasonable control</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl bg-nc-surface p-8 border border-nc-accent/20">
+          <h2 class="font-display text-2xl text-nc-fg mb-4">14. Contact Us</h2>
+          <p class="text-nc-fg-dim mb-4">For questions about these Terms:</p>
+          <div class="space-y-2 text-nc-fg-dim">
+            <p><strong class="text-nc-fg">Email:</strong> <a href="mailto:hello@neuralcommander.ai" class="text-nc-accent hover:text-nc-fg">hello@neuralcommander.ai</a></p>
+            <p><strong class="text-nc-fg">Entity:</strong> Artilect Ventures Pty Ltd, Sydney, Australia</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-nc-border">
+        <p class="text-nc-fg-muted text-sm">
+          See also: <a href="/privacy" class="text-nc-accent hover:text-nc-fg">Privacy Policy</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

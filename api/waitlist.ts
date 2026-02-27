@@ -179,9 +179,9 @@ function getWaitlistEmail(name: string): string {
         <li>Your Community tier will be free forever</li>
       </ul>
 
-      <h3>Want Lifetime Pro?</h3>
-      <p>Foundation 100 members get lifetime Pro access for a one-time $97 payment. Only 100 spots available.</p>
-      <a href="https://neuralcommander.ai/foundation-100" class="button">Learn About Foundation 100</a>
+      <h3>Want to Lock in Founders' Rate?</h3>
+      <p>The first 100 paying users lock in Pro at $12/mo forever. The price never increases, even as we add features.</p>
+      <a href="https://neuralcommander.ai/pricing" class="button">See Pricing</a>
 
       <p>Thanks for believing in what we're building!</p>
       <p>— Bradley & the Neural Commander Team</p>
@@ -227,11 +227,11 @@ function getFoundation100Email(name: string): string {
         <li>✅ Founding member badge</li>
         <li>✅ Priority support forever</li>
         <li>✅ Vote on product roadmap</li>
-        <li>✅ Early access to v0.99 beta</li>
+        <li>✅ Early access to launch</li>
       </ul>
 
       <h3>What's Next?</h3>
-      <p>We'll reach out before beta launch (Q4 2025) with payment details and your exclusive access link. You'll be among the very first to use Neural Commander.</p>
+      <p>We'll reach out before launch (March 2026) with payment details and your exclusive access link. You'll be among the very first to use Neural Commander.</p>
 
       <p>Thank you for believing in liberation technology. You're helping us build the future of AI-assisted development.</p>
 

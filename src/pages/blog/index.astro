@@ -1,18 +1,67 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Section from '../../components/Section.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
+import Card from '../../components/Card.astro';
+import Badge from '../../components/Badge.astro';
+import Button from '../../components/Button.astro';
+
+const posts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
 <Layout title="Blog - Neural Commander">
-  <Section class="pt-32">
-    <SectionHeader
-      eyebrow="Blog"
-      title="Blog"
-      subtitle="Engineering insights, product updates, and perspectives on self-sovereign AI infrastructure. Coming soon."
-    />
-    <div class="text-center">
-      <a href="/" class="text-nc-accent hover:text-nc-accent-dim transition-colors">&larr; Back to home</a>
+
+  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto text-center">
+      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+        Blog
+      </h1>
+      <p class="text-lg text-nc-fg-dim max-w-2xl mx-auto leading-relaxed">
+        Engineering insights, product updates, and perspectives on self-sovereign AI infrastructure.
+      </p>
     </div>
+  </section>
+
+  <Section dark>
+    {posts.length > 0 ? (
+      <div class="max-w-3xl mx-auto space-y-6">
+        {posts.map((post) => (
+          <a href={`/blog/${post.id.replace(/\.md$/, '')}`} class="block group">
+            <Card hover>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="flex-1">
+                  <p class="text-nc-fg-muted font-mono text-xs mb-2">
+                    {post.data.date.toLocaleDateString('en-AU', { year: 'numeric', month: 'long', day: 'numeric' })}
+                  </p>
+                  <h2 class="text-nc-fg font-display text-xl group-hover:text-nc-accent transition-colors mb-2">
+                    {post.data.title}
+                  </h2>
+                  <p class="text-nc-fg-dim text-sm">{post.data.description}</p>
+                  {post.data.tags.length > 0 && (
+                    <div class="flex flex-wrap gap-2 mt-3">
+                      {post.data.tags.map((tag: string) => (
+                        <Badge variant="dim">{tag}</Badge>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <span class="text-nc-accent font-mono text-sm shrink-0">&rarr;</span>
+              </div>
+            </Card>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-nc-fg-dim text-lg mb-8">
+          First posts coming at launch. Subscribe to the waitlist for updates.
+        </p>
+        <Button href="/waitlist" variant="primary">Join Waitlist</Button>
+      </div>
+    )}
   </Section>
+
 </Layout>

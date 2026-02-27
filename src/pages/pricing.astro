@@ -1,306 +1,172 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-const foundation100 = {
-  name: 'Foundation 100',
-  price: '$97',
-  period: 'one-time',
-  description: 'Lifetime Pro license for our first 100 supporters. Join the waitlist for v0.99 beta access.',
-  features: [
-    'Lifetime Pro access (never pay again)',
-    'Early v0.99 beta access',
-    'Founding member badge',
-    'Priority support forever',
-    'All future Pro features included',
-    'Shape the product roadmap',
-  ],
-  spotsLeft: 87, // Update this as spots fill
-};
-
-const tiers = [
-  {
-    name: 'Community',
-    price: 'Free',
-    period: 'forever',
-    description: 'Perfect for solo developers exploring project health.',
-    features: [
-      'Full CLI functionality',
-      'Project health scanning',
-      'NC Desktop app*',
-      'AI Writing Assistant*',
-      'AI Guardrails**',
-      'Local Ollama models',
-      'Community support',
-    ],
-    cta: 'Get Started Free',
-    ctaLink: '/waitlist',
-    highlight: false,
-  },
-  {
-    name: 'Pro',
-    price: '$12',
-    period: '/user/month',
-    description: 'For individuals and small teams (1-4 users).',
-    features: [
-      'Everything in Community',
-      'Unlimited projects',
-      'BYOK: OpenAI & Anthropic support',
-      'Session checkpointing & persistence',
-      'Cross-project intelligence',
-      'MCP Server (expose NC to external tools)',
-      'Usage analytics (Coming Q1 2026)',
-      'Encrypted backup (Coming Q1 2026)',
-      'Email support',
-    ],
-    cta: 'Start Pro Trial',
-    ctaLink: '/waitlist',
-    highlight: true,
-  },
-  {
-    name: 'Team',
-    price: '$10',
-    period: '/user/month',
-    description: 'For growing teams (5-10 users). Save 17%.',
-    features: [
-      'Everything in Pro',
-      '17% volume discount',
-      'Webhook integrations (Coming Q1 2026)',
-      'Custom alerts (Coming Q1 2026)',
-      'Shared project dashboards (Coming Q3 2026)',
-      'Slack/Discord integration (Coming Q2 2026)',
-      'Priority support',
-    ],
-    cta: 'Start Team Trial',
-    ctaLink: '/waitlist',
-    highlight: false,
-  },
-  {
-    name: 'Enterprise',
-    price: 'Custom',
-    period: '',
-    description: 'For large organizations (10+ users).',
-    features: [
-      'Everything in Team',
-      'Unlimited team members',
-      'SSO/SAML integration (Coming Q4 2026)',
-      'On-premise deployment (Coming Q4 2026)',
-      'Custom integrations',
-      'SLA guarantee',
-      'Dedicated success manager',
-    ],
-    cta: 'Contact Sales',
-    ctaLink: 'mailto:enterprise@neuralcommander.ai',
-    highlight: false,
-  },
-];
-
-const faqs = [
-  {
-    q: 'Do I need AI to use Neural Commander?',
-    a: 'No! Core features like project audits, session persistence, and the dashboard work without any AI. AI features are optional enhancements.',
-  },
-  {
-    q: 'Can I use my own API keys?',
-    a: 'Yes! NC is BYOK (Bring Your Own Keys). Use Ollama locally for free, or add cloud API keys. We never markup AI costs.',
-  },
-  {
-    q: 'Is my code sent to the cloud?',
-    a: 'No. Neural Commander runs locally. Your code never leaves your machine unless you explicitly configure cloud AI.',
-  },
-  {
-    q: 'What IDEs are supported?',
-    a: 'All of them! NC is IDE-agnostic and works with VS Code, Cursor, JetBrains, Vim, and any editor.',
-  },
-  {
-    q: 'Can I cancel anytime?',
-    a: 'Yes. No long-term contracts. Cancel anytime with one click.',
-  },
-  {
-    q: 'Does NC auto-detect Ollama?',
-    a: 'Yes! If Ollama is running, NC automatically detects it and enables AI features. No configuration needed.',
-  },
-];
+import Section from '../components/Section.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import Card from '../components/Card.astro';
+import Badge from '../components/Badge.astro';
+import Button from '../components/Button.astro';
+import { tiers, annualDiscount, foundersRate, proAnnual, teamAnnual, scPro, faqs } from '../data/pricing';
 ---
 
 <Layout title="Pricing - Neural Commander">
-  <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto">
-      <!-- Hero -->
-      <div class="text-center mb-16">
-        <h1 class="text-4xl sm:text-5xl font-bold text-white mb-6">
-          Simple, <span class="gradient-text">Transparent</span> Pricing
-        </h1>
-        <p class="text-xl text-nc-light/80 max-w-2xl mx-auto">
-          Start free, scale as you grow. No hidden fees, no API markups.
-        </p>
-      </div>
 
-      <!-- Foundation 100 Launch Special -->
-      <div class="mb-16 relative">
-        <div class="absolute -inset-1 bg-gradient-to-r from-nc-blue via-nc-blue to-nc-blue rounded-2xl blur-lg opacity-50"></div>
-        <div class="relative bg-nc-darker rounded-2xl p-8 border-2 border-nc-blue">
-          <div class="flex flex-col lg:flex-row items-center gap-8">
-            <div class="flex-1">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nc-warning/10 border border-nc-warning/20 mb-4">
-                <span class="text-nc-warning text-sm font-bold">LAUNCH SPECIAL</span>
-              </div>
-              <h2 class="text-3xl font-bold text-white mb-2">{foundation100.name}</h2>
-              <p class="text-nc-light/80 mb-4">{foundation100.description}</p>
-              <div class="flex items-baseline gap-2 mb-6">
-                <span class="text-5xl font-bold text-white">{foundation100.price}</span>
-                <span class="text-nc-light/60">USD {foundation100.period}</span>
-                <span class="text-nc-light/40 line-through ml-2">$144/year</span>
-              </div>
-              <ul class="grid sm:grid-cols-2 gap-2">
-                {foundation100.features.map((feature) => (
-                  <li class="flex items-center gap-2">
-                    <span class="text-nc-green">✓</span>
-                    <span class="text-nc-light/80 text-sm">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div class="flex-shrink-0">
-              <a
-                href="/foundation-100"
-                class="inline-flex items-center px-8 py-4 rounded-xl bg-gradient-to-r from-nc-blue to-nc-blue hover:opacity-90 text-white font-bold text-lg transition-all hover:scale-105 shadow-lg shadow-nc-blue/25"
-              >
-                Join Foundation 100
-                <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                </svg>
-              </a>
-              <p class="text-nc-light/40 text-xs text-center mt-2">Early beta access + lifetime Pro</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pricing Grid -->
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-        {tiers.map((tier) => (
-          <div class={`rounded-2xl p-6 border flex flex-col ${tier.highlight ? 'bg-nc-blue/10 border-nc-blue ring-2 ring-nc-blue/50' : 'bg-nc-dark border-white/10'}`}>
-            {tier.highlight && (
-              <div class="text-center mb-4">
-                <span class="px-3 py-1 bg-nc-blue text-white text-xs font-bold rounded-full">MOST POPULAR</span>
-              </div>
-            )}
-            <h3 class="text-white font-bold text-xl mb-2">{tier.name}</h3>
-            <div class="mb-4">
-              <span class="text-4xl font-bold text-white">{tier.price}</span>
-              <span class="text-nc-light/60">{tier.period}</span>
-            </div>
-            <p class="text-nc-light/70 text-sm mb-6">{tier.description}</p>
-            <ul class="space-y-3 mb-8 flex-1">
-              {tier.features.map((feature) => (
-                <li class="flex items-start gap-2">
-                  <span class="text-nc-green mt-1">✓</span>
-                  <span class="text-nc-light/80 text-sm">{feature}</span>
-                </li>
-              ))}
-            </ul>
-            <a
-              href={tier.ctaLink}
-              class={`w-full py-3 rounded-xl text-center font-semibold transition-all ${
-                tier.highlight
-                  ? 'bg-nc-blue hover:bg-nc-blue-dark text-white'
-                  : 'bg-white/5 hover:bg-white/10 text-white border border-white/10'
-              }`}
-            >
-              {tier.cta}
-            </a>
-          </div>
-        ))}
-      </div>
-
-      <!-- Footnotes -->
-      <div class="text-center mb-8 text-nc-light/60 text-sm">
-        <p>* NC Desktop and AI Writing Assistant limited to 1 project in Community tier</p>
-        <p>** AI Guardrails generate safety rules for AI coding assistants like Claude Code</p>
-      </div>
-
-      <!-- Unit Economics -->
-      <div class="bg-nc-dark rounded-2xl p-8 border border-white/10 mb-20">
-        <h2 class="text-2xl font-bold text-white mb-8 text-center">Why These Prices?</h2>
-        <div class="grid md:grid-cols-3 gap-8">
-          <div class="text-center">
-            <div class="text-4xl font-bold text-nc-green mb-2">100%</div>
-            <div class="text-white font-semibold mb-1">Local-First</div>
-            <div class="text-nc-light/60 text-sm">Your code never leaves your machine</div>
-          </div>
-          <div class="text-center">
-            <div class="text-4xl font-bold text-nc-blue mb-2">0%</div>
-            <div class="text-white font-semibold mb-1">API Markup</div>
-            <div class="text-nc-light/60 text-sm">BYOK means you pay OpenAI/Anthropic directly</div>
-          </div>
-          <div class="text-center">
-            <div class="text-4xl font-bold text-nc-blue mb-2">$0</div>
-            <div class="text-white font-semibold mb-1">To Start</div>
-            <div class="text-nc-light/60 text-sm">Community tier is free forever</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- AI Features -->
-      <div class="bg-nc-dark rounded-2xl p-8 border border-nc-blue/30 mb-20">
-        <h2 class="text-2xl font-bold text-white mb-4 text-center">AI Features (Optional)</h2>
-        <p class="text-nc-light/70 text-center mb-8 max-w-2xl mx-auto">
-          Core features work without any AI provider. Add AI for enhanced capabilities.
-        </p>
-        <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
-          <div>
-            <h3 class="text-lg font-semibold text-nc-green mb-3">Free: Local AI with Ollama</h3>
-            <p class="text-nc-light/70 text-sm mb-3">
-              NC auto-detects Ollama. Run AI locally, keep everything private.
-            </p>
-            <ul class="space-y-2 text-nc-light/80 text-sm">
-              <li class="flex items-center gap-2"><span class="text-nc-green">✓</span> Completely free (your hardware)</li>
-              <li class="flex items-center gap-2"><span class="text-nc-green">✓</span> Maximum privacy</li>
-              <li class="flex items-center gap-2"><span class="text-nc-green">✓</span> Works offline</li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="text-lg font-semibold text-nc-blue-light mb-3">BYOK: Cloud AI</h3>
-            <p class="text-nc-light/70 text-sm mb-3">
-              Add your own OpenAI, Anthropic, or other API keys.
-            </p>
-            <ul class="space-y-2 text-nc-light/80 text-sm">
-              <li class="flex items-center gap-2"><span class="text-nc-blue-light">✓</span> Pay your provider directly</li>
-              <li class="flex items-center gap-2"><span class="text-nc-blue-light">✓</span> No NC markup</li>
-              <li class="flex items-center gap-2"><span class="text-nc-blue-light">✓</span> Use latest models</li>
-            </ul>
-          </div>
-        </div>
-        <div class="text-center mt-6">
-          <a href="/docs/ai-setup" class="text-nc-blue-light hover:text-white text-sm">
-            Learn more about AI setup →
-          </a>
-        </div>
-      </div>
-
-      <!-- FAQ -->
-      <div class="mb-20">
-        <h2 class="text-2xl font-bold text-white mb-8 text-center">Frequently Asked Questions</h2>
-        <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          {faqs.map((faq) => (
-            <div class="bg-nc-dark rounded-xl p-6 border border-white/10">
-              <h3 class="text-white font-semibold mb-2">{faq.q}</h3>
-              <p class="text-nc-light/70">{faq.a}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <!-- CTA -->
-      <div class="text-center">
-        <p class="text-nc-light/80 mb-6">Ready to understand your project's health?</p>
-        <a
-          href="/waitlist"
-          class="inline-flex items-center px-8 py-4 rounded-xl bg-nc-blue hover:bg-nc-blue-dark text-white font-semibold text-lg transition-all hover:scale-105"
-        >
-          Join Waitlist
-        </a>
-      </div>
+  <!-- Hero -->
+  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto text-center">
+      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+        Simple, transparent, sovereignty-first
+      </h1>
+      <p class="text-lg text-nc-fg-dim max-w-2xl mx-auto leading-relaxed">
+        Start free, scale as you grow. BYOK means zero API markups.
+        We charge for synergy we create, not access we gate.
+      </p>
     </div>
   </section>
+
+  <!-- Founders' Rate Banner -->
+  <Section dark>
+    <div class="max-w-3xl mx-auto text-center">
+      <Badge variant="gold" class="mb-4">Limited</Badge>
+      <h2 class="font-display text-3xl text-nc-fg mb-4">Founders' Rate: {foundersRate.monthly}/mo</h2>
+      <p class="text-nc-fg-dim leading-relaxed mb-2">
+        {foundersRate.description}. The price never increases, even as we add features.
+      </p>
+      <p class="text-nc-fg-muted text-sm">
+        Annual Founders' Rate: {foundersRate.annual}/mo ({annualDiscount}% discount stacks)
+      </p>
+    </div>
+  </Section>
+
+  <!-- Pricing Grid -->
+  <Section>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {tiers.map((tier) => (
+        <div class:list={[
+          'rounded-xl p-6 flex flex-col border',
+          tier.highlight
+            ? 'bg-nc-accent/5 border-nc-accent ring-2 ring-nc-accent/30'
+            : 'bg-nc-surface border-nc-border',
+        ]}>
+          {tier.highlight && (
+            <div class="text-center mb-4">
+              <Badge variant="accent">Most Popular</Badge>
+            </div>
+          )}
+          <h3 class="text-nc-fg font-mono text-sm font-semibold uppercase tracking-wider mb-2">{tier.name}</h3>
+          {tier.badge && (
+            <div class="mb-3">
+              <Badge variant={tier.badge.variant}>{tier.badge.text}</Badge>
+            </div>
+          )}
+          <div class="mb-4">
+            <span class="text-4xl font-display text-nc-fg">{tier.price}</span>
+            {tier.period && <span class="text-nc-fg-dim text-sm">{tier.period}</span>}
+          </div>
+          <p class="text-nc-fg-dim text-sm mb-6">{tier.description}</p>
+          <ul class="space-y-3 mb-8 flex-1">
+            {tier.features.map((feature) => (
+              <li class="flex items-start gap-2 text-nc-fg-dim text-sm">
+                <span class="text-nc-accent mt-0.5">&#9654;</span>
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <a
+            href={tier.ctaLink}
+            class:list={[
+              'w-full py-3 rounded-lg text-center font-semibold text-sm transition-all block',
+              tier.highlight
+                ? 'bg-nc-accent text-nc-bg hover:opacity-90'
+                : 'bg-nc-elevated hover:bg-nc-border text-nc-fg border border-nc-border',
+            ]}
+          >
+            {tier.cta}
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <div class="text-center mt-8 space-y-2">
+      <p class="text-nc-fg-dim text-sm">
+        <span class="text-nc-gold font-semibold">{annualDiscount}% discount</span> on all annual plans.
+        Pro annual: {proAnnual.monthly}/mo. Team annual: {teamAnnual.monthly}/user/mo.
+      </p>
+    </div>
+  </Section>
+
+  <!-- SC Pro Coming Soon -->
+  <Section dark>
+    <SectionHeader
+      eyebrow="Coming Soon"
+      title="SC Pro — Six-commander intelligence"
+      subtitle="Add-on to NC Pro. The full Strategic Commander desktop experience."
+    />
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
+      {scPro.features.map((feature) => (
+        <Card>
+          <div class="flex items-start gap-3">
+            <span class="text-nc-gold mt-0.5">&#9654;</span>
+            <p class="text-nc-fg-dim text-sm">{feature}</p>
+          </div>
+        </Card>
+      ))}
+    </div>
+    <p class="text-center text-nc-fg-muted text-sm mt-8">
+      SC Pro pricing will be announced when the six-commander event bus ships in Phase 4.
+    </p>
+  </Section>
+
+  <!-- Unit Economics -->
+  <Section>
+    <SectionHeader
+      eyebrow="Why these prices"
+      title="BYOK = zero API costs for us"
+      subtitle="93-96% gross margins because we don't proxy your AI calls."
+    />
+    <div class="grid sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
+      <div class="text-center">
+        <div class="text-4xl font-display text-nc-accent mb-2">100%</div>
+        <div class="text-nc-fg font-medium mb-1">Local-First</div>
+        <div class="text-nc-fg-muted text-sm">Your code never leaves your machine</div>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl font-display text-nc-accent mb-2">0%</div>
+        <div class="text-nc-fg font-medium mb-1">API Markup</div>
+        <div class="text-nc-fg-muted text-sm">BYOK means you pay providers directly</div>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl font-display text-nc-accent mb-2">$0</div>
+        <div class="text-nc-fg font-medium mb-1">To Start</div>
+        <div class="text-nc-fg-muted text-sm">Community tier is free forever</div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- FAQ -->
+  <Section dark>
+    <SectionHeader
+      eyebrow="FAQ"
+      title="Frequently asked questions"
+    />
+    <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+      {faqs.map((faq) => (
+        <Card>
+          <h3 class="text-nc-fg font-medium mb-2">{faq.q}</h3>
+          <p class="text-nc-fg-dim text-sm">{faq.a}</p>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- CTA -->
+  <Section>
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-display text-4xl text-nc-fg mb-8">Your infrastructure. Your intelligence. Your rules.</h2>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <Button href="/waitlist" variant="primary">Join Waitlist</Button>
+        <Button href="/platform" variant="secondary">Explore the Platform</Button>
+      </div>
+    </div>
+  </Section>
+
 </Layout>
