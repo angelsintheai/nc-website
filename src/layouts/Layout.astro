@@ -2,15 +2,13 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import ReferralWidget from '../components/ReferralWidget.astro';
 
 interface Props {
   title: string;
   description?: string;
-  hideReferral?: boolean;
 }
 
-const { title, description = "Project Health Intelligence for Every Developer", hideReferral = false } = Astro.props;
+const { title, description = "Self-Sovereign AI Orchestration Platform" } = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -22,7 +20,7 @@ const { title, description = "Project Health Intelligence for Every Developer", 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
@@ -32,6 +30,7 @@ const { title, description = "Project Health Intelligence for Every Developer", 
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@angelsintheai" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
@@ -42,7 +41,6 @@ const { title, description = "Project Health Intelligence for Every Developer", 
     <main class="flex-1">
       <slot />
     </main>
-    {!hideReferral && <ReferralWidget />}
     <Footer />
   </body>
 </html>

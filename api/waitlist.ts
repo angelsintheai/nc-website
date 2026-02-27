@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
-const ADMIN_EMAIL = 'bradley@neuralcommander.ai'; // Change to your email
-const FROM_EMAIL = 'noreply@neuralcommander.ai'; // Must be verified in SendGrid
+const ADMIN_EMAIL = 'bradley@neuralcommander.ai';
+const FROM_EMAIL = 'hello@neuralcommander.ai'; // Verified sender for all emails
 
 interface WaitlistData {
   email: string;
@@ -33,72 +33,83 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(400).json({ error: 'Valid email required' });
     }
 
-    if (!SENDGRID_API_KEY) {
-      console.error('SendGrid API key not configured');
-      return res.status(500).json({ error: 'Email service not configured' });
-    }
-
-    // 1. Send confirmation email to user
-    const userEmailResponse = await fetch('https://api.sendgrid.com/v3/mail/send', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${SENDGRID_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        personalizations: [{ to: [{ email }] }],
-        from: { email: FROM_EMAIL, name: 'Neural Commander' },
-        subject: type === 'foundation100'
-          ? '🎉 Welcome to Foundation 100!'
-          : '🚀 You\'re on the Neural Commander Waitlist!',
-        content: [{
-          type: 'text/html',
-          value: type === 'foundation100'
-            ? getFoundation100Email(name || 'there')
-            : getWaitlistEmail(name || 'there'),
-        }],
-      }),
+    // Log the signup (always works, even without SendGrid)
+    console.log('📋 NEW WAITLIST SIGNUP:', {
+      email,
+      name: name || 'Not provided',
+      type,
+      newsletter,
+      timestamp: new Date().toISOString()
     });
 
-    if (!userEmailResponse.ok) {
-      const errorText = await userEmailResponse.text();
-      console.error('SendGrid error (user):', errorText);
-      throw new Error('Failed to send confirmation email');
+    // Only attempt to send emails if SendGrid is configured
+    if (SENDGRID_API_KEY) {
+      try {
+        // 1. Send confirmation email to user
+        const userEmailResponse = await fetch('https://api.sendgrid.com/v3/mail/send', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${SENDGRID_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            personalizations: [{ to: [{ email }] }],
+            from: { email: FROM_EMAIL, name: 'Neural Commander' },
+            subject: type === 'foundation100'
+              ? '🎉 Welcome to Foundation 100!'
+              : '🚀 You\'re on the Neural Commander Waitlist!',
+            content: [{
+              type: 'text/html',
+              value: type === 'foundation100'
+                ? getFoundation100Email(name || 'there')
+                : getWaitlistEmail(name || 'there'),
+            }],
+          }),
+        });
+
+        if (!userEmailResponse.ok) {
+          console.error('SendGrid error (user):', await userEmailResponse.text());
+        }
+
+        // 2. Send notification to admin
+        const adminEmailResponse = await fetch('https://api.sendgrid.com/v3/mail/send', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${SENDGRID_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            personalizations: [{ to: [{ email: ADMIN_EMAIL }] }],
+            from: { email: FROM_EMAIL, name: 'NC Waitlist' },
+            subject: type === 'foundation100'
+              ? `💰 Foundation 100 Signup: ${email}`
+              : `📋 New Waitlist Signup: ${email}`,
+            content: [{
+              type: 'text/html',
+              value: `
+                <h2>${type === 'foundation100' ? 'Foundation 100' : 'Waitlist'} Signup</h2>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Name:</strong> ${name || 'Not provided'}</p>
+                <p><strong>Type:</strong> ${type}</p>
+                <p><strong>Time:</strong> ${new Date().toISOString()}</p>
+              `,
+            }],
+          }),
+        });
+
+        if (!adminEmailResponse.ok) {
+          console.error('SendGrid error (admin):', await adminEmailResponse.text());
+        }
+
+        // 3. Add to SendGrid contact list
+        await addToContactList(email, name, type, newsletter);
+      } catch (emailError) {
+        console.error('Email sending error:', emailError);
+        // Continue - don't fail the request
+      }
+    } else {
+      console.log('SendGrid not configured - signup logged but no emails sent');
     }
-
-    // 2. Send notification to admin
-    const adminEmailResponse = await fetch('https://api.sendgrid.com/v3/mail/send', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${SENDGRID_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        personalizations: [{ to: [{ email: ADMIN_EMAIL }] }],
-        from: { email: FROM_EMAIL, name: 'NC Waitlist' },
-        subject: type === 'foundation100'
-          ? `💰 Foundation 100 Signup: ${email}`
-          : `📋 New Waitlist Signup: ${email}`,
-        content: [{
-          type: 'text/html',
-          value: `
-            <h2>${type === 'foundation100' ? 'Foundation 100' : 'Waitlist'} Signup</h2>
-            <p><strong>Email:</strong> ${email}</p>
-            <p><strong>Name:</strong> ${name || 'Not provided'}</p>
-            <p><strong>Type:</strong> ${type}</p>
-            <p><strong>Time:</strong> ${new Date().toISOString()}</p>
-          `,
-        }],
-      }),
-    });
-
-    if (!adminEmailResponse.ok) {
-      console.error('SendGrid error (admin):', await adminEmailResponse.text());
-      // Don't fail if admin notification fails
-    }
-
-    // 3. Add to SendGrid contact list (optional but recommended)
-    await addToContactList(email, name, type, newsletter);
 
     return res.status(200).json({
       success: true,
@@ -146,9 +157,9 @@ function getWaitlistEmail(name: string): string {
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
     .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-    .header { background: linear-gradient(135deg, #4a9eff, #3d8ce6); color: white; padding: 30px; text-align: center; border-radius: 12px 12px 0 0; }
+    .header { background: linear-gradient(135deg, #00d4aa, #4ecdc4); color: white; padding: 30px; text-align: center; border-radius: 12px 12px 0 0; }
     .content { background: #f8f9fa; padding: 30px; border-radius: 0 0 12px 12px; }
-    .button { display: inline-block; background: #4a9eff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; margin: 20px 0; }
+    .button { display: inline-block; background: #00d4aa; color: #0a0a0c; padding: 12px 24px; text-decoration: none; border-radius: 8px; margin: 20px 0; font-weight: 600; }
     .footer { text-align: center; color: #666; font-size: 12px; margin-top: 20px; }
   </style>
 </head>
@@ -159,7 +170,7 @@ function getWaitlistEmail(name: string): string {
     </div>
     <div class="content">
       <p>Hey ${name},</p>
-      <p>Welcome to the Neural Commander waitlist! You're now in line for early access to the v0.99 beta launching Q4 2025.</p>
+      <p>Welcome to the Neural Commander waitlist! You're now in line for early access to our self-sovereign AI orchestration platform.</p>
 
       <h3>What's Next?</h3>
       <ul>
@@ -176,8 +187,8 @@ function getWaitlistEmail(name: string): string {
       <p>— Bradley & the Neural Commander Team</p>
     </div>
     <div class="footer">
-      <p>Neural Commander • Liberation Technology for Developers</p>
-      <p>© 2025 Neural Commander Pty Ltd</p>
+      <p>Neural Commander • Self-Sovereign AI Orchestration</p>
+      <p>© 2026 Artilect Ventures Pty Ltd. All Rights Reserved.</p>
     </div>
   </div>
 </body>
@@ -193,7 +204,7 @@ function getFoundation100Email(name: string): string {
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
     .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-    .header { background: linear-gradient(135deg, #4a9eff, #10b981); color: white; padding: 30px; text-align: center; border-radius: 12px 12px 0 0; }
+    .header { background: linear-gradient(135deg, #00d4aa, #ffd666); color: #0a0a0c; padding: 30px; text-align: center; border-radius: 12px 12px 0 0; }
     .content { background: #f8f9fa; padding: 30px; border-radius: 0 0 12px 12px; }
     .badge { display: inline-block; background: #fbbf24; color: #78350f; padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; }
     .footer { text-align: center; color: #666; font-size: 12px; margin-top: 20px; }
@@ -227,8 +238,8 @@ function getFoundation100Email(name: string): string {
       <p>— Bradley Hughes, Founder</p>
     </div>
     <div class="footer">
-      <p>Neural Commander • Liberation Technology for Developers</p>
-      <p>© 2025 Neural Commander Pty Ltd • IP held by Artilect Ventures Pty Ltd</p>
+      <p>Neural Commander • Self-Sovereign AI Orchestration</p>
+      <p>© 2026 Artilect Ventures Pty Ltd. All Rights Reserved.</p>
     </div>
   </div>
 </body>

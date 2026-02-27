@@ -1,0 +1,57 @@
+---
+import Badge from './Badge.astro';
+
+const tiers = [
+  {
+    name: 'Community',
+    price: 'Free',
+    period: 'forever',
+    description: 'NC Core + SC-Go CE on your hardware',
+    badge: null,
+  },
+  {
+    name: 'Pro',
+    price: '$19',
+    period: '/mo',
+    description: 'Full commander suite, cloud sync, priority support',
+    badge: { text: '$12 Founders\' Rate', variant: 'gold' as const },
+  },
+  {
+    name: 'Team',
+    price: '$19',
+    period: '/user/mo',
+    description: 'Shared vault, team dashboards, SSO',
+    badge: null,
+  },
+  {
+    name: 'Enterprise',
+    price: 'Custom',
+    period: '',
+    description: 'On-prem deployment, SLA, dedicated support',
+    badge: null,
+  },
+];
+---
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+  {tiers.map((tier) => (
+    <div class="rounded-xl border border-nc-border bg-nc-surface p-6 flex flex-col">
+      <div class="mb-4">
+        <h3 class="text-nc-fg font-mono text-sm font-semibold uppercase tracking-wider">{tier.name}</h3>
+        {tier.badge && (
+          <div class="mt-2">
+            <Badge variant={tier.badge.variant}>{tier.badge.text}</Badge>
+          </div>
+        )}
+      </div>
+      <div class="mb-4">
+        <span class="text-3xl font-display text-nc-fg">{tier.price}</span>
+        {tier.period && <span class="text-nc-fg-dim text-sm">{tier.period}</span>}
+      </div>
+      <p class="text-nc-fg-dim text-sm flex-1">{tier.description}</p>
+    </div>
+  ))}
+</div>
+<p class="text-center text-nc-fg-muted text-sm mt-6">
+  15% annual discount on all paid plans. "We charge for synergy we create, not access we gate."
+</p>

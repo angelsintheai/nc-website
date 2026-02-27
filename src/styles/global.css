@@ -1,36 +1,43 @@
 @import "tailwindcss";
 
-/* Neural Commander Design Tokens */
+/* Neural Commander Design Tokens — Session 1 Rebuild (Feb 2026) */
 @theme {
-  /* Primary Brand Colors - NC Blue (matches desktop app) */
-  --color-nc-blue: #4a9eff;
-  --color-nc-blue-dark: #3d8ce6;
-  --color-nc-blue-light: #6bb3ff;
+  /* Core palette */
+  --color-nc-bg: #0a0a0c;
+  --color-nc-surface: #111115;
+  --color-nc-elevated: #1a1a22;
+  --color-nc-accent: #00d4aa;
+  --color-nc-accent-dim: #00b894;
+  --color-nc-secondary: #4ecdc4;
+  --color-nc-warm: #ff6b4a;
+  --color-nc-gold: #ffd666;
+  --color-nc-fg: #e8e6e3;
+  --color-nc-fg-dim: #8a8690;
+  --color-nc-fg-muted: #5a5660;
+  --color-nc-border: rgba(255, 255, 255, 0.08);
 
-  /* Secondary - Purple (accent only) */
-  --color-nc-purple: #8B5CF6;
-  --color-nc-purple-dark: #7C3AED;
-  --color-nc-purple-light: #A78BFA;
+  /* Typography */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
-  --color-nc-green: #10B981;
-  --color-nc-green-dark: #059669;
-  --color-nc-green-light: #34D399;
-
-  /* Neutral Colors */
-  --color-nc-dark: #1E293B;
-  --color-nc-darker: #0F172A;
-  --color-nc-light: #F1F5F9;
-  --color-nc-lighter: #F8FAFC;
-
-  /* Accent Colors */
+  /* Status */
   --color-nc-warning: #F59E0B;
   --color-nc-error: #EF4444;
-  --color-nc-info: #6366F1;
 
-  /* Typography Scale */
-  --font-display: 'Inter', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  /* COMPAT: Legacy aliases (remove as pages rebuilt in Sessions 2-5) */
+  --color-nc-blue: #00d4aa;
+  --color-nc-blue-dark: #00b894;
+  --color-nc-blue-light: #4ecdc4;
+  --color-nc-dark: #111115;
+  --color-nc-darker: #0a0a0c;
+  --color-nc-light: #e8e6e3;
+  --color-nc-lighter: #e8e6e3;
+  --color-nc-green: #00d4aa;
+  --color-nc-green-dark: #00b894;
+  --color-nc-green-light: #4ecdc4;
+  --color-nc-purple: #4ecdc4;
+  --color-nc-info: #4ecdc4;
 }
 
 /* Base Styles */
@@ -40,16 +47,16 @@ html {
 
 body {
   font-family: var(--font-body);
-  background-color: var(--color-nc-darker);
-  color: var(--color-nc-light);
+  background-color: var(--color-nc-bg);
+  color: var(--color-nc-fg);
   line-height: 1.6;
 }
 
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.2;
+  font-weight: 400;
+  line-height: 1.15;
 }
 
 code, pre {
@@ -58,35 +65,53 @@ code, pre {
 
 /* Link Styles - only for prose/text links, not buttons */
 a:not([class*="bg-"]):not([class*="btn"]) {
-  color: var(--color-nc-blue-light);
+  color: var(--color-nc-secondary);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 a:not([class*="bg-"]):not([class*="btn"]):hover {
-  color: var(--color-nc-blue);
+  color: var(--color-nc-accent);
 }
 
 /* Focus States */
 *:focus-visible {
-  outline: 2px solid var(--color-nc-blue);
+  outline: 2px solid var(--color-nc-accent);
   outline-offset: 2px;
 }
 
 /* Selection */
 ::selection {
-  background-color: var(--color-nc-blue);
-  color: white;
+  background-color: var(--color-nc-accent);
+  color: var(--color-nc-bg);
 }
 
 /* Gradient Utilities */
-.gradient-blue {
-  background: linear-gradient(135deg, var(--color-nc-blue) 0%, var(--color-nc-blue-dark) 100%);
+.gradient-accent {
+  background: linear-gradient(135deg, var(--color-nc-accent) 0%, var(--color-nc-accent-dim) 100%);
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, var(--color-nc-blue-light) 0%, var(--color-nc-blue) 100%);
+  background: linear-gradient(135deg, var(--color-nc-accent) 0%, var(--color-nc-secondary) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+/* Legacy alias */
+.gradient-blue {
+  background: linear-gradient(135deg, var(--color-nc-accent) 0%, var(--color-nc-accent-dim) 100%);
+}
+
+/* Noise texture overlay */
+.noise {
+  position: relative;
+}
+.noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
 }

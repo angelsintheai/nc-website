@@ -1,0 +1,22 @@
+---
+interface Props {
+  id?: string;
+  dark?: boolean;
+  class?: string;
+}
+
+const { id, dark = false, class: className = '' } = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={[
+    'py-20 sm:py-28 px-4 sm:px-6 lg:px-8',
+    dark ? 'bg-nc-surface' : 'bg-nc-bg',
+    className,
+  ]}
+>
+  <div class="max-w-7xl mx-auto">
+    <slot />
+  </div>
+</section>

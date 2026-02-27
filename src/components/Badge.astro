@@ -1,0 +1,25 @@
+---
+interface Props {
+  variant?: 'accent' | 'warm' | 'gold' | 'dim';
+  class?: string;
+}
+
+const { variant = 'accent', class: className = '' } = Astro.props;
+
+const variantClasses: Record<string, string> = {
+  accent: 'bg-nc-accent/10 text-nc-accent border-nc-accent/20',
+  warm: 'bg-nc-warm/10 text-nc-warm border-nc-warm/20',
+  gold: 'bg-nc-gold/10 text-nc-gold border-nc-gold/20',
+  dim: 'bg-nc-fg-muted/10 text-nc-fg-dim border-nc-fg-muted/20',
+};
+---
+
+<span
+  class:list={[
+    'inline-flex items-center px-3 py-1 rounded-full text-xs font-mono border',
+    variantClasses[variant],
+    className,
+  ]}
+>
+  <slot />
+</span>
