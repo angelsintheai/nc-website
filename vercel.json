@@ -17,6 +17,8 @@
     { "source": "/features/:path*", "destination": "/commanders", "permanent": true },
     { "source": "/docs", "destination": "https://docs.neuralcommander.ai", "permanent": true },
     { "source": "/docs/:path*", "destination": "https://docs.neuralcommander.ai", "permanent": true },
-    { "source": "/foundation-100", "destination": "/waitlist", "permanent": true }
+    { "source": "/foundation-100", "destination": "/waitlist", "permanent": true },
+    { "source": "/community", "destination": "/waitlist", "permanent": true },
+    { "source": "/about/team", "destination": "/about", "permanent": true }
   ]
 }

@@ -2,17 +2,234 @@
 import Layout from '../layouts/Layout.astro';
 import Section from '../components/Section.astro';
 import SectionHeader from '../components/SectionHeader.astro';
+import Card from '../components/Card.astro';
+import Badge from '../components/Badge.astro';
+import Button from '../components/Button.astro';
+
+const layers = [
+  {
+    layer: 'L1',
+    name: 'Agent Hot Memory',
+    status: 'Shipping',
+    variant: 'accent' as const,
+    color: 'nc-accent',
+    details: [
+      'Per-agent conversation isolation',
+      'Named agents from persona templates',
+      'Each with unique soul, tools, skills, permissions, wallet access',
+      'Schema: conversations.persona column, GetActiveConversation filters',
+    ],
+  },
+  {
+    layer: 'L2',
+    name: 'Cold Memory (Global)',
+    status: 'Month 3',
+    variant: 'gold' as const,
+    color: 'nc-secondary',
+    details: [
+      'All conversations from all agents, indexed and searchable',
+      'Topic-tagged, entity-linked, temporally ordered',
+      'Cross-agent queries: "what did the strategist decide about X?"',
+      'Subject to agent VaultAccessGrants',
+      'memory_index table with source_agent, topic, entity, timestamp',
+    ],
+  },
+  {
+    layer: 'L3',
+    name: 'Team Hot Memory',
+    status: 'Post-Launch',
+    variant: 'gold' as const,
+    color: 'nc-gold',
+    details: [
+      'Agents collaborate in teams with shared conversation context',
+      'Agent swarm debates: multiple AI advisors in group chat',
+      'Each agent contributes from persona perspective, reaches consensus',
+      'Schema: conversations.team_id links to teams table',
+    ],
+  },
+  {
+    layer: 'L4',
+    name: 'Federated Agent Memory',
+    status: 'Post-Funding',
+    variant: 'warm' as const,
+    color: 'nc-warm',
+    details: [
+      'Agents negotiate across Holochain membranes',
+      'Cryptographic boundaries: what each agent can see, share, attest',
+      'Digital attestations, agent wallets, economic transactions',
+      'Discovery via DHT, negotiation via membrane rules',
+      'Sovereign by design: every share logged, every boundary enforced',
+    ],
+  },
+];
+
+const securityFeatures = [
+  {
+    title: 'Compile-time plugin system',
+    description: 'Deny-by-default permissions. No runtime marketplace. ClawHavoc-proof.',
+  },
+  {
+    title: 'PII encryption gate',
+    description: 'Automatic PII detection between vault and LLM. 11 scanner patterns.',
+  },
+  {
+    title: 'Privacy classification per channel',
+    description: 'CLI = maximum trust. Telegram = standard. XMTP = maximum trust.',
+  },
+  {
+    title: 'Ed25519 agent identity',
+    description: 'Cryptographic keys for every agent. Capability-based access control.',
+  },
+  {
+    title: 'Zero telemetry guarantee',
+    description: 'No data leaves your machine unless you explicitly route to a cloud model.',
+  },
+  {
+    title: 'VaultAccessGrants',
+    description: 'Per-agent, per-vault permissions. Agents only see what they\'re granted.',
+  },
+];
 ---
 
 <Layout title="Architecture - Neural Commander">
-  <Section class="pt-32">
+
+  <!-- Hero -->
+  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto text-center">
+      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+        Four memory layers.<br/>Zero vendor lock-in.
+      </h1>
+      <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
+        The schema designed for Layer 1 determines whether Layer 4 is a clean extension
+        or a painful refactor. We designed for Layer 4 from day one.
+      </p>
+    </div>
+  </section>
+
+  <!-- Memory Layers -->
+  <Section dark>
     <SectionHeader
-      eyebrow="Architecture"
-      title="Architecture"
-      subtitle="Four memory layers, six commanders, one event bus. A deep dive into how Neural Commander is built. Full page coming soon."
+      eyebrow="Memory Architecture"
+      title="From agent isolation to federated intelligence"
     />
-    <div class="text-center">
-      <a href="/" class="text-nc-accent hover:text-nc-accent-dim transition-colors">&larr; Back to home</a>
+    <div class="space-y-8">
+      {layers.map((layer) => (
+        <div class="rounded-xl border border-nc-border bg-nc-elevated p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
+            <span class={`font-mono text-2xl font-bold text-${layer.color}`}>{layer.layer}</span>
+            <h3 class="text-nc-fg text-xl font-display flex-1">{layer.name}</h3>
+            <Badge variant={layer.variant}>{layer.status}</Badge>
+          </div>
+          <ul class="grid sm:grid-cols-2 gap-3">
+            {layer.details.map((detail) => (
+              <li class="flex items-start gap-3 text-nc-fg-dim text-sm">
+                <span class={`text-${layer.color} mt-0.5`}>&#9654;</span>
+                {detail}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <blockquote class="mt-12 border-l-2 border-nc-accent pl-6 max-w-3xl mx-auto">
+      <p class="text-nc-fg-dim italic text-lg leading-relaxed">
+        "The schema designed for Layer 1 determines whether Layer 4 is a clean extension or a painful refactor."
+      </p>
+    </blockquote>
+  </Section>
+
+  <!-- Layer Diagram -->
+  <Section>
+    <SectionHeader eyebrow="Schema" title="How the layers stack" />
+    <div class="max-w-2xl mx-auto">
+      <div class="font-mono text-sm bg-nc-elevated rounded-xl border border-nc-border p-6 sm:p-8 space-y-4">
+        <div class="flex items-center gap-4">
+          <span class="w-16 text-nc-warm font-bold">L4</span>
+          <div class="flex-1 h-12 rounded-lg bg-nc-warm/10 border border-nc-warm/20 flex items-center px-4">
+            <span class="text-nc-warm text-xs">Holochain membranes, DHT discovery, agent wallets</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="w-16 text-nc-gold font-bold">L3</span>
+          <div class="flex-1 h-12 rounded-lg bg-nc-gold/10 border border-nc-gold/20 flex items-center px-4">
+            <span class="text-nc-gold text-xs">conversations.team_id, shared context, swarm consensus</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="w-16 text-nc-secondary font-bold">L2</span>
+          <div class="flex-1 h-12 rounded-lg bg-nc-secondary/10 border border-nc-secondary/20 flex items-center px-4">
+            <span class="text-nc-secondary text-xs">memory_index: source_agent, topic, entity, timestamp</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="w-16 text-nc-accent font-bold">L1</span>
+          <div class="flex-1 h-12 rounded-lg bg-nc-accent/10 border border-nc-accent/20 flex items-center px-4">
+            <span class="text-nc-accent text-xs">conversations.persona, GetActiveConversation, soul.md</span>
+          </div>
+        </div>
+        <div class="text-nc-fg-muted text-xs text-center mt-2">Each layer extends the schema below it — never breaks it.</div>
+      </div>
     </div>
   </Section>
+
+  <!-- Security Model -->
+  <Section dark>
+    <SectionHeader
+      eyebrow="Security"
+      title="Sovereign by architecture, not by promise"
+      subtitle="We don't ask you to trust us. We built a system where trust isn't required."
+    />
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {securityFeatures.map((feature) => (
+        <Card>
+          <h3 class="text-nc-fg font-mono text-sm font-semibold mb-2">{feature.title}</h3>
+          <p class="text-nc-fg-dim text-sm">{feature.description}</p>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- 1988 Vision -->
+  <Section>
+    <div class="max-w-3xl mx-auto">
+      <SectionHeader
+        eyebrow="Origin"
+        title="The 1988 vision"
+      />
+      <div class="prose prose-invert max-w-none">
+        <p class="text-nc-fg-dim text-lg leading-relaxed mb-6">
+          Amiga 500. 2400 bps modem. Autonomous software entities negotiating across phone lines.
+        </p>
+        <p class="text-nc-fg-dim leading-relaxed mb-6">
+          In 1988, a kid in Sydney imagined software agents that could act on your behalf — making
+          deals, sharing intelligence, maintaining boundaries — across the nascent networks connecting
+          home computers. The vision was clear even if the infrastructure wasn't ready.
+        </p>
+        <p class="text-nc-fg-dim leading-relaxed mb-6">
+          Thirty-eight years later, the infrastructure caught up. Large language models provide the
+          reasoning. Holochain provides the agent-centric substrate. Go provides the systems-level
+          performance. And the schema designed for Layer 1 was designed with Layer 4 in mind from
+          the very first commit.
+        </p>
+        <p class="text-nc-fg-dim leading-relaxed">
+          Neural Commander isn't a startup idea discovered through market research. It's the
+          culmination of a vision that's been refining itself for nearly four decades — waiting
+          for the technology to catch up to the architecture.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- CTA -->
+  <Section dark>
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-display text-4xl text-nc-fg mb-6">Designed for sovereignty. Built for permanence.</h2>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <Button href="/waitlist" variant="primary">Join Waitlist</Button>
+        <Button href="/commanders" variant="secondary">Meet the Commanders</Button>
+      </div>
+    </div>
+  </Section>
+
 </Layout>

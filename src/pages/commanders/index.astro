@@ -2,17 +2,337 @@
 import Layout from '../../layouts/Layout.astro';
 import Section from '../../components/Section.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
+import Card from '../../components/Card.astro';
+import Badge from '../../components/Badge.astro';
+import Button from '../../components/Button.astro';
+
+const commanders = [
+  {
+    abbr: 'SC',
+    name: 'Strategic Commander',
+    question: 'What should I do right now and why?',
+    domain: 'Priority decisions, resource allocation, goal tracking, weekly reviews',
+    cadence: 'Daily morning brief, weekly review, quarterly planning',
+    sources: 'All other commanders (SC is the meta-layer)',
+    intelligence: [
+      'Revenue filter enforcement',
+      'Quadrant mapping (4Q classification)',
+      'Commitment overload detection',
+      'Avoidance pattern detection',
+      'Strategic alignment scoring',
+    ],
+    actions: 'Priority recommendations, schedule suggestions, avoidance alerts',
+    insight: 'SC doesn\'t own primary data — it synthesises from all others. "Even though IC says BTC is at a buy signal, FC says you can\'t afford it and PC says you should be focused on BMS delivery."',
+    status: 'Phase 1',
+    statusLabel: 'Phase 1 — Shipping with launch',
+    variant: 'accent' as const,
+  },
+  {
+    abbr: 'PC',
+    name: 'Projects Commander',
+    question: 'Are my projects healthy and am I making progress?',
+    domain: 'Projects, tasks, milestones, dependencies, execution',
+    cadence: 'Daily activity check',
+    sources: 'Git, AirTable tasks, Jira (via JessieSync), file system',
+    intelligence: [
+      'Project inactivity detection (>14 days)',
+      'Dependency chain analysis',
+      'Velocity tracking',
+      'Milestone risk scoring',
+    ],
+    actions: 'Status updates, blocker alerts, velocity reports',
+    insight: 'Alert threshold: project inactive >14 days. PC tracks execution; SC decides priority.',
+    status: 'Phase 1',
+    statusLabel: 'Phase 1 — Shipping with launch',
+    variant: 'accent' as const,
+  },
+  {
+    abbr: 'FC',
+    name: 'Finances Commander',
+    question: 'Can I afford this and am I meeting my obligations?',
+    domain: 'Cash flow, expenses, revenue, debt, AP/AR',
+    cadence: 'Daily cash position, weekly cash flow projection, monthly P&L',
+    sources: 'Bank feeds (API or import), AirTable financials, invoicing, calendar',
+    intelligence: [
+      'Real-time cash position',
+      'Cash flow projection',
+      'Expense anomaly detection',
+      'Invoice aging & burn rate',
+      'Tax obligation tracking (BAS)',
+    ],
+    actions: '"Pay this bill", "Chase this invoice", "You can\'t afford that", forecasts',
+    insight: 'Has sub-module: Compliance & Governance (17+ entities, ASIC, tax deadlines).',
+    status: 'Phase 2',
+    statusLabel: 'Phase 2 — Financial Intelligence',
+    variant: 'gold' as const,
+  },
+  {
+    abbr: 'IC',
+    name: 'Investments Commander',
+    question: 'What are my assets worth and what should I change?',
+    domain: 'Portfolio, markets, assets, wealth building',
+    cadence: 'Hourly (market data)',
+    sources: 'Market APIs, portfolio platforms (Bamboo, Raiz)',
+    intelligence: [
+      'Position monitoring',
+      'Rebalancing signals',
+      'Market correlation analysis',
+    ],
+    actions: 'Rebalance alerts, market event notifications',
+    insight: 'Key difference from FC: FC is cash flow and operations. IC is assets and growth. Alert threshold: position +/-20% from target.',
+    status: 'Phase 2',
+    statusLabel: 'Phase 2 — Financial Intelligence',
+    variant: 'gold' as const,
+  },
+  {
+    abbr: 'RC',
+    name: 'Relationships Commander',
+    question: 'Who matters and what do they need from me?',
+    domain: 'People, relationships, communication intelligence',
+    cadence: 'Daily enrichment, real-time for calendar pre-briefs',
+    sources: 'LinkedIn, X, ASIC, Google News, Calendar, Gmail, TG exports, CRM',
+    intelligence: [
+      'Relationship health scoring (frequency, recency, reciprocity, sentiment)',
+      'Decay detection',
+      'Warm intro path mapping',
+      'Milestone tracking',
+      'Sentiment shift detection',
+    ],
+    actions: 'Draft birthday notes, touchpoint suggestions, meeting pre-briefs',
+    insight: 'Alert threshold: relationship decay >30 days. RC feeds directly into SC meeting prep.',
+    status: 'Phase 3',
+    statusLabel: 'Phase 3 — Relationship Intelligence',
+    variant: 'warm' as const,
+  },
+  {
+    abbr: 'HC',
+    name: 'Health Commander',
+    question: 'Am I well enough to do what I\'m trying to do?',
+    domain: 'Physical health, mental health, energy, recovery, spiritual, diet, exercise',
+    cadence: 'Daily energy check',
+    sources: 'Apple Health/wearables, calendar, medication schedule, exercise log',
+    intelligence: [
+      'Energy pattern tracking',
+      'Appointment reminders',
+      'Medication alerts',
+      'Recovery protocol monitoring',
+    ],
+    actions: 'Energy-based scheduling, recovery alerts, appointment prep',
+    insight: 'Priority: HIGHEST — HC overrides all other commanders. "You can\'t build an empire from a hospital bed."',
+    status: 'Phase 3',
+    statusLabel: 'Phase 3 — Foundation',
+    variant: 'warm' as const,
+  },
+];
+
+const eventExamples = [
+  {
+    event: 'cash_flow_critical',
+    from: 'FC',
+    to: 'SC',
+    action: '"Pause all non-revenue projects"',
+  },
+  {
+    event: 'relationship_decaying',
+    from: 'RC',
+    to: 'SC',
+    action: '"Call Greg — advisory relationship at risk"',
+  },
+  {
+    event: 'meeting_approaching',
+    from: 'Calendar',
+    to: 'RC + PC + FC',
+    action: 'Unified pre-brief with relationship context, project status, and financial position',
+  },
+];
 ---
 
 <Layout title="The Six Commanders - Neural Commander">
-  <Section class="pt-32">
-    <SectionHeader
-      eyebrow="Intelligence Suite"
-      title="The Six Commanders"
-      subtitle="Each commander owns a domain question. Together they form a compound intelligence layer that gets smarter as your project evolves. Full page coming soon."
-    />
-    <div class="text-center">
-      <a href="/" class="text-nc-accent hover:text-nc-accent-dim transition-colors">&larr; Back to home</a>
+
+  <!-- Hero -->
+  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto text-center">
+      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+        Six commanders. One platform.<br/>The whole founder.
+      </h1>
+      <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
+        Each commander has a distinct domain, its own agent loop, domain-specific intelligence,
+        and actionable outputs. They communicate through a shared event bus and synthesise
+        through the Strategic Commander.
+      </p>
+    </div>
+  </section>
+
+  <!-- Architecture Diagram -->
+  <Section dark>
+    <SectionHeader eyebrow="Architecture" title="Commander topology" />
+    <div class="max-w-3xl mx-auto">
+      <div class="font-mono text-sm bg-nc-elevated rounded-xl border border-nc-border p-6 sm:p-8 overflow-x-auto">
+        <pre class="text-nc-fg-dim leading-relaxed"><span class="text-nc-fg">NC Infrastructure</span> <span class="text-nc-fg-muted">(agent runtime, session management, LLM routing, data sovereignty)</span>
+  |
+  |-- <span class="text-nc-accent">SC</span> <span class="text-nc-fg-muted">(Strategic)</span> --- synthesises from all others
+  |-- <span class="text-nc-warm">RC</span> <span class="text-nc-fg-muted">(Relationships)</span> - people, network, communication
+  |-- <span class="text-nc-gold">FC</span> <span class="text-nc-fg-muted">(Finances)</span> ---- cash flow, expenses, compliance
+  |-- <span class="text-nc-gold">IC</span> <span class="text-nc-fg-muted">(Investments)</span> -- portfolio, markets, wealth
+  |-- <span class="text-nc-accent">PC</span> <span class="text-nc-fg-muted">(Projects)</span> ---- tasks, milestones, dependencies
+  |-- <span class="text-nc-warm">HC</span> <span class="text-nc-fg-muted">(Health)</span> ------ physical, mental, energy, recovery
+  |
+  <span class="text-nc-secondary">Commander Event Bus</span> + <span class="text-nc-secondary">Shared Data Layer</span> + <span class="text-nc-secondary">Execution Engine</span> + <span class="text-nc-secondary">Approval Gate</span></pre>
+      </div>
     </div>
   </Section>
+
+  <!-- Priority Override Chain -->
+  <Section>
+    <SectionHeader
+      eyebrow="Priority"
+      title="Override chain"
+      subtitle="When commanders conflict, priority flows from health outward. You can't build an empire from a hospital bed."
+    />
+    <div class="max-w-3xl mx-auto">
+      <div class="flex flex-wrap items-center justify-center gap-3 font-mono text-sm">
+        <span class="px-4 py-2 rounded-lg bg-nc-warm/20 text-nc-warm border border-nc-warm/30 font-semibold">HC</span>
+        <span class="text-nc-fg-muted">&rarr;</span>
+        <span class="px-4 py-2 rounded-lg bg-nc-accent/20 text-nc-accent border border-nc-accent/30 font-semibold">SC</span>
+        <span class="text-nc-fg-muted">&rarr;</span>
+        <span class="px-4 py-2 rounded-lg bg-nc-gold/20 text-nc-gold border border-nc-gold/30 font-semibold">FC</span>
+        <span class="text-nc-fg-muted">&rarr;</span>
+        <span class="px-4 py-2 rounded-lg bg-nc-accent/20 text-nc-accent border border-nc-accent/30 font-semibold">PC</span>
+        <span class="text-nc-fg-muted">&rarr;</span>
+        <span class="px-4 py-2 rounded-lg bg-nc-warm/20 text-nc-warm border border-nc-warm/30 font-semibold">RC</span>
+        <span class="text-nc-fg-muted">&rarr;</span>
+        <span class="px-4 py-2 rounded-lg bg-nc-gold/20 text-nc-gold border border-nc-gold/30 font-semibold">IC</span>
+      </div>
+      <p class="text-center text-nc-fg-muted text-sm mt-4">HC overrides everything. SC applies family lens. FC constrains spend.</p>
+    </div>
+  </Section>
+
+  <!-- Morning Briefing Preview -->
+  <Section dark>
+    <SectionHeader
+      eyebrow="Morning Brief"
+      title="Wake up to compound intelligence"
+      subtitle="Each commander runs its overnight cycle. The Briefing Compositor assembles a single daily brief, delivered via Telegram before you open your laptop."
+    />
+    <div class="max-w-2xl mx-auto">
+      <div class="bg-nc-elevated rounded-xl border border-nc-border p-6 font-mono text-sm space-y-4">
+        <div class="text-nc-fg-muted text-xs uppercase tracking-wider">Morning Brief — Tue 4 Mar 2026</div>
+        <div class="border-l-2 border-nc-warm pl-4">
+          <span class="text-nc-warm font-semibold">HC</span>
+          <span class="text-nc-fg-dim"> — Physio appointment at 10am. Light morning recommended.</span>
+        </div>
+        <div class="border-l-2 border-nc-accent pl-4">
+          <span class="text-nc-accent font-semibold">SC</span>
+          <span class="text-nc-fg-dim"> — 3 priorities today: BMS invoice (overdue), NC v1.0 release prep, Greg follow-up.</span>
+        </div>
+        <div class="border-l-2 border-nc-gold pl-4">
+          <span class="text-nc-gold font-semibold">FC</span>
+          <span class="text-nc-fg-dim"> — Cash position: $12,400. BMS invoice #847 overdue 7 days ($4,200). Runway: 6.2 weeks.</span>
+        </div>
+        <div class="border-l-2 border-nc-accent pl-4">
+          <span class="text-nc-accent font-semibold">PC</span>
+          <span class="text-nc-fg-dim"> — NC: 3 PRs pending review. Dexinator: inactive 16 days (threshold: 14d).</span>
+        </div>
+        <div class="border-l-2 border-nc-warm pl-4">
+          <span class="text-nc-warm font-semibold">RC</span>
+          <span class="text-nc-fg-dim"> — Greg advisory: last contact 28 days ago (threshold: 30d). Birthday in 5 days.</span>
+        </div>
+        <div class="border-l-2 border-nc-gold pl-4">
+          <span class="text-nc-gold font-semibold">IC</span>
+          <span class="text-nc-fg-dim"> — BTC +4.2% overnight. Portfolio allocation 3% over target. No action needed.</span>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Event Bus Examples -->
+  <Section>
+    <SectionHeader
+      eyebrow="Event Bus"
+      title="Intelligence compounds across domains"
+      subtitle="When your cash flow shifts, your strategy adapts. When a relationship decays, your projects get flagged."
+    />
+    <div class="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+      {eventExamples.map((ex) => (
+        <Card>
+          <div class="font-mono text-xs text-nc-accent mb-2">{ex.event}</div>
+          <div class="text-nc-fg-dim text-sm mb-3">
+            <span class="text-nc-fg font-medium">{ex.from}</span>
+            <span class="text-nc-fg-muted"> &rarr; </span>
+            <span class="text-nc-fg font-medium">{ex.to}</span>
+          </div>
+          <p class="text-nc-fg-muted text-sm">{ex.action}</p>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Individual Commanders -->
+  <Section dark>
+    <SectionHeader
+      eyebrow="The Six"
+      title="Each commander, in detail"
+    />
+    <div class="space-y-8">
+      {commanders.map((cmd) => (
+        <div class="rounded-xl border border-nc-border bg-nc-surface p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
+            <span class="font-mono text-3xl font-bold text-nc-accent">{cmd.abbr}</span>
+            <div class="flex-1">
+              <h3 class="text-nc-fg text-xl font-display">{cmd.name}</h3>
+              <p class="text-nc-fg-dim italic">"{cmd.question}"</p>
+            </div>
+            <Badge variant={cmd.variant}>{cmd.statusLabel}</Badge>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
+            <div>
+              <h4 class="text-nc-fg-muted font-mono text-xs uppercase tracking-wider mb-2">Domain</h4>
+              <p class="text-nc-fg-dim">{cmd.domain}</p>
+            </div>
+            <div>
+              <h4 class="text-nc-fg-muted font-mono text-xs uppercase tracking-wider mb-2">Cadence</h4>
+              <p class="text-nc-fg-dim">{cmd.cadence}</p>
+            </div>
+            <div>
+              <h4 class="text-nc-fg-muted font-mono text-xs uppercase tracking-wider mb-2">Data Sources</h4>
+              <p class="text-nc-fg-dim">{cmd.sources}</p>
+            </div>
+            <div>
+              <h4 class="text-nc-fg-muted font-mono text-xs uppercase tracking-wider mb-2">Intelligence</h4>
+              <ul class="space-y-1">
+                {cmd.intelligence.map((item) => (
+                  <li class="text-nc-fg-dim flex items-start gap-2">
+                    <span class="text-nc-accent mt-0.5">&#9654;</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-nc-fg-muted font-mono text-xs uppercase tracking-wider mb-2">Actions</h4>
+              <p class="text-nc-fg-dim">{cmd.actions}</p>
+            </div>
+            <div>
+              <h4 class="text-nc-fg-muted font-mono text-xs uppercase tracking-wider mb-2">Key Insight</h4>
+              <p class="text-nc-fg-dim">{cmd.insight}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- CTA -->
+  <Section>
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-display text-4xl text-nc-fg mb-6">Six domains. One intelligence layer.</h2>
+      <p class="text-nc-fg-dim mb-8">The commander suite ships iteratively across four phases. Join the waitlist to get early access as each phase lands.</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <Button href="/waitlist" variant="primary">Join Waitlist</Button>
+        <Button href="/architecture" variant="secondary">Explore the Architecture</Button>
+      </div>
+    </div>
+  </Section>
+
 </Layout>

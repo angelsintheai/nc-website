@@ -33,49 +33,49 @@ const problemCards = [
 const commanders = [
   {
     abbr: 'SC',
-    name: 'Scanner Commander',
-    question: 'What is the state of this project?',
-    description: 'FTS5 codebase analysis, health scoring, documentation freshness, technical debt quantification.',
-    status: 'Shipping',
+    name: 'Strategic Commander',
+    question: 'What should I do right now and why?',
+    description: 'Priority decisions, resource allocation, goal tracking, weekly reviews. Synthesises from all other commanders.',
+    status: 'Phase 1',
     variant: 'accent' as const,
   },
   {
     abbr: 'RC',
-    name: 'Resource Commander',
-    question: 'What resources do I have and what do they cost?',
-    description: 'CPU/memory governor, cloud spend tracking, API key lifecycle, model routing optimization.',
-    status: 'Phase 2',
-    variant: 'gold' as const,
+    name: 'Relationships Commander',
+    question: 'Who matters and what do they need from me?',
+    description: 'Relationship health scoring, decay detection, meeting pre-briefs, warm intro mapping, sentiment analysis.',
+    status: 'Phase 3',
+    variant: 'warm' as const,
   },
   {
     abbr: 'FC',
-    name: 'Financial Commander',
-    question: 'What is the financial position of my project?',
-    description: 'Runway calculation, burn rate, invoice tracking, cost attribution across infrastructure.',
+    name: 'Finances Commander',
+    question: 'Can I afford this and am I meeting my obligations?',
+    description: 'Cash flow projection, expense tracking, invoice aging, burn rate, runway calculation, tax compliance.',
     status: 'Phase 2',
     variant: 'gold' as const,
   },
   {
     abbr: 'IC',
-    name: 'Intelligence Commander',
-    question: 'What should I be paying attention to?',
-    description: 'Cross-project pattern detection, anomaly alerting, competitive intelligence, decision memory.',
+    name: 'Investments Commander',
+    question: 'What are my assets worth and what should I change?',
+    description: 'Portfolio monitoring, rebalancing signals, market correlation, position tracking.',
     status: 'Phase 2',
     variant: 'gold' as const,
   },
   {
     abbr: 'PC',
-    name: 'Project Commander',
-    question: 'What needs to happen next and in what order?',
-    description: 'Sprint planning, dependency resolution, deadline tracking, multi-project coordination.',
-    status: 'Phase 3',
-    variant: 'warm' as const,
+    name: 'Projects Commander',
+    question: 'Are my projects healthy and am I making progress?',
+    description: 'Project inactivity detection, dependency chain analysis, velocity tracking, milestone risk scoring.',
+    status: 'Phase 1',
+    variant: 'accent' as const,
   },
   {
     abbr: 'HC',
-    name: 'Human Commander',
-    question: 'How do I communicate this to stakeholders?',
-    description: 'Status reports, investor updates, changelog generation, stakeholder-appropriate summaries.',
+    name: 'Health Commander',
+    question: 'Am I well enough to do what I\'m trying to do?',
+    description: 'Energy pattern tracking, appointment reminders, medication alerts, recovery monitoring. Overrides all other commanders.',
     status: 'Phase 3',
     variant: 'warm' as const,
   },
@@ -84,45 +84,45 @@ const commanders = [
 const memoryLayers = [
   {
     layer: 'L1',
-    name: 'Session Memory',
-    description: 'Per-session context, tool history, conversation state. The foundation everything else builds on.',
+    name: 'Agent Hot Memory',
+    description: 'Per-agent isolated context. Named agents from persona templates, each with unique soul, tools, and permissions.',
     color: 'nc-accent',
     status: 'Shipping',
   },
   {
     layer: 'L2',
-    name: 'Project Memory',
-    description: 'Cross-session vault. Architectural decisions, learnings, conventions. Your project\'s permanent brain.',
+    name: 'Cold Memory',
+    description: 'All conversations indexed and searchable. Topic-tagged, entity-linked, cross-agent queries. Your project\'s permanent brain.',
     color: 'nc-secondary',
-    status: 'Shipping',
+    status: 'Month 3',
   },
   {
     layer: 'L3',
-    name: 'Cross-Project Memory',
-    description: 'Patterns that span repositories. Shared infrastructure knowledge, organizational conventions.',
+    name: 'Team Hot Memory',
+    description: 'Agent swarms with shared conversation context. Multiple AI advisors in group chat, reaching consensus.',
     color: 'nc-gold',
-    status: 'Phase 2',
+    status: 'Post-Launch',
   },
   {
     layer: 'L4',
-    name: 'Fleet Memory',
-    description: 'Multi-machine, multi-user intelligence. Team patterns, institutional knowledge, distributed coordination.',
+    name: 'Federated Agent Memory',
+    description: 'Agents negotiate across Holochain membranes. Cryptographic boundaries, digital attestations, sovereign by design.',
     color: 'nc-warm',
-    status: 'Phase 3',
+    status: 'Post-Funding',
   },
 ];
 
 const stats = [
-  { value: '41,000+', label: 'lines of Go' },
-  { value: '208', label: 'tests' },
+  { value: '160K+', label: 'lines of Go' },
+  { value: '1,200+', label: 'tests' },
+  { value: '500+', label: 'files' },
   { value: '9', label: 'verified models' },
-  { value: '700ms', label: 'cloud response' },
 ];
 
 const proofPoints = [
-  { value: '37+', label: 'active projects monitored' },
+  { value: '160K+', label: 'lines of Go (37K test lines)' },
+  { value: '1,200+', label: 'tests across 500+ files' },
   { value: '1st Place', label: 'UTS Startups AI 2025' },
-  { value: '41K+', label: 'lines of Go' },
   { value: 'Apache 2.0', label: 'open source core' },
 ];
 ---
@@ -293,7 +293,7 @@ const proofPoints = [
         <Card>
           <div class="flex items-center gap-3 mb-4">
             <span class={`font-mono text-${layer.color} text-lg font-bold`}>{layer.layer}</span>
-            <Badge variant={layer.status === 'Shipping' ? 'accent' : layer.status === 'Phase 2' ? 'gold' : 'warm'}>
+            <Badge variant={layer.status === 'Shipping' ? 'accent' : layer.status === 'Post-Funding' ? 'warm' : 'gold'}>
               {layer.status}
             </Badge>
           </div>

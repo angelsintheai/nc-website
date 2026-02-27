@@ -1,95 +1,130 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Section from '../../components/Section.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import Card from '../../components/Card.astro';
+import Button from '../../components/Button.astro';
 
-
-const values = [
-  {
-    icon: '🏠',
-    title: 'Local-First',
-    description: 'Your code stays on your machine. Privacy is not optional—it\'s foundational.',
-  },
-  {
-    icon: '🔓',
-    title: 'No Lock-In',
-    description: 'Works with any IDE, any AI provider. We earn your loyalty through value, not captivity.',
-  },
-  {
-    icon: '🌱',
-    title: 'Beautiful Economy',
-    description: 'Fair pricing that grows businesses and serves developers, not extracts from them.',
-  },
-  {
-    icon: '🔑',
-    title: 'BYOK Philosophy',
-    description: 'Bring Your Own Keys. No API middleman, no markup on your AI costs.',
-  },
+const credentials = [
+  '35+ years computing (started 1982)',
+  '1st Place, UTS Startups AI Pitch Competition 2025',
+  'UTS Alumnus',
+  'Founder, AI Sydney (community)',
+  'Founder, Australian Institute of AI Pty Ltd',
+  'Founder, Augmentium AI Pty Ltd',
+  'Founder, Business Marketing Systems (since 2009)',
+  'Built 160K+ lines of Go using AI-assisted parallel development',
 ];
 ---
 
 <Layout title="About - Neural Commander">
-  <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto">
-      <!-- Hero -->
-      <div class="text-center mb-16">
-        <h1 class="text-4xl sm:text-5xl font-bold text-white mb-6">
-          The Story Behind <span class="gradient-text">Neural Commander</span>
-        </h1>
-        <p class="text-xl text-nc-light/80 max-w-2xl mx-auto">
-          Built by developers, for developers. Solving the problems we face every day.
-        </p>
-      </div>
 
-      <!-- Origin Story -->
-      <div class="bg-nc-dark rounded-2xl p-8 border border-white/10 mb-20">
-        <h2 class="text-2xl font-bold text-white mb-6">The Dexinator Bug</h2>
-        <div class="grid md:grid-cols-2 gap-8 items-center">
-          <div>
-            <p class="text-nc-light/80 mb-4">
-              It started with a bug in Dexinator—our decentralized perps DEX trading terminal. A persistent
-              bug that kept recurring because Claude Code would forget the context of previous sessions.
-            </p>
-            <p class="text-nc-light/80 mb-4">
-              Every morning, we'd explain the same architecture. Every afternoon, we'd re-establish the same
-              decisions. The AI was brilliant in the moment but had no memory between sessions.
-            </p>
-            <p class="text-nc-light/80">
-              <span class="text-nc-blue-light font-semibold">Neural Commander</span> was born from this
-              frustration—a persistent intelligence layer that remembers what your AI assistants forget.
-            </p>
-          </div>
-          <div class="bg-gradient-to-br from-nc-blue/20 to-nc-blue/20 rounded-xl p-8 text-center">
-            <div class="text-8xl mb-4">📊</div>
-            <div class="text-white font-semibold">Dexinator</div>
-            <div class="text-nc-light/60 text-sm">The project where it all began</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Values -->
-      <div class="mb-20">
-        <h2 class="text-2xl font-bold text-white mb-8 text-center">Our Philosophy</h2>
-        <div class="grid sm:grid-cols-2 gap-6">
-          {values.map((value) => (
-            <div class="bg-nc-dark rounded-2xl p-6 border border-white/10">
-              <div class="text-4xl mb-4">{value.icon}</div>
-              <h3 class="text-white font-semibold text-lg mb-2">{value.title}</h3>
-              <p class="text-nc-light/70">{value.description}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <!-- Team CTA -->
-      <div class="text-center bg-nc-dark rounded-2xl p-12 border border-white/10">
-        <h2 class="text-2xl font-bold text-white mb-4">Meet the Team</h2>
-        <p class="text-nc-light/80 mb-8">Learn about the people building Neural Commander.</p>
-        <a
-          href="/about/team"
-          class="inline-flex items-center px-8 py-4 rounded-xl bg-nc-blue hover:bg-nc-blue-dark text-white font-semibold text-lg transition-all hover:scale-105"
-        >
-          View Team
-        </a>
-      </div>
+  <!-- Hero -->
+  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto text-center">
+      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+        Built from operational scars,<br/>not product imagination
+      </h1>
+      <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
+        Neural Commander exists because its founder needed it. Every feature was born from
+        a real failure, a real loss, or a real limitation encountered while building real products.
+      </p>
     </div>
   </section>
+
+  <!-- The Dexinator Story -->
+  <Section dark>
+    <SectionHeader
+      eyebrow="Origin"
+      title="The Dexinator bug"
+    />
+    <div class="max-w-3xl mx-auto space-y-6">
+      <p class="text-nc-fg-dim text-lg leading-relaxed">
+        It started with a trading bot. Dexinator — a decentralized perps DEX terminal — hit a
+        persistent bug. A system crash wiped the Claude Code session, taking with it the requirement
+        context, the architectural decisions, and the debugging progress. The capital accounting
+        logic was wrong, and the context needed to fix it was gone.
+      </p>
+      <p class="text-nc-fg-dim text-lg leading-relaxed">
+        Every morning: re-explain the architecture. Every afternoon: re-establish the same decisions.
+        The AI was brilliant in the moment but had the memory of a goldfish.
+      </p>
+      <p class="text-nc-fg-dim text-lg leading-relaxed">
+        That was the moment Neural Commander stopped being an idea and started being a necessity.
+        A persistent intelligence layer that survives crashes, survives session boundaries, and
+        runs on your hardware so no vendor can take it away.
+      </p>
+    </div>
+  </Section>
+
+  <!-- Three Commanders Prototype -->
+  <Section>
+    <SectionHeader
+      eyebrow="Prototype"
+      title="Three commanders, one founder"
+    />
+    <div class="max-w-3xl mx-auto space-y-6">
+      <p class="text-nc-fg-dim text-lg leading-relaxed">
+        Before the six-commander architecture existed in code, it existed as a manual prototype:
+        three parallel Claude Code sessions, each assigned a specialised role. CC1 handled
+        infrastructure. CC2 handled features. CC3 handled testing and intelligence.
+      </p>
+      <p class="text-nc-fg-dim text-lg leading-relaxed">
+        Running three AI sessions simultaneously, context-switching between them, manually
+        carrying decisions from one to another — this is what Neural Commander automates.
+        The event bus, the shared vault, the morning briefing compositor — all of it was
+        prototyped by hand before it was built in Go.
+      </p>
+      <p class="text-nc-fg-dim text-lg leading-relaxed">
+        160,000+ lines of production Go later, the prototype has become the product.
+      </p>
+    </div>
+  </Section>
+
+  <!-- Founder -->
+  <Section dark>
+    <div class="max-w-4xl mx-auto grid lg:grid-cols-2 gap-12 items-start">
+      <div>
+        <p class="text-nc-accent font-mono text-sm tracking-widest uppercase mb-4">Founder</p>
+        <h2 class="font-display text-3xl sm:text-4xl text-nc-fg mb-6">Bradley C Hughes</h2>
+        <ul class="space-y-3">
+          {credentials.map((cred) => (
+            <li class="flex items-start gap-3 text-nc-fg-dim text-sm">
+              <span class="text-nc-accent mt-0.5">&#9654;</span>
+              {cred}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="space-y-6">
+        <Card>
+          <h3 class="text-nc-fg font-mono text-sm font-semibold mb-2">Contact</h3>
+          <p class="text-nc-fg-dim text-sm">bradley@artilect.ventures</p>
+        </Card>
+        <Card>
+          <h3 class="text-nc-fg font-mono text-sm font-semibold mb-2">Social</h3>
+          <div class="space-y-1 text-nc-fg-dim text-sm">
+            <p>@angelsintheai (LinkedIn, X)</p>
+            <p>@angelsintheais (Telegram)</p>
+          </div>
+        </Card>
+        <Card>
+          <h3 class="text-nc-fg font-mono text-sm font-semibold mb-2">Company</h3>
+          <p class="text-nc-fg-dim text-sm">Artilect Ventures Pty Ltd<br/>Sydney, Australia</p>
+        </Card>
+      </div>
+    </div>
+  </Section>
+
+  <!-- CTA -->
+  <Section>
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-display text-4xl text-nc-fg mb-8">The architecture speaks for itself.</h2>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <Button href="/architecture" variant="primary">Explore the Architecture</Button>
+        <Button href="/waitlist" variant="secondary">Join Waitlist</Button>
+      </div>
+    </div>
+  </Section>
+
 </Layout>

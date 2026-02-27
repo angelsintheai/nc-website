@@ -2,17 +2,216 @@
 import Layout from '../../layouts/Layout.astro';
 import Section from '../../components/Section.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
+import Card from '../../components/Card.astro';
+import Badge from '../../components/Badge.astro';
+import Button from '../../components/Button.astro';
+
+const capabilities = [
+  {
+    id: 'session-intelligence',
+    eyebrow: 'Core',
+    title: 'Session Intelligence',
+    description: 'Your AI context persists across crashes, restarts, and tool switches.',
+    features: [
+      'Automatic extraction from Claude Code, Cursor, Copilot sessions',
+      'Structured context preservation in local SQLite',
+      'Session resume with full context restoration',
+      'Cross-session intelligence linking',
+      '37+ active projects monitored',
+    ],
+  },
+  {
+    id: 'provider-gateway',
+    eyebrow: 'Routing',
+    title: 'Provider Gateway',
+    description: 'Privacy-aware routing across local and cloud AI models.',
+    features: [
+      'Local-first: Ollama for zero-cost, zero-telemetry inference',
+      'Cloud routing: Groq, OpenRouter, Cerebras with your API keys',
+      'Privacy classification: sensitive queries route locally automatically',
+      '9 models verified at 100% structured tool-calling reliability',
+      'Failover chain: if primary model fails, automatic cascade',
+    ],
+  },
+  {
+    id: 'persona-agents',
+    eyebrow: 'Agents',
+    title: 'Persona Agents',
+    description: 'Named AI advisors with isolated memory and unique capabilities.',
+    features: [
+      'Persona templates: strategist, analyst, operator, business analyst',
+      'Per-persona hot memory isolation (Layer 1 architecture)',
+      'Custom soul.md files define personality, expertise, boundaries',
+      'Switch agents without losing context',
+      'Foundation for Premium Licensed Personas (Year 2+)',
+    ],
+  },
+  {
+    id: 'encrypted-vault',
+    eyebrow: 'Storage',
+    title: 'Encrypted Vault',
+    description: 'Your institutional knowledge, searchable and sovereign.',
+    features: [
+      'Obsidian vault integration',
+      'PII detection and encryption gate',
+      'Zero telemetry, zero cloud dependency',
+      'Markdown-native, human-readable',
+      'VaultAccessGrants control which agents see what',
+    ],
+  },
+  {
+    id: 'telegram-access',
+    eyebrow: 'Interface',
+    title: 'Telegram Access',
+    description: 'Your AI basestation in your pocket.',
+    features: [
+      'Query your vault from anywhere',
+      'Talk to your persona agents',
+      'Receive morning briefings and proactive alerts',
+      'Approve queued actions on the go',
+      'Works over any mobile connection',
+    ],
+  },
+];
 ---
 
 <Layout title="Platform Capabilities - Neural Commander">
-  <Section class="pt-32">
+
+  <!-- Hero -->
+  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto text-center">
+      <Badge variant="accent" class="mb-8">Shipping March 2026</Badge>
+      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+        Your hardware. Your intelligence. Your rules.
+      </h1>
+      <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
+        Neural Commander is a Go daemon that runs on your machine. It extracts structured
+        intelligence from your AI sessions, maintains an encrypted knowledge vault, routes
+        queries across local and cloud models, and gives you full control from Telegram.
+      </p>
+    </div>
+  </section>
+
+  <!-- Capabilities -->
+  {capabilities.map((cap, i) => (
+    <Section dark={i % 2 === 0} id={cap.id}>
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class:list={[i % 2 !== 0 && 'lg:order-2']}>
+          <p class="text-nc-accent font-mono text-sm tracking-widest uppercase mb-4">{cap.eyebrow}</p>
+          <h2 class="font-display text-3xl sm:text-4xl text-nc-fg mb-4">{cap.title}</h2>
+          <p class="text-nc-fg-dim text-lg mb-6">{cap.description}</p>
+          <ul class="space-y-3">
+            {cap.features.map((feature) => (
+              <li class="flex items-start gap-3 text-nc-fg-dim text-sm">
+                <span class="text-nc-accent mt-0.5">&#9654;</span>
+                {feature}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class:list={['rounded-xl border border-nc-border bg-nc-elevated p-8', i % 2 !== 0 && 'lg:order-1']}>
+          <div class="font-mono text-sm space-y-2">
+            {cap.id === 'session-intelligence' && (
+              <Fragment>
+                <div class="text-nc-fg-muted"># Session recovered after crash</div>
+                <div class="text-nc-accent">$ nc session resume</div>
+                <div class="text-nc-fg-dim">Restoring context from 3 sessions...</div>
+                <div class="text-nc-fg-dim">  [1] claude-code: NC v1.0 release prep (2.4h)</div>
+                <div class="text-nc-fg-dim">  [2] cursor: API endpoint refactor (45m)</div>
+                <div class="text-nc-fg-dim">  [3] copilot: test suite expansion (1.1h)</div>
+                <div class="text-nc-accent">Context merged. 847 decisions preserved.</div>
+              </Fragment>
+            )}
+            {cap.id === 'provider-gateway' && (
+              <Fragment>
+                <div class="text-nc-fg-muted"># Provider Gateway routing</div>
+                <div class="text-nc-fg-dim">query: "review this contract clause"</div>
+                <div class="text-nc-gold">PII detected → routing locally</div>
+                <div class="text-nc-fg-dim">provider: ollama/llama3.1:8b</div>
+                <div class="text-nc-accent">response: 340ms, zero telemetry</div>
+                <div class="text-nc-fg-dim mt-2">query: "summarise this public repo"</div>
+                <div class="text-nc-fg-dim">provider: groq/llama-3.3-70b</div>
+                <div class="text-nc-accent">response: 680ms, cloud-safe</div>
+              </Fragment>
+            )}
+            {cap.id === 'persona-agents' && (
+              <Fragment>
+                <div class="text-nc-fg-muted"># Active persona agents</div>
+                <div class="text-nc-accent">strategist</div>
+                <div class="text-nc-fg-dim">  soul: strategic-advisor.md</div>
+                <div class="text-nc-fg-dim">  memory: 2,341 entries (isolated)</div>
+                <div class="text-nc-accent">analyst</div>
+                <div class="text-nc-fg-dim">  soul: market-analyst.md</div>
+                <div class="text-nc-fg-dim">  memory: 891 entries (isolated)</div>
+                <div class="text-nc-accent">operator</div>
+                <div class="text-nc-fg-dim">  soul: ops-manager.md</div>
+                <div class="text-nc-fg-dim">  memory: 1,547 entries (isolated)</div>
+              </Fragment>
+            )}
+            {cap.id === 'encrypted-vault' && (
+              <Fragment>
+                <div class="text-nc-fg-muted"># Vault query</div>
+                <div class="text-nc-accent">$ nc vault search "pricing decision"</div>
+                <div class="text-nc-fg-dim">Found 3 entries across 2 projects:</div>
+                <div class="text-nc-fg-dim">  [NC] Founders' Rate locked at $12/mo</div>
+                <div class="text-nc-fg-dim">  [NC] Annual discount: 15%</div>
+                <div class="text-nc-fg-dim">  [BMS] Hourly rate: $185 AUD</div>
+                <div class="text-nc-gold">PII gate: 0 fields redacted (CLI=max trust)</div>
+              </Fragment>
+            )}
+            {cap.id === 'telegram-access' && (
+              <Fragment>
+                <div class="text-nc-fg-muted"># Telegram → NC</div>
+                <div class="text-nc-fg-dim">You: "What's my cash position?"</div>
+                <div class="text-nc-accent">FC: $12,400 across 3 accounts.</div>
+                <div class="text-nc-accent">    Runway: 6.2 weeks at current burn.</div>
+                <div class="text-nc-accent">    BMS invoice #847 overdue 7 days.</div>
+                <div class="text-nc-fg-dim mt-2">You: "Draft a follow-up for that invoice"</div>
+                <div class="text-nc-accent">Drafted. Approve to send?</div>
+                <div class="text-nc-fg-dim">[Approve] [Edit] [Cancel]</div>
+              </Fragment>
+            )}
+          </div>
+        </div>
+      </div>
+    </Section>
+  ))}
+
+  <!-- Tech Stack -->
+  <Section dark>
     <SectionHeader
-      eyebrow="Platform"
-      title="Platform Capabilities"
-      subtitle="Self-sovereign AI infrastructure that runs on your hardware, remembers everything, and you control from anywhere. Full page coming soon."
+      eyebrow="Under the hood"
+      title="Built for permanence"
     />
-    <div class="text-center">
-      <a href="/" class="text-nc-accent hover:text-nc-accent-dim transition-colors">&larr; Back to home</a>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
+      <Card>
+        <div class="text-nc-accent font-mono text-sm font-semibold mb-2">Go</div>
+        <p class="text-nc-fg-dim text-sm">160,000+ lines across 500+ files. Single binary.</p>
+      </Card>
+      <Card>
+        <div class="text-nc-accent font-mono text-sm font-semibold mb-2">SQLite + FTS5</div>
+        <p class="text-nc-fg-dim text-sm">Local-first storage. Full-text search. Zero server required.</p>
+      </Card>
+      <Card>
+        <div class="text-nc-accent font-mono text-sm font-semibold mb-2">1,200+ Tests</div>
+        <p class="text-nc-fg-dim text-sm">37,000+ lines of test code. 23% test ratio.</p>
+      </Card>
+      <Card>
+        <div class="text-nc-accent font-mono text-sm font-semibold mb-2">Apache 2.0</div>
+        <p class="text-nc-fg-dim text-sm">Open core. Fork it, audit it, own it.</p>
+      </Card>
     </div>
   </Section>
+
+  <!-- CTA -->
+  <Section>
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-display text-4xl text-nc-fg mb-6">Run it on your hardware. Control it from your phone.</h2>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <Button href="/waitlist" variant="primary">Join Waitlist</Button>
+        <Button href="/commanders" variant="secondary">Meet the Commanders</Button>
+      </div>
+    </div>
+  </Section>
+
 </Layout>
