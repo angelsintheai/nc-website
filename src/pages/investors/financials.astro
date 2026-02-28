@@ -1,209 +1,272 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Section from '../../components/Section.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import Card from '../../components/Card.astro';
+import Badge from '../../components/Badge.astro';
+import Button from '../../components/Button.astro';
+
+const projections = [
+  { month: '3', pro: '40', team: '5', mrr: '$575', arr: '$6,900' },
+  { month: '6', pro: '80', team: '15', mrr: '$1,805', arr: '$21,660' },
+  { month: '9', pro: '120', team: '30', mrr: '$2,850', arr: '$34,200' },
+  { month: '12', pro: '148', team: '45', mrr: '$3,762', arr: '$45,144' },
+  { month: '15', pro: '200', team: '65', mrr: '$5,035', arr: '$60,420' },
+  { month: '18', pro: '350', team: '100', mrr: '$8,550', arr: '$102,600' },
+];
+
+const milestones = [
+  { target: 'Month 1 end', criteria: 'Event bus, state store, action queue, channel abstraction passing tests' },
+  { target: 'Month 2 end', criteria: 'Morning briefing generating from real data, action queue functional' },
+  { target: 'Month 3 end', criteria: 'Binary downloadable, nc setup works, 3 channels live' },
+  { target: 'Month 3.5', criteria: '100 founding users at $12/mo Founders\' Rate' },
+  { target: 'Month 5 end', criteria: 'Financial briefing section generating from real data' },
+  { target: 'Month 6', criteria: '$1,805 MRR, 80 Pro subscribers, 15 team seats' },
+];
 ---
 
 <Layout title="Financial Model - Neural Commander Investors">
-  <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-4xl mx-auto">
-      <div class="mb-8">
-        <a href="/investors" class="text-nc-blue-light hover:text-white transition-colors text-sm">
-          ← Back to Investor Portal
-        </a>
-      </div>
 
-      <h1 class="text-4xl font-bold text-white mb-8">Financial Model</h1>
-
-      <div class="prose prose-invert max-w-none">
-        <!-- Pricing Tiers -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-white/10 mb-8">
-          <h2 class="text-2xl font-bold text-white mb-6 mt-0">Pricing Structure</h2>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-              <thead>
-                <tr class="border-b border-white/10">
-                  <th class="text-left text-nc-light/60 pb-3">Tier</th>
-                  <th class="text-right text-nc-light/60 pb-3">Price</th>
-                  <th class="text-left text-nc-light/60 pb-3 pl-4">Target</th>
-                  <th class="text-right text-nc-light/60 pb-3">Gross Margin</th>
-                </tr>
-              </thead>
-              <tbody class="text-nc-light/80">
-                <tr class="border-b border-white/5">
-                  <td class="py-3 text-white font-medium">Community</td>
-                  <td class="text-right">Free</td>
-                  <td class="pl-4">Solo developers</td>
-                  <td class="text-right">—</td>
-                </tr>
-                <tr class="border-b border-white/5">
-                  <td class="py-3 text-white font-medium">Pro (1-4 users)</td>
-                  <td class="text-right text-nc-blue-light">$12/user/mo</td>
-                  <td class="pl-4">Individuals & small teams</td>
-                  <td class="text-right text-nc-green">93%</td>
-                </tr>
-                <tr class="border-b border-white/5">
-                  <td class="py-3 text-white font-medium">Team (5-10 users)</td>
-                  <td class="text-right text-nc-blue-light">$10/user/mo</td>
-                  <td class="pl-4">Growing teams (17% discount)</td>
-                  <td class="text-right text-nc-green">95%</td>
-                </tr>
-                <tr>
-                  <td class="py-3 text-white font-medium">Enterprise (10+)</td>
-                  <td class="text-right text-nc-blue-light">Custom</td>
-                  <td class="pl-4">Large organizations</td>
-                  <td class="text-right text-nc-green">96%</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Unit Economics -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-white/10 mb-8">
-          <h2 class="text-2xl font-bold text-white mb-6 mt-0">Unit Economics</h2>
-          <div class="grid md:grid-cols-3 gap-6">
-            <div class="text-center">
-              <div class="text-4xl font-bold text-nc-blue-light mb-2">$144</div>
-              <div class="text-white font-medium">Annual Pro Revenue</div>
-              <div class="text-nc-light/60 text-sm">per user</div>
-            </div>
-            <div class="text-center">
-              <div class="text-4xl font-bold text-nc-green mb-2">93%+</div>
-              <div class="text-white font-medium">Gross Margin</div>
-              <div class="text-nc-light/60 text-sm">software-based</div>
-            </div>
-            <div class="text-center">
-              <div class="text-4xl font-bold text-nc-blue mb-2">&lt;$15</div>
-              <div class="text-white font-medium">CAC Target</div>
-              <div class="text-nc-light/60 text-sm">PLG motion</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Revenue Projections -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-white/10 mb-8">
-          <h2 class="text-2xl font-bold text-white mb-6 mt-0">Revenue Projections</h2>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-              <thead>
-                <tr class="border-b border-white/10">
-                  <th class="text-left text-nc-light/60 pb-3">Metric</th>
-                  <th class="text-right text-nc-light/60 pb-3">Year 1</th>
-                  <th class="text-right text-nc-light/60 pb-3">Year 2</th>
-                  <th class="text-right text-nc-light/60 pb-3">Year 3</th>
-                </tr>
-              </thead>
-              <tbody class="text-nc-light/80">
-                <tr class="border-b border-white/5">
-                  <td class="py-3 text-white font-medium">Free Users</td>
-                  <td class="text-right">18,400</td>
-                  <td class="text-right">76,000</td>
-                  <td class="text-right">229,200</td>
-                </tr>
-                <tr class="border-b border-white/5">
-                  <td class="py-3 text-white font-medium">Pro Users</td>
-                  <td class="text-right">1,840</td>
-                  <td class="text-right">7,600</td>
-                  <td class="text-right">22,920</td>
-                </tr>
-                <tr class="border-b border-white/5">
-                  <td class="py-3 text-white font-medium">Team Subscriptions</td>
-                  <td class="text-right">18</td>
-                  <td class="text-right">76</td>
-                  <td class="text-right">229</td>
-                </tr>
-                <tr class="border-b border-white/5">
-                  <td class="py-3 text-white font-medium">Pro MRR</td>
-                  <td class="text-right text-nc-green">$22,080</td>
-                  <td class="text-right text-nc-green">$91,200</td>
-                  <td class="text-right text-nc-green">$275,040</td>
-                </tr>
-                <tr class="border-b border-white/5">
-                  <td class="py-3 text-white font-medium">Team MRR</td>
-                  <td class="text-right text-nc-green">$1,782</td>
-                  <td class="text-right text-nc-green">$7,524</td>
-                  <td class="text-right text-nc-green">$22,671</td>
-                </tr>
-                <tr class="bg-white/5">
-                  <td class="py-3 text-white font-bold">Total ARR</td>
-                  <td class="text-right text-nc-blue-light font-bold">$265K</td>
-                  <td class="text-right text-nc-blue-light font-bold">$1.1M</td>
-                  <td class="text-right text-nc-blue-light font-bold">$3.3M</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Key Assumptions -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-white/10 mb-8">
-          <h2 class="text-2xl font-bold text-white mb-6 mt-0">Key Assumptions</h2>
-          <div class="grid md:grid-cols-2 gap-4">
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-1">Free → Pro Conversion</div>
-              <div class="text-nc-blue-light font-bold text-xl">10%</div>
-              <div class="text-nc-light/60 text-sm">Industry average: 2-5%</div>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-1">Monthly Churn</div>
-              <div class="text-nc-blue-light font-bold text-xl">3%</div>
-              <div class="text-nc-light/60 text-sm">Dev tools average: 3-5%</div>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-1">LTV:CAC Ratio</div>
-              <div class="text-nc-blue-light font-bold text-xl">&gt;10x</div>
-              <div class="text-nc-light/60 text-sm">Healthy: 3x+</div>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-1">Break-Even</div>
-              <div class="text-nc-blue-light font-bold text-xl">Month 3-4</div>
-              <div class="text-nc-light/60 text-sm">At current run rate</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Use of Funds -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-white/10">
-          <h2 class="text-2xl font-bold text-white mb-6 mt-0">Use of Funds (Seed Round)</h2>
-          <div class="space-y-4">
-            <div>
-              <div class="flex justify-between mb-2">
-                <span class="text-white font-medium">Engineering (v2.0 + v3.0)</span>
-                <span class="text-nc-blue-light">50%</span>
-              </div>
-              <div class="h-2 bg-white/10 rounded-full">
-                <div class="h-2 bg-nc-blue rounded-full" style="width: 50%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between mb-2">
-                <span class="text-white font-medium">GTM & Marketing</span>
-                <span class="text-nc-blue-light">30%</span>
-              </div>
-              <div class="h-2 bg-white/10 rounded-full">
-                <div class="h-2 bg-nc-blue rounded-full" style="width: 30%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between mb-2">
-                <span class="text-white font-medium">Operations & Infrastructure</span>
-                <span class="text-nc-blue-light">20%</span>
-              </div>
-              <div class="h-2 bg-white/10 rounded-full">
-                <div class="h-2 bg-nc-green rounded-full" style="width: 20%"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-12 flex justify-between">
-        <a href="/investors/vision" class="text-nc-blue-light hover:text-white transition-colors">
-          ← Product Vision
-        </a>
-        <a href="/investors/market" class="text-nc-blue-light hover:text-white transition-colors">
-          Market Validation →
-        </a>
-      </div>
+  <!-- Hero -->
+  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto text-center">
+      <Badge variant="gold" class="mb-8">Financial Model</Badge>
+      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+        BYOK economics: 93-96% gross margins
+      </h1>
+      <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
+        Users bring their own API keys. NC processes intelligence locally. Zero inference costs.
+        Compare: Cursor charges $20/mo but pays ~40% in inference costs.
+      </p>
     </div>
   </section>
+
+  <!-- Revenue Model -->
+  <Section dark>
+    <SectionHeader eyebrow="Revenue" title="Pricing tiers" />
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
+      <Card>
+        <h3 class="text-nc-fg font-mono text-sm font-semibold uppercase tracking-wider mb-2">Community</h3>
+        <div class="text-3xl font-display text-nc-fg mb-1">Free</div>
+        <p class="text-nc-fg-muted text-xs mb-3">forever, Apache 2.0</p>
+        <p class="text-nc-fg-dim text-sm">NC Core, SC-Go CE, Provider Gateway (Ollama), Telegram + CLI</p>
+      </Card>
+      <Card>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-nc-fg font-mono text-sm font-semibold uppercase tracking-wider">Pro</h3>
+          <Badge variant="gold">$12 Founders'</Badge>
+        </div>
+        <div class="text-3xl font-display text-nc-fg mb-1">$19<span class="text-nc-fg-dim text-lg">/mo</span></div>
+        <p class="text-nc-fg-muted text-xs mb-3">$16.15/mo annual (15% off)</p>
+        <p class="text-nc-fg-dim text-sm">Multi-entity vaults, cloud sync, vector search, multi-persona, PII gate</p>
+      </Card>
+      <Card>
+        <h3 class="text-nc-fg font-mono text-sm font-semibold uppercase tracking-wider mb-2">Team</h3>
+        <div class="text-3xl font-display text-nc-fg mb-1">$19<span class="text-nc-fg-dim text-lg">/user/mo</span></div>
+        <p class="text-nc-fg-muted text-xs mb-3">5+ seats, $16.15 annual</p>
+        <p class="text-nc-fg-dim text-sm">Shared context (L3), centralised vault, admin dashboard, SSO</p>
+      </Card>
+      <Card>
+        <h3 class="text-nc-fg font-mono text-sm font-semibold uppercase tracking-wider mb-2">Enterprise</h3>
+        <div class="text-3xl font-display text-nc-fg mb-1">Custom</div>
+        <p class="text-nc-fg-muted text-xs mb-3">&nbsp;</p>
+        <p class="text-nc-fg-dim text-sm">On-prem, custom integrations, SLA, dedicated support</p>
+      </Card>
+    </div>
+  </Section>
+
+  <!-- Unit Economics -->
+  <Section>
+    <SectionHeader eyebrow="Unit Economics" title="Why BYOK = best economics in dev tools" />
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
+      <div class="text-center">
+        <div class="text-4xl font-display text-nc-accent mb-2">93-96%</div>
+        <div class="text-nc-fg font-medium text-sm">Gross Margin</div>
+        <div class="text-nc-fg-muted text-xs">Zero inference costs</div>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl font-display text-nc-accent mb-2">>25x</div>
+        <div class="text-nc-fg font-medium text-sm">LTV:CAC</div>
+        <div class="text-nc-fg-muted text-xs">Organic acquisition</div>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl font-display text-nc-accent mb-2">$408</div>
+        <div class="text-nc-fg font-medium text-sm">LTV (Pro)</div>
+        <div class="text-nc-fg-muted text-xs">24-month average</div>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl font-display text-nc-accent mb-2">$15</div>
+        <div class="text-nc-fg font-medium text-sm">CAC (organic)</div>
+        <div class="text-nc-fg-muted text-xs">Content + community</div>
+      </div>
+    </div>
+    <p class="text-center text-nc-fg-muted text-sm mt-8">
+      Monthly churn estimate: 5% (conservative for dev tools). Payback period: &lt;1 month.
+    </p>
+  </Section>
+
+  <!-- Projections -->
+  <Section dark>
+    <SectionHeader
+      eyebrow="Projections"
+      title="Organic growth projections"
+      subtitle="No paid marketing. Community-driven adoption via Apache 2.0 core + developer relations."
+    />
+    <div class="max-w-3xl mx-auto">
+      <div class="rounded-xl bg-nc-elevated border border-nc-border overflow-hidden">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-nc-border">
+              <th class="text-left p-4 text-nc-fg font-mono text-xs uppercase">Month</th>
+              <th class="text-right p-4 text-nc-fg font-mono text-xs uppercase">Pro Users</th>
+              <th class="text-right p-4 text-nc-fg font-mono text-xs uppercase">Team Seats</th>
+              <th class="text-right p-4 text-nc-fg font-mono text-xs uppercase">MRR</th>
+              <th class="text-right p-4 text-nc-fg font-mono text-xs uppercase">ARR Run Rate</th>
+            </tr>
+          </thead>
+          <tbody class="text-nc-fg-dim">
+            {projections.map((row) => (
+              <tr class="border-b border-nc-border/50">
+                <td class="p-4 text-nc-accent font-mono">{row.month}</td>
+                <td class="p-4 text-right">{row.pro}</td>
+                <td class="p-4 text-right">{row.team}</td>
+                <td class="p-4 text-right font-semibold text-nc-fg">{row.mrr}</td>
+                <td class="p-4 text-right">{row.arr}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-6 space-y-2 text-nc-fg-muted text-sm">
+        <p>Break-even: ~Month 15-18 at ~350 paid users (organic only)</p>
+        <p>Path to $10K MRR: Month 6-9 with Foundation 100 + organic growth</p>
+        <p>Path to $50K MRR: Month 18-24 with enterprise pilots</p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Funding -->
+  <Section>
+    <SectionHeader eyebrow="Funding" title="Use of funds" />
+    <div class="grid sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
+      <div>
+        <Card>
+          <h3 class="text-nc-fg font-mono text-sm font-semibold uppercase tracking-wider mb-4">$150K SAFE</h3>
+          <p class="text-nc-fg-dim text-sm mb-4">Uncapped or $1.5-2.5M cap, negotiable</p>
+          <div class="space-y-3">
+            <div class="flex justify-between text-sm">
+              <span class="text-nc-fg-dim">Engineering</span>
+              <span class="text-nc-accent font-mono">60%</span>
+            </div>
+            <div class="w-full bg-nc-elevated rounded-full h-2"><div class="bg-nc-accent rounded-full h-2" style="width: 60%"></div></div>
+            <div class="flex justify-between text-sm">
+              <span class="text-nc-fg-dim">Go-to-Market</span>
+              <span class="text-nc-gold font-mono">20%</span>
+            </div>
+            <div class="w-full bg-nc-elevated rounded-full h-2"><div class="bg-nc-gold rounded-full h-2" style="width: 20%"></div></div>
+            <div class="flex justify-between text-sm">
+              <span class="text-nc-fg-dim">Infrastructure</span>
+              <span class="text-nc-secondary font-mono">10%</span>
+            </div>
+            <div class="w-full bg-nc-elevated rounded-full h-2"><div class="bg-nc-secondary rounded-full h-2" style="width: 10%"></div></div>
+            <div class="flex justify-between text-sm">
+              <span class="text-nc-fg-dim">Operations</span>
+              <span class="text-nc-fg-muted font-mono">10%</span>
+            </div>
+            <div class="w-full bg-nc-elevated rounded-full h-2"><div class="bg-nc-fg-muted rounded-full h-2" style="width: 10%"></div></div>
+          </div>
+        </Card>
+      </div>
+      <div>
+        <Card>
+          <h3 class="text-nc-fg font-mono text-sm font-semibold uppercase tracking-wider mb-4">Non-Dilutive Leverage</h3>
+          <div class="space-y-4">
+            <div>
+              <p class="text-nc-fg font-medium text-sm">NSW MVP Ventures</p>
+              <p class="text-nc-fg-dim text-sm">Up to $25K matching grant</p>
+            </div>
+            <div>
+              <p class="text-nc-fg font-medium text-sm">R&D Tax Incentive (43.5%)</p>
+              <p class="text-nc-fg-dim text-sm">~$65K on eligible R&D spend</p>
+            </div>
+            <div class="pt-4 border-t border-nc-border">
+              <p class="text-nc-accent font-medium text-sm">Effective deployment:</p>
+              <p class="text-nc-fg font-display text-2xl">$150K &rarr; ~$240K</p>
+            </div>
+          </div>
+        </Card>
+        <div class="mt-6">
+          <p class="text-nc-fg-muted text-sm">Runway: 12-15 months to revenue validation milestone</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Milestones -->
+  <Section dark>
+    <SectionHeader eyebrow="Milestones" title="Revenue validation checkpoints" />
+    <div class="max-w-3xl mx-auto">
+      <div class="rounded-xl bg-nc-elevated border border-nc-border overflow-hidden">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-nc-border">
+              <th class="text-left p-4 text-nc-fg font-mono text-xs uppercase">Target</th>
+              <th class="text-left p-4 text-nc-fg font-mono text-xs uppercase">Success Criteria</th>
+            </tr>
+          </thead>
+          <tbody class="text-nc-fg-dim">
+            {milestones.map((m) => (
+              <tr class="border-b border-nc-border/50">
+                <td class="p-4 text-nc-accent font-mono whitespace-nowrap">{m.target}</td>
+                <td class="p-4">{m.criteria}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Why Invest Now -->
+  <Section>
+    <SectionHeader eyebrow="Thesis" title="Why invest now" />
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
+      <Card>
+        <div class="text-nc-accent font-mono text-lg font-bold mb-2">1</div>
+        <p class="text-nc-fg-dim text-sm">Pre-revenue, pre-launch = maximum equity upside</p>
+      </Card>
+      <Card>
+        <div class="text-nc-accent font-mono text-lg font-bold mb-2">2</div>
+        <p class="text-nc-fg-dim text-sm">Technical risk is de-risked: 160K+ lines of working Go code, 1,200+ tests</p>
+      </Card>
+      <Card>
+        <div class="text-nc-accent font-mono text-lg font-bold mb-2">3</div>
+        <p class="text-nc-fg-dim text-sm">$60B+ market with zero local-first competitors</p>
+      </Card>
+      <Card>
+        <div class="text-nc-accent font-mono text-lg font-bold mb-2">4</div>
+        <p class="text-nc-fg-dim text-sm">Founder-market fit: building from operational pain, not hypothesis</p>
+      </Card>
+      <Card>
+        <div class="text-nc-accent font-mono text-lg font-bold mb-2">5</div>
+        <p class="text-nc-fg-dim text-sm">Non-dilutive leverage extends every invested dollar by ~60%</p>
+      </Card>
+      <Card>
+        <div class="text-nc-accent font-mono text-lg font-bold mb-2">6</div>
+        <p class="text-nc-fg-dim text-sm">Open core model: community drives adoption, Pro drives revenue</p>
+      </Card>
+    </div>
+  </Section>
+
+  <!-- Navigation -->
+  <Section dark>
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-display text-3xl text-nc-fg mb-8">Continue reading</h2>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <Button href="/investors/structure" variant="primary">Corporate Structure &rarr;</Button>
+        <Button href="/investors/vision" variant="secondary">&larr; Product Vision</Button>
+      </div>
+    </div>
+  </Section>
+
 </Layout>

@@ -1,324 +1,212 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Section from '../../components/Section.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import Card from '../../components/Card.astro';
+import Badge from '../../components/Badge.astro';
+import Button from '../../components/Button.astro';
 ---
 
 <Layout title="Corporate Structure - Neural Commander Investors">
-  <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-4xl mx-auto">
-      <div class="mb-8">
-        <a href="/investors" class="text-nc-blue-light hover:text-white transition-colors text-sm">
-          ← Back to Investor Portal
-        </a>
-      </div>
 
-      <h1 class="text-4xl font-bold text-white mb-8">Corporate Structure & IP Strategy</h1>
-
-      <div class="prose prose-invert max-w-none">
-        <!-- Structure Overview -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-white/10 mb-8">
-          <h2 class="text-2xl font-bold text-white mb-6 mt-0">Dual-Entity Structure</h2>
-          <p class="text-nc-light/80 mb-6">
-            Neural Commander uses a strategic dual-entity structure designed for IP protection,
-            investment flexibility, and long-term value creation.
-          </p>
-
-          <!-- Visual Structure -->
-          <div class="bg-nc-darker rounded-xl p-6 font-mono text-sm mb-6">
-            <div class="text-nc-light/60 mb-4">Corporate Structure:</div>
-            <div class="space-y-2">
-              <div class="text-white">┌─────────────────────────────────────────────┐</div>
-              <div class="text-white">│  <span class="text-nc-blue-light">ARTILECT VENTURES PTY LTD</span>                │</div>
-              <div class="text-white">│  (IP Holding Company)                       │</div>
-              <div class="text-white">│                                             │</div>
-              <div class="text-white">│  <span class="text-nc-green">Owns:</span> Community Edition IP, Trademarks   │</div>
-              <div class="text-white">│  <span class="text-nc-green">Receives:</span> 7.777% royalty from NC         │</div>
-              <div class="text-white">│                                             │</div>
-              <div class="text-white">│         │                                   │</div>
-              <div class="text-white">│         │ 100% Ownership                    │</div>
-              <div class="text-white">│         ▼                                   │</div>
-              <div class="text-white">│  ┌─────────────────────────────────────┐   │</div>
-              <div class="text-white">│  │ <span class="text-nc-blue-light">NEURAL COMMANDER PTY LTD</span>           │   │</div>
-              <div class="text-white">│  │ (Operating Company)                 │   │</div>
-              <div class="text-white">│  │                                     │   │</div>
-              <div class="text-white">│  │ <span class="text-nc-green">Owns:</span> Commercial Tier IP           │   │</div>
-              <div class="text-white">│  │ <span class="text-nc-green">Operates:</span> Pro, Team, Enterprise    │   │</div>
-              <div class="text-white">│  │ <span class="text-nc-green">Pays:</span> 7.777% royalty to AV          │   │</div>
-              <div class="text-white">│  └─────────────────────────────────────┘   │</div>
-              <div class="text-white">└─────────────────────────────────────────────┘</div>
-            </div>
-          </div>
-
-          <div class="grid md:grid-cols-2 gap-6">
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-nc-blue-light font-bold mb-2">Artilect Ventures (AV)</div>
-              <ul class="text-nc-light/70 text-sm space-y-1 m-0 list-none p-0">
-                <li>• Owns Community Edition IP</li>
-                <li>• Owns "Neural Commander" trademark</li>
-                <li>• Receives 7.777% royalty from NC</li>
-                <li>• Licenses IP to NC (exclusive commercial)</li>
-                <li>• Investment vehicle for IP exposure</li>
-              </ul>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-nc-blue-light font-bold mb-2">Neural Commander (NC)</div>
-              <ul class="text-nc-light/70 text-sm space-y-1 m-0 list-none p-0">
-                <li>• Owns Commercial Tier IP</li>
-                <li>• Operates Pro, Team, Enterprise</li>
-                <li>• Pays 7.777% royalty to AV</li>
-                <li>• Exclusive commercial license from AV</li>
-                <li>• Investment vehicle for growth</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Why This Structure -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-white/10 mb-8">
-          <h2 class="text-2xl font-bold text-white mb-6 mt-0">Why This Structure?</h2>
-          <div class="space-y-4">
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg bg-nc-blue/20 flex items-center justify-center flex-shrink-0">
-                <span class="text-xl">🛡️</span>
-              </div>
-              <div>
-                <div class="text-white font-semibold">IP Protection</div>
-                <div class="text-nc-light/70 text-sm">Core IP in holding company survives any operational issues</div>
-              </div>
-            </div>
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg bg-nc-green/20 flex items-center justify-center flex-shrink-0">
-                <span class="text-xl">💰</span>
-              </div>
-              <div>
-                <div class="text-white font-semibold">Dual Investment Opportunity</div>
-                <div class="text-nc-light/70 text-sm">Invest in IP royalty stream (AV) or operational growth (NC)</div>
-              </div>
-            </div>
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg bg-nc-warning/20 flex items-center justify-center flex-shrink-0">
-                <span class="text-xl">🚀</span>
-              </div>
-              <div>
-                <div class="text-white font-semibold">Exit Flexibility</div>
-                <div class="text-nc-light/70 text-sm">NC can be acquired while AV retains perpetual IP value</div>
-              </div>
-            </div>
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg bg-nc-blue/20 flex items-center justify-center flex-shrink-0">
-                <span class="text-xl">🌐</span>
-              </div>
-              <div>
-                <div class="text-white font-semibold">Open Source Compatibility</div>
-                <div class="text-nc-light/70 text-sm">AV can maintain MIT-licensed community edition forever</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Open Source Strategy -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-white/10 mb-8">
-          <h2 class="text-2xl font-bold text-white mb-6 mt-0">Open Source Strategy</h2>
-          <p class="text-nc-light/80 mb-6">
-            Neural Commander is <strong class="text-white">liberation technology</strong>—the code is free, the brand is protected.
-          </p>
-
-          <div class="overflow-x-auto mb-6">
-            <table class="w-full text-sm">
-              <thead>
-                <tr class="border-b border-white/10">
-                  <th class="text-left text-nc-light/60 pb-3">Component</th>
-                  <th class="text-left text-nc-light/60 pb-3">License</th>
-                  <th class="text-left text-nc-light/60 pb-3">Owner</th>
-                  <th class="text-left text-nc-light/60 pb-3">Can Fork?</th>
-                </tr>
-              </thead>
-              <tbody class="text-nc-light/80">
-                <tr class="border-b border-white/5">
-                  <td class="py-3 text-white">Community Edition</td>
-                  <td><span class="text-nc-green">MIT (FOSS)</span></td>
-                  <td>Artilect Ventures</td>
-                  <td class="text-nc-green">Yes, freely</td>
-                </tr>
-                <tr class="border-b border-white/5">
-                  <td class="py-3 text-white">Commercial Tiers</td>
-                  <td><span class="text-nc-warning">Proprietary</span></td>
-                  <td>Neural Commander</td>
-                  <td class="text-nc-error">No</td>
-                </tr>
-                <tr class="border-b border-white/5">
-                  <td class="py-3 text-white">"Neural Commander" Name</td>
-                  <td><span class="text-nc-warning">Trademark</span></td>
-                  <td>Artilect Ventures</td>
-                  <td class="text-nc-error">No</td>
-                </tr>
-                <tr>
-                  <td class="py-3 text-white">Future Protocol</td>
-                  <td><span class="text-nc-green">Open Standard</span></td>
-                  <td>Community</td>
-                  <td class="text-nc-green">Yes, by design</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="bg-white/5 rounded-xl p-4">
-            <div class="text-white font-semibold mb-2">The Chromium Model</div>
-            <p class="text-nc-light/70 text-sm m-0">
-              Like Chromium → Chrome, anyone can fork the Community Edition and build their own product.
-              They just can't call it "Neural Commander." This creates ecosystem value without brand dilution.
-            </p>
-          </div>
-        </div>
-
-        <!-- Investment Paths -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-white/10 mb-8">
-          <h2 class="text-2xl font-bold text-white mb-6 mt-0">Two Investment Paths</h2>
-
-          <div class="grid md:grid-cols-2 gap-6">
-            <div class="bg-gradient-to-br from-nc-blue/10 to-nc-blue/5 rounded-xl p-6 border border-nc-blue/30">
-              <div class="text-nc-blue-light font-bold text-lg mb-4">Invest in Artilect Ventures</div>
-              <div class="space-y-3 text-sm">
-                <div class="flex justify-between">
-                  <span class="text-nc-light/70">Asset Type</span>
-                  <span class="text-white">IP Royalty Stream</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-nc-light/70">Revenue Source</span>
-                  <span class="text-white">7.777% of NC revenue</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-nc-light/70">Risk Profile</span>
-                  <span class="text-nc-green">Lower (IP protected)</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-nc-light/70">Growth Profile</span>
-                  <span class="text-white">Steady (royalty-based)</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-nc-light/70">Exit Scenario</span>
-                  <span class="text-white">IP sale / perpetual royalties</span>
-                </div>
-              </div>
-              <div class="mt-4 pt-4 border-t border-white/10">
-                <div class="text-nc-light/60 text-xs">Year 3 Projected Royalty:</div>
-                <div class="text-2xl font-bold text-nc-blue-light">~$257K/year</div>
-              </div>
-            </div>
-
-            <div class="bg-gradient-to-br from-nc-green/10 to-nc-green/5 rounded-xl p-6 border border-nc-green/30">
-              <div class="text-nc-green font-bold text-lg mb-4">Invest in Neural Commander</div>
-              <div class="space-y-3 text-sm">
-                <div class="flex justify-between">
-                  <span class="text-nc-light/70">Asset Type</span>
-                  <span class="text-white">Operating Company</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-nc-light/70">Revenue Source</span>
-                  <span class="text-white">SaaS subscriptions</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-nc-light/70">Risk Profile</span>
-                  <span class="text-nc-warning">Higher (execution)</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-nc-light/70">Growth Profile</span>
-                  <span class="text-white">High (10x+ potential)</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-nc-light/70">Exit Scenario</span>
-                  <span class="text-white">Acquisition / IPO</span>
-                </div>
-              </div>
-              <div class="mt-4 pt-4 border-t border-white/10">
-                <div class="text-nc-light/60 text-xs">Year 3 Projected ARR:</div>
-                <div class="text-2xl font-bold text-nc-green">$3.3M</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Royalty Economics -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-white/10 mb-8">
-          <h2 class="text-2xl font-bold text-white mb-6 mt-0">Royalty Economics</h2>
-          <p class="text-nc-light/80 mb-6">
-            The 7.777% royalty creates perpetual value for IP holders while maintaining healthy margins for NC.
-          </p>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-              <thead>
-                <tr class="border-b border-white/10">
-                  <th class="text-left text-nc-light/60 pb-3">Metric</th>
-                  <th class="text-right text-nc-light/60 pb-3">Year 1</th>
-                  <th class="text-right text-nc-light/60 pb-3">Year 2</th>
-                  <th class="text-right text-nc-light/60 pb-3">Year 3</th>
-                </tr>
-              </thead>
-              <tbody class="text-nc-light/80">
-                <tr class="border-b border-white/5">
-                  <td class="py-3 text-white">NC Net Revenue</td>
-                  <td class="text-right">$265K</td>
-                  <td class="text-right">$1.1M</td>
-                  <td class="text-right">$3.3M</td>
-                </tr>
-                <tr class="border-b border-white/5">
-                  <td class="py-3 text-white">Royalty to AV (7.777%)</td>
-                  <td class="text-right text-nc-blue-light">$20.6K</td>
-                  <td class="text-right text-nc-blue-light">$85.5K</td>
-                  <td class="text-right text-nc-blue-light">$256.6K</td>
-                </tr>
-                <tr class="border-b border-white/5">
-                  <td class="py-3 text-white">NC Post-Royalty Revenue</td>
-                  <td class="text-right">$244.4K</td>
-                  <td class="text-right">$1.01M</td>
-                  <td class="text-right">$3.04M</td>
-                </tr>
-                <tr class="bg-white/5">
-                  <td class="py-3 text-white font-bold">NC Effective Margin Impact</td>
-                  <td class="text-right text-nc-green">85%+</td>
-                  <td class="text-right text-nc-green">87%+</td>
-                  <td class="text-right text-nc-green">88%+</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="text-nc-light/60 text-sm mt-4 mb-0">
-            * NC retains 93%+ gross margin even after royalty, maintaining attractive SaaS economics.
-          </p>
-        </div>
-
-        <!-- Legal Framework -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-white/10">
-          <h2 class="text-2xl font-bold text-white mb-6 mt-0">Legal Framework</h2>
-          <div class="grid md:grid-cols-2 gap-4">
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">Master License Agreement</div>
-              <p class="text-nc-light/60 text-sm m-0">AV → NC exclusive commercial license with 7.777% royalty</p>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">Commercial EULA</div>
-              <p class="text-nc-light/60 text-sm m-0">Customer license for Pro/Team/Enterprise tiers</p>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">MIT License</div>
-              <p class="text-nc-light/60 text-sm m-0">Community Edition - free for any use</p>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">Contributor License Agreement</div>
-              <p class="text-nc-light/60 text-sm m-0">Contributors grant dual-license rights to AV</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-12 flex justify-between">
-        <a href="/investors/team" class="text-nc-blue-light hover:text-white transition-colors">
-          ← Team
-        </a>
-        <a href="/investors/faq" class="text-nc-blue-light hover:text-white transition-colors">
-          FAQ →
-        </a>
-      </div>
+  <!-- Hero -->
+  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto text-center">
+      <Badge variant="gold" class="mb-8">Corporate Structure</Badge>
+      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+        Dual-entity IP strategy
+      </h1>
+      <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
+        IP held by Artilect Ventures. Operations via Neural Commander.
+        Designed for maximum flexibility across investment, licensing, and exit scenarios.
+      </p>
     </div>
   </section>
+
+  <!-- Entity Diagram -->
+  <Section dark>
+    <SectionHeader eyebrow="Structure" title="Two entities, one product" />
+    <div class="max-w-3xl mx-auto">
+      <div class="rounded-xl bg-nc-elevated border border-nc-border p-6 sm:p-8">
+        <div class="font-mono text-sm space-y-6">
+          <!-- AV -->
+          <div class="rounded-lg border border-nc-accent/30 bg-nc-accent/5 p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-nc-accent font-bold text-lg">AV</span>
+              <span class="text-nc-fg font-semibold">Artilect Ventures Pty Ltd</span>
+              <Badge variant="accent">IP Holder</Badge>
+            </div>
+            <div class="text-nc-fg-dim space-y-1">
+              <p>Holds all Neural Commander intellectual property</p>
+              <p>Patent-pending architectures, trademarks, trade secrets</p>
+              <p>Licenses IP to operating entity via exclusive license</p>
+            </div>
+          </div>
+
+          <div class="text-center text-nc-fg-muted">
+            <p>&#8595; exclusive IP license + 7.777% royalty &#8595;</p>
+          </div>
+
+          <!-- NC -->
+          <div class="rounded-lg border border-nc-gold/30 bg-nc-gold/5 p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-nc-gold font-bold text-lg">NC</span>
+              <span class="text-nc-fg font-semibold">Neural Commander Pty Ltd</span>
+              <Badge variant="gold">Operating Co.</Badge>
+            </div>
+            <div class="text-nc-fg-dim space-y-1">
+              <p>Builds, ships, and sells the product</p>
+              <p>Employs developers, handles support</p>
+              <p>Revenue-generating entity for investors</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Why This Structure -->
+  <Section>
+    <SectionHeader eyebrow="Benefits" title="Why this structure" />
+    <div class="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+      <Card>
+        <h3 class="text-nc-fg font-medium mb-2">IP Protection</h3>
+        <p class="text-nc-fg-dim text-sm">IP is insulated from operational risks. If the operating company faces issues, the IP remains safe in Artilect Ventures.</p>
+      </Card>
+      <Card>
+        <h3 class="text-nc-fg font-medium mb-2">Dual Investment Paths</h3>
+        <p class="text-nc-fg-dim text-sm">Investors can invest in IP (Artilect Ventures) or operations (Neural Commander) depending on risk profile and thesis.</p>
+      </Card>
+      <Card>
+        <h3 class="text-nc-fg font-medium mb-2">Exit Flexibility</h3>
+        <p class="text-nc-fg-dim text-sm">IP can be licensed to multiple entities, sold separately, or bundled. More exit options than a single-entity structure.</p>
+      </Card>
+      <Card>
+        <h3 class="text-nc-fg font-medium mb-2">Open Source Compatible</h3>
+        <p class="text-nc-fg-dim text-sm">Apache 2.0 Community Edition is freely available. Proprietary features are licensed separately. Both coexist cleanly.</p>
+      </Card>
+    </div>
+  </Section>
+
+  <!-- Royalty Economics -->
+  <Section dark>
+    <SectionHeader eyebrow="Economics" title="7.777% royalty flow" />
+    <div class="max-w-3xl mx-auto">
+      <div class="rounded-xl bg-nc-elevated border border-nc-border overflow-hidden">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-nc-border">
+              <th class="text-left p-4 text-nc-fg font-mono text-xs uppercase">Scenario</th>
+              <th class="text-right p-4 text-nc-fg font-mono text-xs uppercase">NC Revenue</th>
+              <th class="text-right p-4 text-nc-fg font-mono text-xs uppercase">AV Royalty</th>
+            </tr>
+          </thead>
+          <tbody class="text-nc-fg-dim">
+            <tr class="border-b border-nc-border/50">
+              <td class="p-4">Month 6 (80 Pro + 15 Team)</td>
+              <td class="p-4 text-right">$1,805/mo</td>
+              <td class="p-4 text-right text-nc-accent">$140/mo</td>
+            </tr>
+            <tr class="border-b border-nc-border/50">
+              <td class="p-4">Month 12 (148 Pro + 45 Team)</td>
+              <td class="p-4 text-right">$3,762/mo</td>
+              <td class="p-4 text-right text-nc-accent">$293/mo</td>
+            </tr>
+            <tr class="border-b border-nc-border/50">
+              <td class="p-4">Month 18 (350 Pro + 100 Team)</td>
+              <td class="p-4 text-right">$8,550/mo</td>
+              <td class="p-4 text-right text-nc-accent">$665/mo</td>
+            </tr>
+            <tr>
+              <td class="p-4">Year 3 target</td>
+              <td class="p-4 text-right">$275K/mo</td>
+              <td class="p-4 text-right text-nc-accent">$21.4K/mo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-nc-fg-muted text-sm mt-4">
+        Royalty covers IP maintenance, patent costs, and trademark protection.
+        AV is a lean entity — most revenue stays in NC for growth.
+      </p>
+    </div>
+  </Section>
+
+  <!-- Open Source Strategy -->
+  <Section>
+    <SectionHeader eyebrow="Licensing" title="Open core strategy" />
+    <div class="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+      <Card>
+        <div class="flex items-center gap-2 mb-4">
+          <Badge variant="accent">Apache 2.0</Badge>
+          <span class="text-nc-fg font-medium">Community Edition</span>
+        </div>
+        <ul class="space-y-2 text-nc-fg-dim text-sm">
+          <li class="flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> NC Core daemon + session intelligence</li>
+          <li class="flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> SC-Go CE (email triage, classification)</li>
+          <li class="flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Provider Gateway (local models)</li>
+          <li class="flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Telegram + CLI interface</li>
+          <li class="flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Obsidian vault integration</li>
+        </ul>
+      </Card>
+      <Card>
+        <div class="flex items-center gap-2 mb-4">
+          <Badge variant="gold">Proprietary</Badge>
+          <span class="text-nc-fg font-medium">Pro / Team / Enterprise</span>
+        </div>
+        <ul class="space-y-2 text-nc-fg-dim text-sm">
+          <li class="flex items-start gap-2"><span class="text-nc-gold">&#9654;</span> Multi-entity vault management</li>
+          <li class="flex items-start gap-2"><span class="text-nc-gold">&#9654;</span> Cloud-accelerated analysis + sync</li>
+          <li class="flex items-start gap-2"><span class="text-nc-gold">&#9654;</span> Vector search (Milvus)</li>
+          <li class="flex items-start gap-2"><span class="text-nc-gold">&#9654;</span> Team shared context (Layer 3)</li>
+          <li class="flex items-start gap-2"><span class="text-nc-gold">&#9654;</span> SSO, admin dashboard, SLA</li>
+        </ul>
+      </Card>
+    </div>
+  </Section>
+
+  <!-- Legal -->
+  <Section dark>
+    <div class="max-w-3xl mx-auto">
+      <SectionHeader eyebrow="Legal" title="Governance framework" />
+      <div class="space-y-4">
+        <Card>
+          <div class="flex items-start gap-3">
+            <span class="text-nc-accent mt-0.5">&#9654;</span>
+            <p class="text-nc-fg-dim text-sm"><strong class="text-nc-fg">Jurisdiction:</strong> New South Wales, Australia. Both entities registered as Pty Ltd.</p>
+          </div>
+        </Card>
+        <Card>
+          <div class="flex items-start gap-3">
+            <span class="text-nc-accent mt-0.5">&#9654;</span>
+            <p class="text-nc-fg-dim text-sm"><strong class="text-nc-fg">IP License:</strong> Exclusive license from AV to NC. Revocable only on material breach. Transfers with NC in acquisition scenarios.</p>
+          </div>
+        </Card>
+        <Card>
+          <div class="flex items-start gap-3">
+            <span class="text-nc-accent mt-0.5">&#9654;</span>
+            <p class="text-nc-fg-dim text-sm"><strong class="text-nc-fg">Trademark:</strong> "Neural Commander" is trademark-protected. "Artilect Ventures" is the registered business name.</p>
+          </div>
+        </Card>
+        <Card>
+          <div class="flex items-start gap-3">
+            <span class="text-nc-accent mt-0.5">&#9654;</span>
+            <p class="text-nc-fg-dim text-sm"><strong class="text-nc-fg">Open Source:</strong> Apache 2.0 for Community Edition ensures fork-ability and trust. Proprietary modules are clearly separated.</p>
+          </div>
+        </Card>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Navigation -->
+  <Section>
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-display text-3xl text-nc-fg mb-8">Continue reading</h2>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <Button href="/investors/market" variant="primary">Market Validation &rarr;</Button>
+        <Button href="/investors/financials" variant="secondary">&larr; Financial Model</Button>
+      </div>
+    </div>
+  </Section>
+
 </Layout>

@@ -1,161 +1,196 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Section from '../../components/Section.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import Card from '../../components/Card.astro';
+import Badge from '../../components/Badge.astro';
+import Button from '../../components/Button.astro';
+
+const competitors = [
+  { category: 'AI Coding Assistants', examples: 'Cursor, GitHub Copilot, Windsurf', advantage: 'NC adds persistence to any assistant — not locked to one vendor' },
+  { category: 'Memory/Context Tools', examples: 'mem0, Zep, LangChain Memory', advantage: 'Full orchestration platform, not just a memory layer. Six commanders + event bus' },
+  { category: 'Project Analysis', examples: 'SonarQube, CodeClimate', advantage: 'AI-native intelligence, not static rule matching. Cross-session context awareness' },
+  { category: 'Knowledge Management', examples: 'Notion, Obsidian, Confluence', advantage: 'Automatic context capture — no manual documentation. Vault is machine + human readable' },
+  { category: 'PM / Orchestration', examples: 'Linear, Jira, Monday', advantage: 'AI-first, developer-owned. Runs locally, integrates with AI tools, not a SaaS dashboard' },
+];
+
+const tailwinds = [
+  { trend: 'AI Tool Adoption', stat: '82%', detail: 'of developers now use AI assistants (Stack Overflow 2025). Every one of them loses context between sessions.' },
+  { trend: 'Developer Spending', stat: '$60B+', detail: 'TAM for AI developer tools. The market is growing 40%+ YoY with no signs of slowing.' },
+  { trend: 'Privacy Backlash', stat: '341', detail: 'malicious runtime plugins discovered in 3 months (ClawHavoc). Developers are demanding local-first, auditable tools.' },
+  { trend: 'Remote/Async Work', stat: '65%+', detail: 'of dev teams now work async. Context loss is worse when you can\'t walk to someone\'s desk.' },
+];
 ---
 
 <Layout title="Market Validation - Neural Commander Investors">
-  <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-4xl mx-auto">
-      <div class="mb-8">
-        <a href="/investors" class="text-nc-blue-light hover:text-white transition-colors text-sm">
-          ← Back to Investor Portal
-        </a>
-      </div>
 
-      <h1 class="text-4xl font-bold text-white mb-8">Market Validation</h1>
-
-      <div class="prose prose-invert max-w-none">
-        <!-- TAM/SAM/SOM -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-white/10 mb-8">
-          <h2 class="text-2xl font-bold text-white mb-6 mt-0">Market Size</h2>
-          <div class="grid md:grid-cols-3 gap-6">
-            <div class="text-center bg-white/5 rounded-xl p-6">
-              <div class="text-nc-blue-light font-bold text-sm mb-2">TAM</div>
-              <div class="text-4xl font-bold text-white mb-2">60M+</div>
-              <div class="text-nc-light/60 text-sm">Developers globally using AI tools</div>
-            </div>
-            <div class="text-center bg-white/5 rounded-xl p-6">
-              <div class="text-nc-blue font-bold text-sm mb-2">SAM</div>
-              <div class="text-4xl font-bold text-white mb-2">~200K</div>
-              <div class="text-nc-light/60 text-sm">Professional AI-assisted developers</div>
-            </div>
-            <div class="text-center bg-white/5 rounded-xl p-6">
-              <div class="text-nc-green font-bold text-sm mb-2">SOM</div>
-              <div class="text-4xl font-bold text-white mb-2">~20K</div>
-              <div class="text-nc-light/60 text-sm">Year 1 addressable market</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Problem Validation -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-white/10 mb-8">
-          <h2 class="text-2xl font-bold text-white mb-6 mt-0">Problem Validation</h2>
-          <div class="space-y-4">
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="flex items-start gap-3">
-                <span class="text-nc-warning text-xl">📊</span>
-                <div>
-                  <div class="text-white font-semibold">Stack Overflow Developer Survey</div>
-                  <div class="text-nc-light/70">70%+ of developers report context switching as major productivity drain</div>
-                </div>
-              </div>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="flex items-start gap-3">
-                <span class="text-nc-warning text-xl">💬</span>
-                <div>
-                  <div class="text-white font-semibold">Reddit/HN Sentiment</div>
-                  <div class="text-nc-light/70">"Claude forgets everything between sessions" is a recurring complaint</div>
-                </div>
-              </div>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="flex items-start gap-3">
-                <span class="text-nc-warning text-xl">💰</span>
-                <div>
-                  <div class="text-white font-semibold">Cost of Context Loss</div>
-                  <div class="text-nc-light/70">~$15,000/year per developer in lost productivity</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Competitive Landscape -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-white/10 mb-8">
-          <h2 class="text-2xl font-bold text-white mb-6 mt-0">Competitive Position</h2>
-          <p class="text-nc-light/80 mb-4">
-            There are no direct competitors in the "persistent project intelligence" category.
-            We compete tangentially with:
-          </p>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-              <thead>
-                <tr class="border-b border-white/10">
-                  <th class="text-left text-nc-light/60 pb-3">Category</th>
-                  <th class="text-left text-nc-light/60 pb-3">Examples</th>
-                  <th class="text-left text-nc-light/60 pb-3">NC Advantage</th>
-                </tr>
-              </thead>
-              <tbody class="text-nc-light/80">
-                <tr class="border-b border-white/5">
-                  <td class="py-3 text-white">AI Coding Assistants</td>
-                  <td>Cursor, GitHub Copilot</td>
-                  <td class="text-nc-green">We add persistence to any assistant</td>
-                </tr>
-                <tr class="border-b border-white/5">
-                  <td class="py-3 text-white">Project Analysis</td>
-                  <td>SonarQube, CodeClimate</td>
-                  <td class="text-nc-green">AI-native, not just static analysis</td>
-                </tr>
-                <tr class="border-b border-white/5">
-                  <td class="py-3 text-white">Documentation</td>
-                  <td>Notion, Confluence</td>
-                  <td class="text-nc-green">Auto-analysis, not manual docs</td>
-                </tr>
-                <tr>
-                  <td class="py-3 text-white">PM Tools</td>
-                  <td>Linear, Jira</td>
-                  <td class="text-nc-green">AI-first, developer-focused</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Market Trends -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-white/10">
-          <h2 class="text-2xl font-bold text-white mb-6 mt-0">Market Tailwinds</h2>
-          <div class="grid md:grid-cols-2 gap-4">
-            <div class="flex items-start gap-3">
-              <span class="text-nc-green text-xl">↗</span>
-              <div>
-                <div class="text-white font-semibold">AI Tool Adoption</div>
-                <div class="text-nc-light/60 text-sm">Growing 40%+ YoY</div>
-              </div>
-            </div>
-            <div class="flex items-start gap-3">
-              <span class="text-nc-green text-xl">↗</span>
-              <div>
-                <div class="text-white font-semibold">Developer Spend</div>
-                <div class="text-nc-light/60 text-sm">$45B market by 2027</div>
-              </div>
-            </div>
-            <div class="flex items-start gap-3">
-              <span class="text-nc-green text-xl">↗</span>
-              <div>
-                <div class="text-white font-semibold">Remote Work</div>
-                <div class="text-nc-light/60 text-sm">Increases need for async context</div>
-              </div>
-            </div>
-            <div class="flex items-start gap-3">
-              <span class="text-nc-green text-xl">↗</span>
-              <div>
-                <div class="text-white font-semibold">AI Context Windows</div>
-                <div class="text-nc-light/60 text-sm">Growing but not solving persistence</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-12 flex justify-between">
-        <a href="/investors/financials" class="text-nc-blue-light hover:text-white transition-colors">
-          ← Financial Model
-        </a>
-        <a href="/investors/team" class="text-nc-blue-light hover:text-white transition-colors">
-          Team →
-        </a>
-      </div>
+  <!-- Hero -->
+  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto text-center">
+      <Badge variant="gold" class="mb-8">Market Validation</Badge>
+      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+        $60B+ market. Zero local-first competitors.
+      </h1>
+      <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
+        Every AI tool forgets. Every developer rebuilds context. The market for persistent,
+        sovereign AI infrastructure is wide open.
+      </p>
     </div>
   </section>
+
+  <!-- Market Size -->
+  <Section dark>
+    <SectionHeader eyebrow="Market Size" title="TAM / SAM / SOM" />
+    <div class="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+      <Card>
+        <div class="text-center">
+          <p class="text-nc-accent font-mono text-xs font-semibold uppercase tracking-wider mb-2">TAM</p>
+          <div class="text-4xl font-display text-nc-fg mb-2">$60B+</div>
+          <p class="text-nc-fg-dim text-sm">AI developer tools & context infrastructure. 73.8M developers globally, 82% using AI.</p>
+        </div>
+      </Card>
+      <Card>
+        <div class="text-center">
+          <p class="text-nc-gold font-mono text-xs font-semibold uppercase tracking-wider mb-2">SAM</p>
+          <div class="text-4xl font-display text-nc-fg mb-2">$4.8B</div>
+          <p class="text-nc-fg-dim text-sm">Professional developers managing multiple AI-assisted projects who need persistent context.</p>
+        </div>
+      </Card>
+      <Card>
+        <div class="text-center">
+          <p class="text-nc-warm font-mono text-xs font-semibold uppercase tracking-wider mb-2">SOM</p>
+          <div class="text-4xl font-display text-nc-fg mb-2">~20K</div>
+          <p class="text-nc-fg-dim text-sm">Year 1 addressable: technical founders and power users in English-speaking dev communities.</p>
+        </div>
+      </Card>
+    </div>
+  </Section>
+
+  <!-- Problem Validation -->
+  <Section>
+    <SectionHeader eyebrow="Problem Validation" title="The evidence is everywhere" />
+    <div class="max-w-4xl mx-auto space-y-4">
+      <Card>
+        <div class="flex items-start gap-4">
+          <span class="text-nc-accent font-mono text-xl font-bold shrink-0">01</span>
+          <div>
+            <h3 class="text-nc-fg font-medium mb-1">Context loss costs $15K/year per developer</h3>
+            <p class="text-nc-fg-dim text-sm">IDC estimates 10+ hours/month lost to context rebuilding across AI tool sessions. At average developer rates, that's $15,000/year in lost productivity.</p>
+          </div>
+        </div>
+      </Card>
+      <Card>
+        <div class="flex items-start gap-4">
+          <span class="text-nc-accent font-mono text-xl font-bold shrink-0">02</span>
+          <div>
+            <h3 class="text-nc-fg font-medium mb-1">"Claude forgets everything" is a universal complaint</h3>
+            <p class="text-nc-fg-dim text-sm">Reddit, HN, and developer forums consistently surface context loss as the #1 frustration with AI coding assistants. The problem is tool-agnostic — it affects Claude, ChatGPT, Copilot, and Cursor equally.</p>
+          </div>
+        </div>
+      </Card>
+      <Card>
+        <div class="flex items-start gap-4">
+          <span class="text-nc-accent font-mono text-xl font-bold shrink-0">03</span>
+          <div>
+            <h3 class="text-nc-fg font-medium mb-1">No one owns the persistence layer</h3>
+            <p class="text-nc-fg-dim text-sm">AI providers focus on inference quality. IDE tools focus on code completion. No one is building the cross-tool, cross-session memory infrastructure that developers actually need.</p>
+          </div>
+        </div>
+      </Card>
+      <Card>
+        <div class="flex items-start gap-4">
+          <span class="text-nc-accent font-mono text-xl font-bold shrink-0">04</span>
+          <div>
+            <h3 class="text-nc-fg font-medium mb-1">Security concerns drive local-first demand</h3>
+            <p class="text-nc-fg-dim text-sm">ClawHavoc (341 malicious plugins in 3 months) proved that cloud-dependent AI tools have a fundamental security problem. Enterprises and security-conscious developers want tools they can audit and control.</p>
+          </div>
+        </div>
+      </Card>
+    </div>
+  </Section>
+
+  <!-- Competitive Landscape -->
+  <Section dark>
+    <SectionHeader eyebrow="Competition" title="Competitive landscape" subtitle="No direct competitor exists in persistent, local-first AI orchestration. NC competes tangentially across five categories." />
+    <div class="max-w-4xl mx-auto">
+      <div class="rounded-xl bg-nc-elevated border border-nc-border overflow-hidden">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-nc-border">
+              <th class="text-left p-4 text-nc-fg font-mono text-xs uppercase">Category</th>
+              <th class="text-left p-4 text-nc-fg font-mono text-xs uppercase">Examples</th>
+              <th class="text-left p-4 text-nc-fg font-mono text-xs uppercase">NC Advantage</th>
+            </tr>
+          </thead>
+          <tbody class="text-nc-fg-dim">
+            {competitors.map((row) => (
+              <tr class="border-b border-nc-border/50">
+                <td class="p-4 text-nc-fg font-medium">{row.category}</td>
+                <td class="p-4">{row.examples}</td>
+                <td class="p-4 text-nc-accent">{row.advantage}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Market Tailwinds -->
+  <Section>
+    <SectionHeader eyebrow="Tailwinds" title="Why now" />
+    <div class="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+      {tailwinds.map((item) => (
+        <Card>
+          <div class="flex items-start gap-4">
+            <div class="text-2xl font-display text-nc-accent shrink-0">{item.stat}</div>
+            <div>
+              <h3 class="text-nc-fg font-medium mb-1">{item.trend}</h3>
+              <p class="text-nc-fg-dim text-sm">{item.detail}</p>
+            </div>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Positioning -->
+  <Section dark>
+    <SectionHeader eyebrow="Positioning" title="Where NC sits" />
+    <div class="max-w-3xl mx-auto">
+      <div class="rounded-xl bg-nc-elevated border border-nc-border p-6 sm:p-8">
+        <div class="font-mono text-sm space-y-6">
+          <div class="text-nc-fg-muted text-center mb-4"># NC occupies a unique intersection</div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="rounded-lg border border-nc-border/50 bg-nc-surface p-4">
+              <p class="text-nc-fg-muted text-xs uppercase mb-2">Others do</p>
+              <p class="text-nc-fg-dim text-sm">Cloud-hosted inference</p>
+              <p class="text-nc-fg-dim text-sm">Single-tool context</p>
+              <p class="text-nc-fg-dim text-sm">Session-scoped memory</p>
+              <p class="text-nc-fg-dim text-sm">Runtime plugins</p>
+            </div>
+            <div class="rounded-lg border border-nc-accent/30 bg-nc-accent/5 p-4">
+              <p class="text-nc-accent text-xs uppercase mb-2">NC does</p>
+              <p class="text-nc-fg text-sm">Local-first processing</p>
+              <p class="text-nc-fg text-sm">Cross-tool persistence</p>
+              <p class="text-nc-fg text-sm">Four-layer memory vault</p>
+              <p class="text-nc-fg text-sm">Compile-time security</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Navigation -->
+  <Section>
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-display text-3xl text-nc-fg mb-8">Continue reading</h2>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <Button href="/investors/team" variant="primary">Team &rarr;</Button>
+        <Button href="/investors/structure" variant="secondary">&larr; Corporate Structure</Button>
+      </div>
+    </div>
+  </Section>
+
 </Layout>

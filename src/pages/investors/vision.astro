@@ -1,270 +1,215 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Section from '../../components/Section.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import Card from '../../components/Card.astro';
+import Badge from '../../components/Badge.astro';
+import Button from '../../components/Button.astro';
+
+const commanders = [
+  { abbr: 'SC', name: 'Strategic Commander', question: 'What should I do right now and why?', variant: 'accent' as const },
+  { abbr: 'RC', name: 'Relationships Commander', question: 'Who matters and what do they need from me?', variant: 'warm' as const },
+  { abbr: 'FC', name: 'Finances Commander', question: 'Can I afford this and am I meeting my obligations?', variant: 'gold' as const },
+  { abbr: 'IC', name: 'Investments Commander', question: 'What are my assets worth and what should I change?', variant: 'gold' as const },
+  { abbr: 'PC', name: 'Projects Commander', question: 'Are my projects healthy and am I making progress?', variant: 'accent' as const },
+  { abbr: 'HC', name: 'Health Commander', question: 'Am I well enough to do what I\'m trying to do?', variant: 'warm' as const },
+];
+
+const moats = [
+  { title: 'Architecture Moat', description: 'Four memory layers designed for federation from day one. The schema for Layer 1 was designed with Layer 4 in mind.' },
+  { title: 'Privacy Moat', description: 'Zero telemetry, local-first, compile-time plugin security. In a post-ClawHavoc world, this is a defensible position.' },
+  { title: 'Context Moat', description: 'Session intelligence across ALL AI tools — not locked to one vendor. Cross-tool context is a network effect.' },
+  { title: 'Switching Cost Moat', description: 'Your vault grows more valuable every month. 6 months of institutional knowledge is hard to rebuild elsewhere.' },
+];
 ---
 
 <Layout title="Product Vision - Neural Commander Investors">
-  <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-4xl mx-auto">
-      <div class="mb-8">
-        <a href="/investors" class="text-nc-blue-light hover:text-white transition-colors text-sm">
-          ← Back to Investor Portal
-        </a>
-      </div>
 
-      <h1 class="text-4xl font-bold text-white mb-8">Product Vision: v1.0 → v2.0 → v3.0</h1>
-
-      <div class="prose prose-invert max-w-none">
-        <!-- Vision Statement -->
-        <div class="bg-gradient-to-br from-nc-blue/10 to-nc-blue/10 rounded-2xl p-8 border border-white/10 mb-12 text-center">
-          <blockquote class="text-2xl text-white font-light italic mb-4 border-none p-0">
-            "Project intelligence that grows with your codebase"
-          </blockquote>
-          <p class="text-nc-light/60 m-0">The persistent layer between developers and their AI assistants</p>
-        </div>
-
-        <!-- v1.0 -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-nc-green/50 mb-8">
-          <div class="flex items-center gap-4 mb-6">
-            <div class="w-12 h-12 rounded-full bg-nc-green/20 flex items-center justify-center">
-              <span class="text-2xl">📊</span>
-            </div>
-            <div>
-              <div class="text-nc-blue font-bold">v0.99 — Beta Q4 2025</div>
-              <h2 class="text-2xl font-bold text-white m-0">Project Health Scanner</h2>
-            </div>
-          </div>
-          <p class="text-nc-light/80 mb-4">
-            Comprehensive project analysis across four dimensions, delivering actionable insights quickly.
-          </p>
-          <div class="grid md:grid-cols-2 gap-4">
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">📝 Documentation Health</div>
-              <ul class="text-nc-light/60 text-sm space-y-1">
-                <li>Coverage percentage</li>
-                <li>Freshness tracking</li>
-                <li>Cross-reference validation</li>
-              </ul>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">🔧 Technical Debt</div>
-              <ul class="text-nc-light/60 text-sm space-y-1">
-                <li>TODO/FIXME tracking</li>
-                <li>Dependency age analysis</li>
-                <li>Complexity scoring</li>
-              </ul>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">✅ Test Coverage</div>
-              <ul class="text-nc-light/60 text-sm space-y-1">
-                <li>Test file ratio</li>
-                <li>Coverage gaps</li>
-                <li>Integration test presence</li>
-              </ul>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">📋 Requirements</div>
-              <ul class="text-nc-light/60 text-sm space-y-1">
-                <li>REQ file coverage</li>
-                <li>Implementation links</li>
-                <li>Orphan detection</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- v2.0 -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-nc-blue/50 mb-8">
-          <div class="flex items-center gap-4 mb-6">
-            <div class="w-12 h-12 rounded-full bg-nc-blue/20 flex items-center justify-center">
-              <span class="text-2xl">🤖</span>
-            </div>
-            <div>
-              <div class="text-nc-blue font-bold">v2.0 — Q3 2026</div>
-              <h2 class="text-2xl font-bold text-white m-0">AI Project Coordinator</h2>
-            </div>
-          </div>
-          <p class="text-nc-light/80 mb-4">
-            Multi-agent orchestration with session persistence and automatic context injection.
-          </p>
-          <div class="grid md:grid-cols-2 gap-4">
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">🔄 Multi-Agent Coordination</div>
-              <p class="text-nc-light/60 text-sm">Orchestrate multiple AI sessions working in parallel</p>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">💾 Session Persistence</div>
-              <p class="text-nc-light/60 text-sm">Never lose context—resume where you left off</p>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">💉 Context Injection</div>
-              <p class="text-nc-light/60 text-sm">Relevant context auto-loaded for each task</p>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">🔔 Active Alerts</div>
-              <p class="text-nc-light/60 text-sm">Real-time notifications for project issues</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- v3.0 -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-nc-warning/50 mb-8">
-          <div class="flex items-center gap-4 mb-6">
-            <div class="w-12 h-12 rounded-full bg-nc-warning/20 flex items-center justify-center">
-              <span class="text-2xl">🎯</span>
-            </div>
-            <div>
-              <div class="text-nc-warning font-bold">v3.0 — Q1 2027</div>
-              <h2 class="text-2xl font-bold text-white m-0">AI Product Manager</h2>
-            </div>
-          </div>
-          <p class="text-nc-light/80 mb-4">
-            Autonomous project management with stakeholder communication and sprint execution.
-          </p>
-          <div class="grid md:grid-cols-2 gap-4">
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">📅 Sprint Planning</div>
-              <p class="text-nc-light/60 text-sm">AI-generated balanced sprints from backlog</p>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">📊 Stakeholder Reports</div>
-              <p class="text-nc-light/60 text-sm">Executive summaries on demand</p>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">🗺️ Roadmap Generation</div>
-              <p class="text-nc-light/60 text-sm">Visual roadmaps with dependencies</p>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">⚠️ Risk Assessment</div>
-              <p class="text-nc-light/60 text-sm">Proactive blocker identification</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Long-term Vision: Liberation Technology -->
-        <div class="bg-gradient-to-br from-nc-blue/10 to-nc-green/10 rounded-2xl p-8 border border-white/10 mb-8">
-          <div class="flex items-center gap-4 mb-6">
-            <div class="w-12 h-12 rounded-full bg-nc-green/20 flex items-center justify-center">
-              <span class="text-2xl">🌐</span>
-            </div>
-            <div>
-              <div class="text-nc-green font-bold">Horizon 2 — 2027+</div>
-              <h2 class="text-2xl font-bold text-white m-0">Federated Intelligence Network</h2>
-            </div>
-          </div>
-          <p class="text-nc-light/80 mb-4">
-            Neural Commander becomes the <strong class="text-white">reference implementation</strong> for the
-            Autonomy Alliance Protocol—a federated network where developers share learnings, patterns,
-            and reputation across nodes.
-          </p>
-          <div class="grid md:grid-cols-3 gap-4">
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">🔗 Federated Nodes</div>
-              <p class="text-nc-light/60 text-sm">Peer-to-peer network, no central server</p>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">⭐ Portable Reputation</div>
-              <p class="text-nc-light/60 text-sm">Earn reputation that follows you anywhere</p>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">📚 Shared Learnings</div>
-              <p class="text-nc-light/60 text-sm">Anonymous pattern exchange across projects</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Horizon 3: Distributed Compute -->
-        <div class="bg-gradient-to-br from-nc-warning/10 to-nc-error/10 rounded-2xl p-8 border border-white/10 mb-8">
-          <div class="flex items-center gap-4 mb-6">
-            <div class="w-12 h-12 rounded-full bg-nc-warning/20 flex items-center justify-center">
-              <span class="text-2xl">🧠</span>
-            </div>
-            <div>
-              <div class="text-nc-warning font-bold">Horizon 3 — 2028+</div>
-              <h2 class="text-2xl font-bold text-white m-0">Beautiful Economy & Distributed AI</h2>
-            </div>
-          </div>
-          <p class="text-nc-light/80 mb-4">
-            The ultimate vision: a <strong class="text-white">Beautiful Economy</strong> where developers
-            contribute compute, earn reputation tokens, and access collective AI intelligence without
-            relying on centralized providers.
-          </p>
-          <div class="grid md:grid-cols-3 gap-4">
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">💎 Reputation Tokens</div>
-              <p class="text-nc-light/60 text-sm">Earn from contributions, stake for access</p>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">⚡ Distributed Compute</div>
-              <p class="text-nc-light/60 text-sm">Contribute spare compute, access AI</p>
-            </div>
-            <div class="bg-white/5 rounded-xl p-4">
-              <div class="text-white font-semibold mb-2">🔓 Sovereign AI</div>
-              <p class="text-nc-light/60 text-sm">No vendor lock-in, community-owned</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Open Source Foundation -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-nc-green/30 mb-8">
-          <h2 class="text-2xl font-bold text-white mb-4 mt-0">🌱 Liberation Technology</h2>
-          <p class="text-nc-light/80 mb-4">
-            The Community Edition is MIT-licensed—<strong class="text-white">anyone can fork it</strong>.
-            The future protocol will be an open standard. Forks can participate in the network.
-          </p>
-          <div class="flex flex-wrap gap-3">
-            <span class="px-3 py-1 bg-nc-green/20 text-nc-green rounded-full text-sm">MIT Licensed Code</span>
-            <span class="px-3 py-1 bg-nc-blue/20 text-nc-blue-light rounded-full text-sm">Open Protocol</span>
-            <span class="px-3 py-1 bg-nc-warning/20 text-nc-warning rounded-full text-sm">Trademark Protected</span>
-            <span class="px-3 py-1 bg-white/10 text-white rounded-full text-sm">Fork-Friendly</span>
-          </div>
-        </div>
-
-        <!-- Timeline -->
-        <div class="bg-nc-dark rounded-2xl p-8 border border-white/10">
-          <h2 class="text-2xl font-bold text-white mb-6 mt-0">Full Roadmap</h2>
-          <div class="space-y-4">
-            <div class="flex items-center gap-4">
-              <div class="w-24 text-nc-blue font-mono">Q4 2025</div>
-              <div class="flex-1 h-px bg-white/10"></div>
-              <div class="text-white">v0.99 Beta Pre-Launch</div>
-            </div>
-            <div class="flex items-center gap-4">
-              <div class="w-24 text-nc-green font-mono">Q1 2026</div>
-              <div class="flex-1 h-px bg-white/10"></div>
-              <div class="text-white">v1.0 AI-Enhanced Project Scanner</div>
-            </div>
-            <div class="flex items-center gap-4">
-              <div class="w-24 text-nc-blue font-mono">Q3 2026</div>
-              <div class="flex-1 h-px bg-white/10"></div>
-              <div class="text-white">v2.0 AI Project Coordinator</div>
-            </div>
-            <div class="flex items-center gap-4">
-              <div class="w-24 text-nc-warning font-mono">Q1 2027</div>
-              <div class="flex-1 h-px bg-white/10"></div>
-              <div class="text-white">v3.0 AI Product Manager</div>
-            </div>
-            <div class="flex items-center gap-4">
-              <div class="w-24 text-nc-green font-mono">2027+</div>
-              <div class="flex-1 h-px bg-white/10"></div>
-              <div class="text-white">Autonomy Alliance Protocol (Federation)</div>
-            </div>
-            <div class="flex items-center gap-4">
-              <div class="w-24 text-nc-blue-light font-mono">2028+</div>
-              <div class="flex-1 h-px bg-white/10"></div>
-              <div class="text-white">Beautiful Economy (Distributed AI)</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-12 flex justify-between">
-        <a href="/investors/overview" class="text-nc-blue-light hover:text-white transition-colors">
-          ← Executive Summary
-        </a>
-        <a href="/investors/financials" class="text-nc-blue-light hover:text-white transition-colors">
-          Financial Model →
-        </a>
-      </div>
+  <!-- Hero -->
+  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto text-center">
+      <Badge variant="gold" class="mb-8">Product Vision</Badge>
+      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+        The AI basestation that runs on your hardware
+      </h1>
+      <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
+        Neural Commander is self-sovereign AI infrastructure. A Go daemon that runs locally,
+        remembers everything across every AI tool, and gives founders full control from their phone.
+      </p>
     </div>
   </section>
+
+  <!-- The Problem -->
+  <Section dark>
+    <SectionHeader
+      eyebrow="Market Context"
+      title="The $60B+ context loss problem"
+    />
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
+      <Card>
+        <div class="text-3xl font-display text-nc-warm mb-2">$60B+</div>
+        <p class="text-nc-fg-dim text-sm">Context loss market. Developers lose 10+ hrs/month re-explaining context to AI tools (IDC).</p>
+      </Card>
+      <Card>
+        <div class="text-3xl font-display text-nc-warm mb-2">73.8M</div>
+        <p class="text-nc-fg-dim text-sm">Global developers, 82% using AI assistants. Zero solutions preserve context AND maintain sovereignty.</p>
+      </Card>
+      <Card>
+        <div class="text-3xl font-display text-nc-warm mb-2">341</div>
+        <p class="text-nc-fg-dim text-sm">Malicious runtime plugins in 3 months (ClawHavoc). Cloud-dependent AI tools have a fundamental security problem.</p>
+      </Card>
+    </div>
+  </Section>
+
+  <!-- Product Architecture -->
+  <Section>
+    <SectionHeader
+      eyebrow="Product"
+      title="What we're building"
+    />
+    <div class="max-w-4xl mx-auto space-y-6">
+      <div class="rounded-xl border border-nc-accent/30 bg-nc-accent/5 p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-4">
+          <Badge variant="accent">Ships at Launch</Badge>
+          <h3 class="text-nc-fg font-display text-xl">NC Community Edition</h3>
+          <span class="text-nc-fg-muted font-mono text-xs">Free, Apache 2.0</span>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> NC Core Infrastructure (daemon, vault, session intelligence)</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Commander Framework (base interface)</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Agent Interface (Telegram + CLI)</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Provider Gateway (Ollama local, zero telemetry)</p>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-nc-accent/30 bg-nc-accent/5 p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-4">
+          <Badge variant="accent">Building Now</Badge>
+          <h3 class="text-nc-fg font-display text-xl">SC-Go CE</h3>
+          <span class="text-nc-fg-muted font-mono text-xs">Free, Apache 2.0, standalone</span>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Gmail triage with 4Q classification</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Rule-based classifier (57 regex patterns)</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Multi-entity email management</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Works standalone — lights up with NC daemon</p>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-nc-gold/30 bg-nc-gold/5 p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-4">
+          <Badge variant="gold">Pro Waitlist</Badge>
+          <h3 class="text-nc-fg font-display text-xl">NC Pro</h3>
+          <span class="text-nc-fg-muted font-mono text-xs">$19/mo | $12/mo Founders' Rate</span>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-gold">&#9654;</span> NC Entities (multi-vault, cross-project intelligence)</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-gold">&#9654;</span> Cloud-accelerated vault analysis</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-gold">&#9654;</span> Cross-device vault sync + Vector search (Milvus)</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-gold">&#9654;</span> Enhanced Provider Gateway (cloud routing, BYOK)</p>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-nc-border bg-nc-surface p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-4">
+          <Badge variant="dim">Future</Badge>
+          <h3 class="text-nc-fg font-display text-xl">SC Pro</h3>
+          <span class="text-nc-fg-muted font-mono text-xs">Add-on to NC Pro</span>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-fg-muted">&#9654;</span> Full GUI desktop application</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-fg-muted">&#9654;</span> Six-commander event bus integration</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-fg-muted">&#9654;</span> Cross-commander synthesis + briefing compositor</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-fg-muted">&#9654;</span> Jira + Calendar integration</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Commander Suite -->
+  <Section dark>
+    <SectionHeader
+      eyebrow="The Product Vision Investors Fund"
+      title="Six commanders. One event bus."
+      subtitle="Each commander owns a domain question. Together they form a compound intelligence layer."
+    />
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {commanders.map((cmd) => (
+        <Card>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="font-mono text-nc-accent text-xl font-bold">{cmd.abbr}</span>
+            <Badge variant={cmd.variant}>{cmd.name}</Badge>
+          </div>
+          <p class="text-nc-fg-dim text-sm italic">"{cmd.question}"</p>
+        </Card>
+      ))}
+    </div>
+
+    <div class="max-w-3xl mx-auto mt-12">
+      <div class="rounded-xl border border-nc-border bg-nc-elevated p-6 sm:p-8">
+        <h3 class="text-nc-accent font-mono text-sm tracking-widest uppercase mb-4">The Morning Briefing</h3>
+        <p class="text-nc-fg-dim text-sm mb-6 italic">
+          "Imagine waking up to this every day. Every commander has already run its overnight cycle.
+          Your priorities are set. Your relationships are tracked. Your cash position is current.
+          All before you open your laptop."
+        </p>
+        <div class="font-mono text-sm space-y-2">
+          <div class="text-nc-fg-muted"># NC Morning Briefing — Friday 28 Feb 2026</div>
+          <div class="text-nc-accent">SC: Priority override — BMS invoice #847 overdue 7 days</div>
+          <div class="text-nc-gold">FC: Cash $12,400. Runway 6.2 weeks at current burn.</div>
+          <div class="text-nc-fg-dim">PC: neural-commander healthy (4 commits yesterday). dexinator stale (9 days).</div>
+          <div class="text-nc-warm">RC: 3 relationships decaying. LinkedIn reconnect queue: 2.</div>
+          <div class="text-nc-accent">HC: No overrides. Energy pattern: stable.</div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Competitive Moat -->
+  <Section>
+    <SectionHeader eyebrow="Defensibility" title="Four moats" />
+    <div class="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+      {moats.map((moat) => (
+        <Card>
+          <h3 class="text-nc-fg font-medium mb-2">{moat.title}</h3>
+          <p class="text-nc-fg-dim text-sm">{moat.description}</p>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Target Market -->
+  <Section dark>
+    <SectionHeader eyebrow="Market" title="Who we serve" />
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
+      <Card>
+        <Badge variant="accent" class="mb-3">Primary</Badge>
+        <p class="text-nc-fg-dim text-sm">Technical founders running multiple projects with AI tools</p>
+      </Card>
+      <Card>
+        <Badge variant="gold" class="mb-3">Secondary</Badge>
+        <p class="text-nc-fg-dim text-sm">Small dev teams (2-10) wanting shared context without surveillance</p>
+      </Card>
+      <Card>
+        <Badge variant="dim" class="mb-3">Expansion</Badge>
+        <p class="text-nc-fg-dim text-sm">Knowledge workers, consultants, researchers</p>
+      </Card>
+      <Card>
+        <Badge variant="dim" class="mb-3">TAM</Badge>
+        <p class="text-nc-fg-dim text-sm">$4.8B AI developer tools &rarr; $60B+ context infrastructure</p>
+      </Card>
+    </div>
+  </Section>
+
+  <!-- Navigation -->
+  <Section>
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-display text-3xl text-nc-fg mb-8">Continue reading</h2>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <Button href="/investors/financials" variant="primary">Financial Model &rarr;</Button>
+        <Button href="/investors" variant="secondary">&larr; Back to Portal</Button>
+      </div>
+    </div>
+  </Section>
+
 </Layout>

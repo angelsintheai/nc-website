@@ -1,142 +1,149 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Section from '../../components/Section.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import Card from '../../components/Card.astro';
+import Badge from '../../components/Badge.astro';
+import Button from '../../components/Button.astro';
 
-const keyMetrics = [
-  { label: 'TAM', value: '60M+', description: 'developers globally' },
-  { label: 'SAM', value: '~200K', description: 'AI-assisted developers' },
-  { label: 'Pro Price', value: '$12/mo', description: 'subscription' },
-  { label: 'Gross Margin', value: '93-96%', description: 'software-based' },
-  { label: 'Year 1 ARR', value: '$265K', description: 'projected' },
-  { label: 'Year 3 ARR', value: '$3.3M', description: 'projected' },
+const dashboardMetrics = [
+  { label: 'Pre-Seed Ask', value: '$150K', description: 'SAFE, $1.5-2.5M cap' },
+  { label: 'Pro Price', value: '$19/mo', description: '$12/mo Founders\' Rate' },
+  { label: 'Gross Margin', value: '93-96%', description: 'BYOK model' },
+  { label: 'LTV:CAC', value: '>25x', description: 'organic acquisition' },
+  { label: 'Validation', value: '1st Place', description: 'UTS Startups AI 2025' },
+  { label: 'Codebase', value: '160K+', description: 'lines of production Go' },
 ];
 
 const documents = [
-  { title: 'One-Pager', href: '/investors/one-pager', description: 'Print-ready investor summary', icon: '📋' },
-  { title: 'Executive Summary', href: '/investors/overview', description: 'Detailed company overview', icon: '📄' },
-  { title: 'Product Vision', href: '/investors/vision', description: 'v1.0 → v3.0 + Liberation Tech', icon: '🔮' },
-  { title: 'Corporate Structure', href: '/investors/structure', description: 'AV/NC dual-entity & IP strategy', icon: '🏛️' },
-  { title: 'Financial Model', href: '/investors/financials', description: 'Pricing, projections, unit economics', icon: '📊' },
-  { title: 'Market Validation', href: '/investors/market', description: 'TAM/SAM/SOM and demand evidence', icon: '🌍' },
-  { title: 'Team', href: '/investors/team', description: 'Founder background and experience', icon: '👤' },
-  { title: 'FAQ', href: '/investors/faq', description: 'Common investor questions', icon: '❓' },
+  { title: 'One-Pager', href: '/investors/one-pager', description: 'Print-ready investor summary', badge: 'Start Here' },
+  { title: 'Product Vision', href: '/investors/vision', description: 'Architecture, commanders, competitive moat' },
+  { title: 'Corporate Structure', href: '/investors/structure', description: 'AV/NC dual-entity, IP strategy, royalty' },
+  { title: 'Financial Model', href: '/investors/financials', description: 'Revenue model, projections, unit economics' },
+  { title: 'Market Validation', href: '/investors/market', description: 'TAM/SAM/SOM, competitive landscape' },
+  { title: 'Team', href: '/investors/team', description: 'Founder background and credentials' },
+  { title: 'FAQ', href: '/investors/faq', description: 'Common investor questions answered' },
+  { title: 'Contact', href: '/investors/contact', description: 'Schedule a call with Bradley' },
 ];
 ---
 
-<Layout title="Investors - Neural Commander">
-  <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto">
-      <!-- Hero -->
-      <div class="text-center mb-16">
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nc-blue/10 border border-nc-blue/20 mb-6">
-          <span class="text-nc-blue text-sm font-medium">Investor Portal</span>
-        </div>
-        <h1 class="text-4xl sm:text-5xl font-bold text-white mb-6">
-          The Persistent Intelligence Layer for
-          <span class="gradient-text">AI-Assisted Development</span>
-        </h1>
-        <p class="text-xl text-nc-light/80 max-w-2xl mx-auto">
-          Neural Commander is solving the $15B/year context loss problem affecting 60M+ developers.
-        </p>
-      </div>
+<Layout title="Investor Portal - Neural Commander">
 
-      <!-- Key Metrics -->
-      <div class="bg-nc-dark rounded-2xl p-8 border border-white/10 mb-16">
-        <h2 class="text-xl font-bold text-white mb-6 text-center">Key Metrics</h2>
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-          {keyMetrics.map((metric) => (
-            <div class="text-center">
-              <div class="text-2xl font-bold text-nc-blue-light mb-1">{metric.value}</div>
-              <div class="text-white font-medium text-sm">{metric.label}</div>
-              <div class="text-nc-light/60 text-xs">{metric.description}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <!-- Investment Thesis -->
-      <div class="grid md:grid-cols-2 gap-8 mb-16">
-        <div class="bg-nc-dark rounded-2xl p-8 border border-white/10">
-          <h2 class="text-xl font-bold text-white mb-4">The Problem</h2>
-          <ul class="space-y-3">
-            <li class="flex items-start gap-3">
-              <span class="text-nc-error">✗</span>
-              <span class="text-nc-light/80">AI assistants forget context between sessions</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-nc-error">✗</span>
-              <span class="text-nc-light/80">10+ hours monthly lost to context rebuilding</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-nc-error">✗</span>
-              <span class="text-nc-light/80">$15,000/year per developer in lost productivity</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-nc-error">✗</span>
-              <span class="text-nc-light/80">No persistent project intelligence layer exists</span>
-            </li>
-          </ul>
-        </div>
-        <div class="bg-nc-dark rounded-2xl p-8 border border-white/10">
-          <h2 class="text-xl font-bold text-white mb-4">The Opportunity</h2>
-          <ul class="space-y-3">
-            <li class="flex items-start gap-3">
-              <span class="text-nc-green">✓</span>
-              <span class="text-nc-light/80">60M+ developers using AI tools (and growing)</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-nc-green">✓</span>
-              <span class="text-nc-light/80">$45B developer tools market by 2027</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-nc-green">✓</span>
-              <span class="text-nc-light/80">First mover in persistent project intelligence</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-nc-green">✓</span>
-              <span class="text-nc-light/80">IDE-agnostic, local-first, BYOK model</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Document Navigation -->
-      <div class="mb-16">
-        <h2 class="text-2xl font-bold text-white mb-8 text-center">Due Diligence Materials</h2>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {documents.map((doc) => (
-            <a
-              href={doc.href}
-              class="bg-nc-dark rounded-2xl p-6 border border-white/10 hover:border-nc-blue/50 transition-colors group"
-            >
-              <div class="text-4xl mb-4">{doc.icon}</div>
-              <h3 class="text-white font-semibold mb-2 group-hover:text-nc-blue-light transition-colors">
-                {doc.title}
-              </h3>
-              <p class="text-nc-light/60 text-sm">{doc.description}</p>
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <!-- CTA -->
-      <div class="text-center bg-gradient-to-br from-nc-blue/10 to-nc-blue/10 rounded-2xl p-12 border border-white/10">
-        <h2 class="text-2xl font-bold text-white mb-4">Ready to Learn More?</h2>
-        <p class="text-nc-light/80 mb-8">Schedule a call to discuss the investment opportunity.</p>
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href="mailto:investors@neuralcommander.ai"
-            class="inline-flex items-center px-8 py-4 rounded-xl bg-nc-blue hover:bg-nc-blue-dark text-white font-semibold text-lg transition-all hover:scale-105"
-          >
-            Schedule a Call
-          </a>
-          <a
-            href="/investors/one-pager"
-            class="inline-flex items-center px-8 py-4 rounded-xl bg-white/5 hover:bg-white/10 text-white font-semibold text-lg transition-all border border-white/10"
-          >
-            View One-Pager
-          </a>
-        </div>
-      </div>
+  <!-- Hero -->
+  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto text-center">
+      <Badge variant="gold" class="mb-8">Investor Portal</Badge>
+      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+        Neural Commander
+      </h1>
+      <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
+        Self-sovereign AI infrastructure for founders. Pre-seed. $150K SAFE.
+      </p>
     </div>
   </section>
+
+  <!-- Reading Guide -->
+  <Section dark>
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="text-nc-fg-dim leading-relaxed">
+        Start with the <a href="/investors/one-pager" class="text-nc-accent hover:text-nc-fg">One-Pager</a>,
+        then <a href="/investors/vision" class="text-nc-accent hover:text-nc-fg">Vision</a> for where we're going,
+        <a href="/investors/financials" class="text-nc-accent hover:text-nc-fg">Financials</a> for the numbers,
+        and <a href="/investors/contact" class="text-nc-accent hover:text-nc-fg">Contact</a> to schedule a call.
+      </p>
+    </div>
+  </Section>
+
+  <!-- Dashboard Metrics -->
+  <Section>
+    <SectionHeader eyebrow="Snapshot" title="Key metrics" />
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+      {dashboardMetrics.map((metric) => (
+        <div class="text-center">
+          <div class="text-2xl font-display text-nc-accent mb-1">{metric.value}</div>
+          <div class="text-nc-fg font-mono text-xs font-semibold uppercase tracking-wider">{metric.label}</div>
+          <div class="text-nc-fg-muted text-xs">{metric.description}</div>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Investment Thesis -->
+  <Section dark>
+    <div class="grid md:grid-cols-2 gap-8">
+      <Card>
+        <h3 class="text-nc-fg font-mono text-sm font-semibold uppercase tracking-wider mb-4">The Problem</h3>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3 text-nc-fg-dim text-sm">
+            <span class="text-nc-warm mt-0.5">&#10007;</span>
+            Every AI tool forgets everything when the session ends
+          </li>
+          <li class="flex items-start gap-3 text-nc-fg-dim text-sm">
+            <span class="text-nc-warm mt-0.5">&#10007;</span>
+            10+ hours/month lost to context rebuilding (IDC)
+          </li>
+          <li class="flex items-start gap-3 text-nc-fg-dim text-sm">
+            <span class="text-nc-warm mt-0.5">&#10007;</span>
+            $15,000/year per developer in lost productivity
+          </li>
+          <li class="flex items-start gap-3 text-nc-fg-dim text-sm">
+            <span class="text-nc-warm mt-0.5">&#10007;</span>
+            No solution preserves context AND maintains data sovereignty
+          </li>
+        </ul>
+      </Card>
+      <Card>
+        <h3 class="text-nc-fg font-mono text-sm font-semibold uppercase tracking-wider mb-4">The Opportunity</h3>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3 text-nc-fg-dim text-sm">
+            <span class="text-nc-accent mt-0.5">&#9654;</span>
+            73.8M developers, 82% using AI assistants (and growing)
+          </li>
+          <li class="flex items-start gap-3 text-nc-fg-dim text-sm">
+            <span class="text-nc-accent mt-0.5">&#9654;</span>
+            $60B+ context infrastructure market
+          </li>
+          <li class="flex items-start gap-3 text-nc-fg-dim text-sm">
+            <span class="text-nc-accent mt-0.5">&#9654;</span>
+            First mover in self-sovereign AI orchestration
+          </li>
+          <li class="flex items-start gap-3 text-nc-fg-dim text-sm">
+            <span class="text-nc-accent mt-0.5">&#9654;</span>
+            BYOK model = 93-96% gross margins, zero inference costs
+          </li>
+        </ul>
+      </Card>
+    </div>
+  </Section>
+
+  <!-- Document Navigation -->
+  <Section>
+    <SectionHeader eyebrow="Due Diligence" title="Investor materials" />
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {documents.map((doc) => (
+        <a href={doc.href} class="group">
+          <Card hover>
+            <div class="flex items-start justify-between mb-3">
+              <h3 class="text-nc-fg font-medium group-hover:text-nc-accent transition-colors">{doc.title}</h3>
+              {doc.badge && <Badge variant="accent">{doc.badge}</Badge>}
+            </div>
+            <p class="text-nc-fg-dim text-sm">{doc.description}</p>
+          </Card>
+        </a>
+      ))}
+    </div>
+  </Section>
+
+  <!-- CTA -->
+  <Section dark>
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-display text-4xl text-nc-fg mb-4">Ready to learn more?</h2>
+      <p class="text-nc-fg-dim mb-8">Schedule a call to discuss the investment opportunity.</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <Button href="/investors/contact" variant="primary">Schedule a Call</Button>
+        <Button href="/investors/one-pager" variant="secondary">View One-Pager</Button>
+      </div>
+    </div>
+  </Section>
+
 </Layout>
