@@ -6,9 +6,12 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description?: string;
+  ogImage?: string;
 }
 
-const { title, description = "Self-Sovereign AI Orchestration Platform" } = Astro.props;
+const { title, description = "Self-Sovereign AI Orchestration Platform", ogImage = "/og-default.png" } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://neuralcommander.ai');
+const ogImageURL = new URL(ogImage, Astro.site ?? 'https://neuralcommander.ai');
 ---
 
 <!DOCTYPE html>
@@ -22,17 +25,24 @@ const { title, description = "Self-Sovereign AI Orchestration Platform" } = Astr
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
+    <!-- Canonical -->
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" type="application/rss+xml" title="Neural Commander" href="/rss.xml" />
+
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Neural Commander" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@angelsintheai" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
 
     <title>{title}</title>
   </head>

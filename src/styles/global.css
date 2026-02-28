@@ -25,19 +25,7 @@
   --color-nc-warning: #F59E0B;
   --color-nc-error: #EF4444;
 
-  /* COMPAT: Legacy aliases (remove as pages rebuilt in Sessions 2-5) */
-  --color-nc-blue: #00d4aa;
-  --color-nc-blue-dark: #00b894;
-  --color-nc-blue-light: #4ecdc4;
-  --color-nc-dark: #111115;
-  --color-nc-darker: #0a0a0c;
-  --color-nc-light: #e8e6e3;
-  --color-nc-lighter: #e8e6e3;
-  --color-nc-green: #00d4aa;
-  --color-nc-green-dark: #00b894;
-  --color-nc-green-light: #4ecdc4;
-  --color-nc-purple: #4ecdc4;
-  --color-nc-info: #4ecdc4;
+
 }
 
 /* Base Styles */
@@ -96,11 +84,6 @@ a:not([class*="bg-"]):not([class*="btn"]):hover {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-/* Legacy alias */
-.gradient-blue {
-  background: linear-gradient(135deg, var(--color-nc-accent) 0%, var(--color-nc-accent-dim) 100%);
 }
 
 /* Noise texture overlay */
