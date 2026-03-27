@@ -49,11 +49,11 @@ Neural Commander v1.0 ships with:
 - Go daemon with persistent memory vault and session intelligence
 - Provider Gateway routing across 9 verified models
 - Telegram bot and CLI for full remote control
-- SC-Go CE (Strategic Commander, Community Edition) with Gmail triage
+- Email Intelligence with IMAP sync, 4Q classification, PII vault, and sender triage
 - Apache 2.0 licensed. Free forever.
 
 The Community Edition runs entirely on your hardware with zero cost and zero telemetry.
 
 ---
 
-*Neural Commander is launching March 2026. [Join the waitlist](/waitlist) to get early access.*
+*Neural Commander is launching April 2026. [Join the waitlist](/waitlist) to get early access.*

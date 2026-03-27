@@ -37,7 +37,7 @@ const memoryLayers = [
     name: 'Agent Hot Memory',
     description: 'Per-agent isolated context. Named agents from persona templates, each with unique soul, tools, and permissions.',
     color: 'nc-accent',
-    status: 'Shipped',
+    status: 'Shipping',
   },
   {
     layer: 'L2',
@@ -51,14 +51,14 @@ const memoryLayers = [
     name: 'Team Hot Memory',
     description: 'Agent swarms with shared conversation context. Multiple AI advisors in group chat, reaching consensus via Commander Room.',
     color: 'nc-gold',
-    status: 'Shipped',
+    status: 'Shipping',
   },
   {
     layer: 'L4',
     name: 'Federated Agent Memory',
     description: 'Agents negotiate across Holochain membranes. Cryptographic boundaries, digital attestations, sovereign by design.',
     color: 'nc-warm',
-    status: 'Foundation shipped',
+    status: 'Foundation built',
   },
 ];
 
@@ -134,7 +134,7 @@ const proofPoints = [
   <Section id="solution">
     <SectionHeader
       eyebrow="The Solution"
-      title="One persistent intelligence layer. Your hardware. Your rules."
+      title="One persistent intelligence layer.<br/>Your hardware. Your rules."
     />
 
     <div class="grid md:grid-cols-2 gap-12 items-start">
@@ -257,7 +257,7 @@ const proofPoints = [
         <Card>
           <div class="flex items-center gap-3 mb-4">
             <span class={`font-mono text-${layer.color} text-lg font-bold`}>{layer.layer}</span>
-            <Badge variant={layer.status === 'Shipped' ? 'accent' : layer.status === 'Foundation shipped' ? 'warm' : 'gold'}>
+            <Badge variant={layer.status === 'Shipping' ? 'accent' : layer.status === 'Foundation built' ? 'warm' : 'gold'}>
               {layer.status}
             </Badge>
           </div>
@@ -307,7 +307,7 @@ const proofPoints = [
     <div class="max-w-3xl mx-auto text-center">
       <p class="text-nc-fg-dim font-mono text-sm tracking-widest uppercase mb-6">Built from operational scars, not product imagination</p>
       <h2 class="font-display text-4xl sm:text-5xl mb-8 leading-tight shimmer-text">
-        Your infrastructure. Your intelligence. Your rules.
+        Your infrastructure.<br/>Your intelligence.<br/>Your rules.
       </h2>
       <Button href="/waitlist" variant="primary">Join the Waitlist</Button>
     </div>

@@ -7,12 +7,13 @@ import Badge from '../../components/Badge.astro';
 import Button from '../../components/Button.astro';
 
 const commanders = [
-  { abbr: 'SC', name: 'Strategic Commander', question: 'What should I do right now and why?', variant: 'accent' as const },
-  { abbr: 'RC', name: 'Relationships Commander', question: 'Who matters and what do they need from me?', variant: 'warm' as const },
-  { abbr: 'FC', name: 'Finances Commander', question: 'Can I afford this and am I meeting my obligations?', variant: 'gold' as const },
-  { abbr: 'IC', name: 'Investments Commander', question: 'What are my assets worth and what should I change?', variant: 'gold' as const },
-  { abbr: 'PC', name: 'Projects Commander', question: 'Are my projects healthy and am I making progress?', variant: 'accent' as const },
   { abbr: 'HC', name: 'Health Commander', question: 'Am I well enough to do what I\'m trying to do?', variant: 'warm' as const },
+  { abbr: 'SC', name: 'Strategic Commander', question: 'What should I do right now and why?', variant: 'accent' as const },
+  { abbr: 'FC', name: 'Finances Commander', question: 'Can I afford this and am I meeting my obligations?', variant: 'gold' as const },
+  { abbr: 'PC', name: 'Projects Commander', question: 'Are my projects healthy and am I making progress?', variant: 'accent' as const },
+  { abbr: 'RC', name: 'Relationships Commander', question: 'Who matters and what do they need from me?', variant: 'warm' as const },
+  { abbr: 'WC', name: 'Wealth Commander', question: 'What are my assets worth and what should I change?', variant: 'gold' as const },
+  { abbr: 'KC', name: 'Knowledge Commander', question: 'What do I know and what should I learn?', variant: 'warm' as const },
 ];
 
 const moats = [
@@ -84,15 +85,15 @@ const moats = [
 
       <div class="rounded-xl border border-nc-accent/30 bg-nc-accent/5 p-6 sm:p-8">
         <div class="flex items-center gap-3 mb-4">
-          <Badge variant="accent">Building Now</Badge>
-          <h3 class="text-nc-fg font-display text-xl">SC-Go CE</h3>
-          <span class="text-nc-fg-muted font-mono text-xs">Free, Apache 2.0, standalone</span>
+          <Badge variant="accent">Ships at Launch</Badge>
+          <h3 class="text-nc-fg font-display text-xl">Email Intelligence</h3>
+          <span class="text-nc-fg-muted font-mono text-xs">Included in CE, Apache 2.0</span>
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
-          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Gmail triage with 4Q classification</p>
-          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Rule-based classifier (57 regex patterns)</p>
-          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Multi-entity email management</p>
-          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Works standalone — lights up with NC daemon</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> IMAP sync with 4Q classification</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> PII vault, sender triage, AI reply</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Contact graph, thread reconstruction</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Calendar extraction, tagging (FTS5)</p>
         </div>
       </div>
 
@@ -118,7 +119,7 @@ const moats = [
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
           <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-fg-muted">&#9654;</span> Full GUI desktop application</p>
-          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-fg-muted">&#9654;</span> Six-commander event bus integration</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-fg-muted">&#9654;</span> Seven-commander event bus integration</p>
           <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-fg-muted">&#9654;</span> Cross-commander synthesis + briefing compositor</p>
           <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-fg-muted">&#9654;</span> Jira + Calendar integration</p>
         </div>
@@ -130,7 +131,7 @@ const moats = [
   <Section dark>
     <SectionHeader
       eyebrow="The Product Vision Investors Fund"
-      title="Six commanders. One event bus."
+      title="Seven commanders. One event bus."
       subtitle="Each commander owns a domain question. Together they form a compound intelligence layer."
     />
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

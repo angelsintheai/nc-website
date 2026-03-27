@@ -8,19 +8,6 @@ import Button from '../../components/Button.astro';
 
 const capabilities = [
   {
-    id: 'session-intelligence',
-    eyebrow: 'Core',
-    title: 'Session Intelligence',
-    description: 'Your AI context persists across crashes, restarts, and tool switches.',
-    features: [
-      'Automatic extraction from Claude Code, Cursor, Copilot sessions',
-      'Structured context preservation in local SQLite',
-      'Session resume with full context restoration',
-      'Cross-session intelligence linking',
-      'SHA-256 provenance chain with privacy redaction',
-    ],
-  },
-  {
     id: 'provider-gateway',
     eyebrow: 'Routing',
     title: 'Provider Gateway',
@@ -81,9 +68,9 @@ const capabilities = [
     id: 'persona-agents',
     eyebrow: 'Agents',
     title: 'Persona Agents',
-    description: 'Six named AI commanders with isolated memory and unique capabilities.',
+    description: 'Seven named AI commanders with isolated memory and unique capabilities.',
     features: [
-      '6 named commanders: Farida, Hakim, Kai, Zara, Raya, Diderot',
+      '7 named commanders: Farida, Hakim, Kai, Zara, Raya, Diderot, Claudette',
       'Per-persona hot memory isolation (Layer 1 architecture)',
       'Custom soul.md files define personality, expertise, boundaries',
       'Commander knowledge notes — persistent per-commander memory',
@@ -103,6 +90,19 @@ const capabilities = [
       'Context-sensitive help overlay',
       'Responsive: sidebar collapses on narrow terminals',
       'Built with Bubble Tea (Go TUI framework)',
+    ],
+  },
+  {
+    id: 'session-intelligence',
+    eyebrow: 'Infrastructure',
+    title: 'Session Intelligence',
+    description: 'Your AI context persists across crashes, restarts, and tool switches.',
+    features: [
+      'Automatic extraction from Claude Code, Cursor, Copilot sessions',
+      'Structured context preservation in local SQLite',
+      'Session resume with full context restoration',
+      'Cross-session intelligence linking',
+      'SHA-256 provenance chain with privacy redaction',
     ],
   },
   {
@@ -129,7 +129,7 @@ const capabilities = [
     <div class="max-w-5xl mx-auto text-center">
       <Badge variant="accent" class="mb-8">Launching April 2026</Badge>
       <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
-        Your hardware. Your intelligence. Your rules.
+        Your hardware.<br/>Your intelligence.<br/>Your rules.
       </h1>
       <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
         Neural Commander is a Go daemon that runs on your machine. It manages email intelligence,
@@ -299,7 +299,7 @@ const capabilities = [
   <!-- CTA -->
   <Section>
     <div class="max-w-3xl mx-auto text-center">
-      <h2 class="font-display text-4xl text-nc-fg mb-6">Run it on your hardware. Control it from your phone.</h2>
+      <h2 class="font-display text-4xl text-nc-fg mb-6">Run it on your hardware.<br/>Control it from your phone.</h2>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
         <Button href="/waitlist" variant="primary">Join Waitlist</Button>
         <Button href="/commanders" variant="secondary">Meet the Commanders</Button>

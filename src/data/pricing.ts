@@ -15,11 +15,11 @@ export const tiers: PricingTier[] = [
     name: 'Community',
     price: 'Free',
     period: 'forever',
-    description: 'NC Core + SC/PC/KC on your hardware. Apache 2.0.',
+    description: 'NC Core + all 7 commanders on your hardware. Apache 2.0.',
     features: [
       'NC Core Infrastructure (daemon, vault, provenance chain)',
       'Provider Gateway (Ollama local, BYOK cloud, 9 verified models)',
-      'Commander Framework + 3 commanders (SC, PC, KC)',
+      'Commander Framework + 7 commanders (all domains)',
       'Email Intelligence (IMAP sync, 4Q classification, PII vault)',
       'Document Attestation (hash chain, proof PDFs)',
       'Agent Interface (Telegram + CLI + TUI)',
@@ -109,7 +109,7 @@ export const faqs = [
   },
   {
     q: 'Is the Community tier really free forever?',
-    a: 'Yes. The Apache 2.0 core is free forever. You can run NC Core, the Commander Framework with SC/PC/KC, Email Intelligence, the Provider Gateway with Ollama, and control it from Telegram, CLI, or TUI — all at zero cost.',
+    a: 'Yes. The Apache 2.0 core is free forever. You can run NC Core, the Commander Framework with all seven commanders, Email Intelligence, the Provider Gateway with Ollama, and control it from Telegram, CLI, or TUI — all at zero cost.',
   },
   {
     q: 'What\'s the Founders\' Rate?',
