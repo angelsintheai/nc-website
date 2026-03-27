@@ -1,6 +1,6 @@
 ---
 interface Props {
-  variant?: 'accent' | 'warm' | 'gold' | 'dim';
+  variant?: 'accent' | 'warm' | 'gold' | 'dim' | 'hc' | 'sc' | 'fc' | 'pc' | 'rc' | 'wc' | 'kc';
   class?: string;
 }
 
@@ -11,6 +11,13 @@ const variantClasses: Record<string, string> = {
   warm: 'bg-nc-warm/10 text-nc-warm border-nc-warm/20',
   gold: 'bg-nc-gold/10 text-nc-gold border-nc-gold/20',
   dim: 'bg-nc-fg-muted/10 text-nc-fg-dim border-nc-fg-muted/20',
+  hc: 'bg-nc-hc/10 text-nc-hc border-nc-hc/20',
+  sc: 'bg-nc-sc/10 text-nc-sc border-nc-sc/20',
+  fc: 'bg-nc-fc/10 text-nc-fc border-nc-fc/20',
+  pc: 'bg-nc-pc/10 text-nc-pc border-nc-pc/20',
+  rc: 'bg-nc-rc/10 text-nc-rc border-nc-rc/20',
+  wc: 'bg-nc-wc/10 text-nc-wc border-nc-wc/20',
+  kc: 'bg-nc-kc/10 text-nc-kc border-nc-kc/20',
 };
 ---
 

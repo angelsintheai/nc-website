@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="mainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="50%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#00D4AA"/>
+    </linearGradient>
+    <linearGradient id="nGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5090F6"/>
+      <stop offset="100%" stop-color="#1AABE4"/>
+    </linearGradient>
+    <linearGradient id="cGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1AABE4"/>
+      <stop offset="100%" stop-color="#00D4AA"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="50%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#00D4AA"/>
+    </linearGradient>
+    <linearGradient id="centreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#00D4AA" stop-opacity="0.7"/>
+    </linearGradient>
+    <filter id="ringGlow">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#0EA5E9" flood-opacity="0.25"/>
+    </filter>
+    <filter id="textGlow">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#00CCAA" flood-opacity="0.5"/>
+    </filter>
+    <filter id="centreGlow">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#0EA5E9" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" fill="#020617"/>
+
+  <!-- BOLD OUTER RING -->
+  <g filter="url(#ringGlow)">
+    <circle cx="400" cy="400" r="264" fill="none" stroke="url(#ringGrad)" stroke-width="5" opacity="0.85"/>
+  </g>
+
+  <!-- SIX RING HEXES — commander colours, stroke 2px (centre hex is 2.5), opacity bumped ~25% -->
+
+  <!-- Top: HC Health — #FF4757 red -->
+  <polygon points="577,258 529.5,175.7 434.5,175.7 387,258 434.5,340.3 529.5,340.3"
+           fill="#FF4757" fill-opacity="0.07" stroke="#FF4757" stroke-width="2" stroke-opacity="0.65"/>
+
+  <!-- Top-right: FC Finances — #FBBF24 amber -->
+  <polygon points="659,400 611.5,317.7 516.5,317.7 469,400 516.5,482.3 611.5,482.3"
+           fill="#FBBF24" fill-opacity="0.06" stroke="#FBBF24" stroke-width="2" stroke-opacity="0.6"/>
+
+  <!-- Bottom-right: WC Wealth — #22D3EE cyan -->
+  <polygon points="577,542 529.5,459.7 434.5,459.7 387,542 434.5,624.3 529.5,624.3"
+           fill="#22D3EE" fill-opacity="0.06" stroke="#22D3EE" stroke-width="2" stroke-opacity="0.55"/>
+
+  <!-- Bottom: PC Projects — #60A5FA blue -->
+  <polygon points="413,542 365.5,459.7 270.5,459.7 223,542 270.5,624.3 365.5,624.3"
+           fill="#60A5FA" fill-opacity="0.07" stroke="#60A5FA" stroke-width="2" stroke-opacity="0.6"/>
+
+  <!-- Bottom-left: RC Relations — #34D399 green -->
+  <polygon points="331,400 283.5,317.7 188.5,317.7 141,400 188.5,482.3 283.5,482.3"
+           fill="#34D399" fill-opacity="0.06" stroke="#34D399" stroke-width="2" stroke-opacity="0.6"/>
+
+  <!-- Top-left: SC Strategic — #8B9CF7 purple -->
+  <polygon points="413,258 365.5,175.7 270.5,175.7 223,258 270.5,340.3 365.5,340.3"
+           fill="#8B9CF7" fill-opacity="0.07" stroke="#8B9CF7" stroke-width="2" stroke-opacity="0.65"/>
+
+  <!-- CENTRE HEX — R=190, gradient border -->
+  <g filter="url(#centreGlow)">
+    <polygon points="590,400 495,235 305,235 210,400 305,565 495,565"
+             fill="#020617" fill-opacity="0.92" stroke="url(#centreGrad)" stroke-width="2.5" stroke-opacity="0.8"/>
+  </g>
+
+  <!-- NC LETTERMARK -->
+  <g filter="url(#textGlow)">
+    <rect x="295" y="325" width="22" height="150" fill="url(#nGrad)"/>
+    <polygon points="295,325 317,325 403,475 381,475" fill="url(#nGrad)"/>
+    <rect x="381" y="325" width="22" height="150" fill="url(#nGrad)"/>
+    
+    <path d="M437,325 L505,325 L505,347 L459,347 C450,347 445,354 445,363 L445,437 C445,446 450,453 459,453 L505,453 L505,475 L437,475 C425,475 420,465 420,453 L420,347 C420,335 425,325 437,325 Z"
+          fill="url(#cGrad)"/>
+  </g>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="mainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="50%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#00D4AA"/>
+    </linearGradient>
+    <linearGradient id="nGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5090F6"/>
+      <stop offset="100%" stop-color="#1AABE4"/>
+    </linearGradient>
+    <linearGradient id="cGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1AABE4"/>
+      <stop offset="100%" stop-color="#00D4AA"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="50%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#00D4AA"/>
+    </linearGradient>
+    <linearGradient id="centreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#00D4AA" stop-opacity="0.7"/>
+    </linearGradient>
+    <filter id="ringGlow">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#0EA5E9" flood-opacity="0.25"/>
+    </filter>
+    <filter id="textGlow">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#00CCAA" flood-opacity="0.5"/>
+    </filter>
+    <filter id="centreGlow">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#0EA5E9" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" fill="#020617"/>
+
+  <!-- BOLD OUTER RING -->
+  <g filter="url(#ringGlow)">
+    <circle cx="400" cy="400" r="264" fill="none" stroke="url(#ringGrad)" stroke-width="5" opacity="0.85"/>
+  </g>
+
+  <!-- SIX RING HEXES (R=95, overlapping as established) -->
+  <polygon points="659,400 611.5,317.7 516.5,317.7 469,400 516.5,482.3 611.5,482.3"
+           fill="#0EA5E9" fill-opacity="0.06" stroke="#0EA5E9" stroke-width="1" stroke-opacity="0.4"/>
+  <polygon points="577,258 529.5,175.7 434.5,175.7 387,258 434.5,340.3 529.5,340.3"
+           fill="#3B82F6" fill-opacity="0.07" stroke="#3B82F6" stroke-width="1" stroke-opacity="0.45"/>
+  <polygon points="413,258 365.5,175.7 270.5,175.7 223,258 270.5,340.3 365.5,340.3"
+           fill="#4B90F7" fill-opacity="0.07" stroke="#4B90F7" stroke-width="1" stroke-opacity="0.5"/>
+  <polygon points="331,400 283.5,317.7 188.5,317.7 141,400 188.5,482.3 283.5,482.3"
+           fill="#00D4AA" fill-opacity="0.06" stroke="#00D4AA" stroke-width="1" stroke-opacity="0.4"/>
+  <polygon points="413,542 365.5,459.7 270.5,459.7 223,542 270.5,624.3 365.5,624.3"
+           fill="#00E0B0" fill-opacity="0.06" stroke="#00E0B0" stroke-width="1" stroke-opacity="0.45"/>
+  <polygon points="577,542 529.5,459.7 434.5,459.7 387,542 434.5,624.3 529.5,624.3"
+           fill="#0BBDD0" fill-opacity="0.06" stroke="#0BBDD0" stroke-width="1" stroke-opacity="0.4"/>
+
+  <!--
+    CENTRE HEX — R=190
+    Flat-top vertices:
+      v0: (590, 400)
+      v1: (495, 235)
+      v2: (305, 235)
+      v3: (210, 400)
+      v4: (305, 565)
+      v5: (495, 565)
+    
+    Edge midpoints at distance 164.5 from centre — directly through
+    the outer intersection points of adjacent ring hex edges.
+  -->
+  <g filter="url(#centreGlow)">
+    <polygon points="590,400 495,235 305,235 210,400 305,565 495,565"
+             fill="#020617" fill-opacity="0.92" stroke="url(#centreGrad)" stroke-width="2.5" stroke-opacity="0.8"/>
+  </g>
+
+  <!--
+    NC LETTERMARK — same as v8 (correct N), recentred in larger hex
+    
+    N: left bar 22px, diagonal full-width, right bar 22px
+    C: matching 22px weight
+    Height: 150px (y=325 to y=475)
+    
+    N width: 296 to 404 = 108
+    Gap: 16
+    C width: 420 to 506 = 86
+    Total: 108 + 16 + 86 = 210
+    Centre at x=400: start at 400 - 105 = 295
+    
+    N:  295..403
+    C:  419..505
+  -->
+  <g filter="url(#textGlow)">
+    <!-- N: Left vertical bar -->
+    <rect x="295" y="325" width="22" height="150" fill="url(#nGrad)"/>
+    
+    <!-- N: Diagonal — outer-left at top to outer-right at bottom -->
+    <polygon points="295,325 317,325 403,475 381,475" fill="url(#nGrad)"/>
+    
+    <!-- N: Right vertical bar -->
+    <rect x="381" y="325" width="22" height="150" fill="url(#nGrad)"/>
+    
+    <!-- C -->
+    <path d="M437,325 L505,325 L505,347 L459,347 C450,347 445,354 445,363 L445,437 C445,446 450,453 459,453 L505,453 L505,475 L437,475 C425,475 420,465 420,453 L420,347 C420,335 425,325 437,325 Z"
+          fill="url(#cGrad)"/>
+  </g>
+</svg>

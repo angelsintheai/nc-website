@@ -1,31 +1,40 @@
 @import "tailwindcss";
 
-/* Neural Commander Design Tokens — Session 1 Rebuild (Feb 2026) */
+/* Neural Commander Design Tokens — CC2 Refresh (Mar 2026) */
 @theme {
-  /* Core palette */
-  --color-nc-bg: #0a0a0c;
-  --color-nc-surface: #111115;
-  --color-nc-elevated: #1a1a22;
+  /* Core palette (from nc-bridge-v2 mockup) */
+  --color-nc-bg: #050810;
+  --color-nc-surface: #0F1729;
+  --color-nc-elevated: #1A2744;
+  --color-nc-hull: #0B1120;
   --color-nc-accent: #00d4aa;
   --color-nc-accent-dim: #00b894;
   --color-nc-secondary: #4ecdc4;
   --color-nc-warm: #ff6b4a;
   --color-nc-gold: #ffd666;
-  --color-nc-fg: #e8e6e3;
-  --color-nc-fg-dim: #8a8690;
-  --color-nc-fg-muted: #5a5660;
-  --color-nc-border: rgba(255, 255, 255, 0.08);
+  --color-nc-fg: #C8D6E5;
+  --color-nc-fg-dim: #8395A7;
+  --color-nc-fg-muted: #576574;
+  --color-nc-border: rgba(99, 140, 177, 0.12);
+  --color-nc-panel-border: rgba(99, 140, 177, 0.15);
+
+  /* Commander colours */
+  --color-nc-hc: #FF4757;
+  --color-nc-sc: #8B9CF7;
+  --color-nc-fc: #FBBF24;
+  --color-nc-pc: #60A5FA;
+  --color-nc-rc: #34D399;
+  --color-nc-wc: #22D3EE;
+  --color-nc-kc: #FB923C;
 
   /* Typography */
-  --font-display: 'Instrument Serif', Georgia, serif;
-  --font-body: 'JetBrains Mono', 'Fira Code', monospace;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
 
   /* Status */
   --color-nc-warning: #F59E0B;
   --color-nc-error: #EF4444;
-
-
 }
 
 /* Base Styles */
@@ -43,8 +52,10 @@ body {
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 code, pre {
@@ -80,7 +91,7 @@ a:not([class*="bg-"]):not([class*="btn"]):hover {
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, var(--color-nc-accent) 0%, var(--color-nc-secondary) 100%);
+  background: linear-gradient(135deg, var(--color-nc-accent) 0%, var(--color-nc-sc) 50%, var(--color-nc-fc) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
