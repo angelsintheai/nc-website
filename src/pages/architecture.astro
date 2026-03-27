@@ -10,20 +10,21 @@ const layers = [
   {
     layer: 'L1',
     name: 'Agent Hot Memory',
-    status: 'Shipping',
+    status: 'Shipped',
     variant: 'accent' as const,
     color: 'nc-accent',
     details: [
       'Per-agent conversation isolation',
-      'Named agents from persona templates',
-      'Each with unique soul, tools, skills, permissions, wallet access',
+      'Six named commanders from persona templates',
+      'Each with unique soul, tools, skills, permissions, vault access',
+      'Commander knowledge notes — persistent per-commander memory',
       'Schema: conversations.persona column, GetActiveConversation filters',
     ],
   },
   {
     layer: 'L2',
     name: 'Cold Memory (Global)',
-    status: 'Month 3',
+    status: 'Building',
     variant: 'gold' as const,
     color: 'nc-secondary',
     details: [
@@ -31,34 +32,36 @@ const layers = [
       'Topic-tagged, entity-linked, temporally ordered',
       'Cross-agent queries: "what did the strategist decide about X?"',
       'Subject to agent VaultAccessGrants',
-      'memory_index table with source_agent, topic, entity, timestamp',
+      'Schema ready: topics, entities_mentioned, decisions_referenced columns',
+      'Memory Manager indexing and retrieval in progress',
     ],
   },
   {
     layer: 'L3',
     name: 'Team Hot Memory',
-    status: 'Post-Launch',
-    variant: 'gold' as const,
+    status: 'Shipped',
+    variant: 'accent' as const,
     color: 'nc-gold',
     details: [
-      'Agents collaborate in teams with shared conversation context',
-      'Agent swarm debates: multiple AI advisors in group chat',
-      'Each agent contributes from persona perspective, reaches consensus',
+      'Commander Room: multi-agent governance with persistent transcripts',
+      'Commanders take turns discussing topics from their domain expertise',
+      'Real-time turn-by-turn delivery via Telegram',
       'Schema: conversations.team_id links to teams table',
+      'Token tracking, duration metrics, structured conversation data',
     ],
   },
   {
     layer: 'L4',
     name: 'Federated Agent Memory',
-    status: 'Post-Funding',
+    status: 'Foundation shipped',
     variant: 'warm' as const,
     color: 'nc-warm',
     details: [
-      'Agents negotiate across Holochain membranes',
-      'Cryptographic boundaries: what each agent can see, share, attest',
-      'Digital attestations, agent wallets, economic transactions',
-      'Discovery via DHT, negotiation via membrane rules',
-      'Sovereign by design: every share logged, every boundary enforced',
+      'Document attestation chain: SHA-256 hash-linked records',
+      'Session provenance chain: every agent interaction auditable',
+      'Proof PDFs with QR codes for offline verification',
+      'Revocation support — attestations can be formally revoked',
+      'Full federation (Holochain membranes, DHT discovery) post-funding',
     ],
   },
 ];
@@ -70,15 +73,15 @@ const securityFeatures = [
   },
   {
     title: 'PII encryption gate',
-    description: 'Automatic PII detection between vault and LLM. 11 scanner patterns.',
+    description: 'Automatic PII detection between vault and LLM. 11 scanner patterns, vault-gated redaction.',
   },
   {
     title: 'Privacy classification per channel',
-    description: 'CLI = maximum trust. Telegram = standard. XMTP = maximum trust.',
+    description: 'CLI = maximum trust. Telegram = standard. Each channel enforces its own redaction level.',
   },
   {
-    title: 'Ed25519 agent identity',
-    description: 'Cryptographic keys for every agent. Capability-based access control.',
+    title: 'Provenance chain',
+    description: 'SHA-256 hash chain on agent-audit.db. Every agent interaction is auditable with tamper detection.',
   },
   {
     title: 'Zero telemetry guarantee',
@@ -86,7 +89,7 @@ const securityFeatures = [
   },
   {
     title: 'VaultAccessGrants',
-    description: 'Per-agent, per-vault permissions. Agents only see what they\'re granted.',
+    description: 'Per-agent, per-vault permissions. Agents only see what they\'re granted. Persona grants control tool access.',
   },
 ];
 ---
@@ -114,7 +117,7 @@ const securityFeatures = [
     />
     <div class="space-y-8">
       {layers.map((layer) => (
-        <div class="rounded-xl border border-nc-border bg-nc-elevated p-6 sm:p-8">
+        <div class="rounded-xl border border-nc-panel-border bg-nc-elevated p-6 sm:p-8">
           <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
             <span class={`font-mono text-2xl font-bold text-${layer.color}`}>{layer.layer}</span>
             <h3 class="text-nc-fg text-xl font-display flex-1">{layer.name}</h3>
@@ -123,7 +126,7 @@ const securityFeatures = [
           <ul class="grid sm:grid-cols-2 gap-3">
             {layer.details.map((detail) => (
               <li class="flex items-start gap-3 text-nc-fg-dim text-sm">
-                <span class={`text-${layer.color} mt-0.5`}>&#9654;</span>
+                <span class={`text-${layer.color} mt-0.5`}>▶</span>
                 {detail}
               </li>
             ))}
@@ -143,17 +146,17 @@ const securityFeatures = [
   <Section>
     <SectionHeader eyebrow="Schema" title="How the layers stack" />
     <div class="max-w-2xl mx-auto">
-      <div class="font-mono text-sm bg-nc-elevated rounded-xl border border-nc-border p-6 sm:p-8 space-y-4">
+      <div class="font-mono text-sm bg-nc-elevated rounded-xl border border-nc-panel-border p-6 sm:p-8 space-y-4">
         <div class="flex items-center gap-4">
           <span class="w-16 text-nc-warm font-bold">L4</span>
           <div class="flex-1 h-12 rounded-lg bg-nc-warm/10 border border-nc-warm/20 flex items-center px-4">
-            <span class="text-nc-warm text-xs">Holochain membranes, DHT discovery, agent wallets</span>
+            <span class="text-nc-warm text-xs">Attestation chain, provenance chain → Holochain membranes, DHT</span>
           </div>
         </div>
         <div class="flex items-center gap-4">
           <span class="w-16 text-nc-gold font-bold">L3</span>
           <div class="flex-1 h-12 rounded-lg bg-nc-gold/10 border border-nc-gold/20 flex items-center px-4">
-            <span class="text-nc-gold text-xs">conversations.team_id, shared context, swarm consensus</span>
+            <span class="text-nc-gold text-xs">Commander Room, team_id, shared context, multi-agent consensus</span>
           </div>
         </div>
         <div class="flex items-center gap-4">
@@ -165,7 +168,7 @@ const securityFeatures = [
         <div class="flex items-center gap-4">
           <span class="w-16 text-nc-accent font-bold">L1</span>
           <div class="flex-1 h-12 rounded-lg bg-nc-accent/10 border border-nc-accent/20 flex items-center px-4">
-            <span class="text-nc-accent text-xs">conversations.persona, GetActiveConversation, soul.md</span>
+            <span class="text-nc-accent text-xs">conversations.persona, knowledge notes, soul.md, GetActiveConversation</span>
           </div>
         </div>
         <div class="text-nc-fg-muted text-xs text-center mt-2">Each layer extends the schema below it — never breaks it.</div>

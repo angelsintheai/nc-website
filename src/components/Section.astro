@@ -2,10 +2,11 @@
 interface Props {
   id?: string;
   dark?: boolean;
+  glow?: boolean;
   class?: string;
 }
 
-const { id, dark = false, class: className = '' } = Astro.props;
+const { id, dark = false, glow = false, class: className = '' } = Astro.props;
 ---
 
 <section
@@ -13,6 +14,7 @@ const { id, dark = false, class: className = '' } = Astro.props;
   class:list={[
     'py-20 sm:py-28 px-4 sm:px-6 lg:px-8',
     dark ? 'bg-nc-surface' : 'bg-nc-bg',
+    glow && 'section-glow',
     className,
   ]}
 >

@@ -2,15 +2,17 @@
 interface Props {
   class?: string;
   hover?: boolean;
+  glow?: boolean;
 }
 
-const { class: className = '', hover = true } = Astro.props;
+const { class: className = '', hover = true, glow = false } = Astro.props;
 ---
 
 <div
   class:list={[
     'rounded-xl border border-nc-panel-border bg-nc-hull p-6',
-    hover && 'transition-colors hover:border-nc-accent/20',
+    hover && 'transition-all hover:border-nc-accent/20',
+    glow && 'glow-card',
     className,
   ]}
 >

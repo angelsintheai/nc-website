@@ -84,7 +84,7 @@ const proofPoints = [
     <div class="max-w-5xl mx-auto text-center">
       <Badge variant="accent" class="mb-8">Pre-Seed &middot; Launching April 2026</Badge>
 
-      <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl text-nc-fg leading-[1.08] mb-6">
+      <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.08] mb-6 shimmer-text">
         Your machine becomes<br/>your AI basestation
       </h1>
 
@@ -103,7 +103,7 @@ const proofPoints = [
       <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-sm font-mono">
         {stats.map((stat) => (
           <div class="flex items-center gap-2">
-            <span class="text-nc-accent font-semibold">{stat.value}</span>
+            <span class="text-nc-accent font-semibold stat-glow">{stat.value}</span>
             <span class="text-nc-fg-muted">{stat.label}</span>
           </div>
         ))}
@@ -218,7 +218,7 @@ const proofPoints = [
   </Section>
 
   <!-- ═══ COMMANDER SUITE PREVIEW ═══ -->
-  <Section dark id="commanders">
+  <Section dark glow id="commanders">
     <SectionHeader
       eyebrow="Intelligence Suite"
       title="Seven commanders. One event bus."
@@ -245,7 +245,7 @@ const proofPoints = [
   </Section>
 
   <!-- ═══ ARCHITECTURE TEASER (Four Memory Layers) ═══ -->
-  <Section id="architecture">
+  <Section glow id="architecture">
     <SectionHeader
       eyebrow="Architecture"
       title="Four memory layers. Zero vendor lock-in."
@@ -267,7 +267,7 @@ const proofPoints = [
       ))}
     </div>
 
-    <blockquote class="mt-12 border-l-2 border-nc-accent pl-6 max-w-3xl mx-auto">
+    <blockquote class="mt-12 border-l-2 border-nc-accent pl-6 max-w-3xl mx-auto rounded-r-xl bg-nc-hull/50 py-4 pr-6">
       <p class="text-nc-fg-dim italic text-lg leading-relaxed">
         "The schema designed for Layer 1 determines whether Layer 4 is a clean extension or a painful refactor."
       </p>
@@ -295,7 +295,7 @@ const proofPoints = [
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {proofPoints.map((point) => (
         <div class="text-center">
-          <div class="text-3xl sm:text-4xl font-display text-nc-fg mb-2">{point.value}</div>
+          <div class="text-3xl sm:text-4xl font-display text-nc-fg mb-2 stat-glow">{point.value}</div>
           <div class="text-nc-fg-dim text-sm font-mono">{point.label}</div>
         </div>
       ))}
@@ -306,7 +306,7 @@ const proofPoints = [
   <Section dark>
     <div class="max-w-3xl mx-auto text-center">
       <p class="text-nc-fg-dim font-mono text-sm tracking-widest uppercase mb-6">Built from operational scars, not product imagination</p>
-      <h2 class="font-display text-4xl sm:text-5xl text-nc-fg mb-8 leading-tight">
+      <h2 class="font-display text-4xl sm:text-5xl mb-8 leading-tight shimmer-text">
         Your infrastructure. Your intelligence. Your rules.
       </h2>
       <Button href="/waitlist" variant="primary">Join the Waitlist</Button>

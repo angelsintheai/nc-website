@@ -7,27 +7,28 @@ import Button from '../components/Button.astro';
 
 const phases = [
   {
-    icon: '\u2705',
+    icon: '✅',
     title: 'Shipped — NC Community Edition v1.0',
     variant: 'accent' as const,
     items: [
       'Go daemon (session monitoring, context extraction, vault management)',
       'Provider Gateway (Ollama local, Groq/OpenRouter/Cerebras cloud, 9 verified models)',
       'Encrypted Obsidian vault (PII gate, FTS5 indexing, zero telemetry)',
-      'Telegram bot (5 native tools, 5 persona agents)',
+      'Telegram bot (40+ commands, 6 named commanders, email/attestation/routing UI)',
       'Email Intelligence (IMAP sync, 4Q classification, PII vault, sender triage, AI reply)',
-      'Document Attestation (hash-chained signing, proof PDFs, revocation)',
-      'TUI dashboard (sidebar navigation, direct chat, commander room)',
+      'Document Attestation (hash-chained signing, proof PDFs, QR codes, revocation)',
+      'TUI dashboard (11 panels, sidebar navigation, direct chat, responsive layout)',
       'Commander Room (multi-agent governance, persistent transcripts)',
       'Session provenance chain (SHA-256 hash chain, privacy redaction)',
+      'Routing reason log (skip tracking, commander propagation)',
       'Plugin system (15 features, compile-time security)',
       'Session intelligence (crash recovery, cross-session linking)',
-      'CLI interface (nc menu, nc status, nc recover)',
+      'CLI interface (nc menu, nc status, nc recover, nc email, nc attest)',
       'Apache 2.0 licensed, free forever',
     ],
   },
   {
-    icon: '\uD83D\uDD28',
+    icon: '🔨',
     title: 'Building Now — Commander Suite Expansion',
     variant: 'accent' as const,
     items: [
@@ -40,40 +41,40 @@ const phases = [
     ],
   },
   {
-    icon: '\uD83C\uDFAF',
-    title: 'Phase 1 — Commander Foundation (Months 1-3)',
+    icon: '🎯',
+    title: 'Phase 1 — Commander Foundation (Months 1–3)',
     variant: 'accent' as const,
     items: [
       'Full event bus + state store + action queue',
-      'SC \u2194 PC event integration',
+      'SC ↔ PC event integration',
       'Briefing compositor (morning brief from real data)',
       'nc setup wizard',
-      'Foundation 100 soft launch \u2192 Public launch',
+      'Foundation 100 soft launch → Public launch',
     ],
   },
   {
-    icon: '\uD83D\uDCCB',
-    title: 'Phase 2 — Financial Intelligence (Months 4-5)',
+    icon: '📋',
+    title: 'Phase 2 — Financial Intelligence (Months 4–5)',
     variant: 'gold' as const,
     items: [
       'FC: Bank feed integration, cash flow projection, expense tracking',
       'WC: Portfolio API connections, market data feeds',
-      'Execution Engine: approved actions \u2192 external services',
-      'Cross-commander events: FC \u2194 SC, WC \u2194 FC, PC \u2194 FC',
+      'Execution Engine: approved actions → external services',
+      'Cross-commander events: FC ↔ SC, WC ↔ FC, PC ↔ FC',
     ],
   },
   {
-    icon: '\uD83D\uDCCB',
-    title: 'Phase 3 — Relationship Intelligence (Months 5-6)',
+    icon: '📋',
+    title: 'Phase 3 — Relationship Intelligence (Months 5–6)',
     variant: 'warm' as const,
     items: [
       'RC: LinkedIn enrichment, calendar integration, contact graph',
-      'HC: Foundation \u2014 appointment tracking, medication reminders, energy monitoring',
+      'HC: Foundation — appointment tracking, medication reminders, energy monitoring',
       'Full event bus: all cross-commander events live',
     ],
   },
   {
-    icon: '\uD83D\uDD2E',
+    icon: '🔮',
     title: 'Phase 4 — Full Suite (Q3)',
     variant: 'gold' as const,
     items: [
@@ -85,8 +86,8 @@ const phases = [
     ],
   },
   {
-    icon: '\uD83D\uDD2E',
-    title: 'Phase 5 — Platform (Q3-Q4)',
+    icon: '🔮',
+    title: 'Phase 5 — Platform (Q3–Q4)',
     variant: 'gold' as const,
     items: [
       'MCP server (universal intelligence layer)',
@@ -96,7 +97,7 @@ const phases = [
     ],
   },
   {
-    icon: '\uD83C\uDF10',
+    icon: '🌐',
     title: '2027+ — Federation',
     variant: 'warm' as const,
     items: [
@@ -126,12 +127,12 @@ const phases = [
   <!-- Legend -->
   <Section dark>
     <div class="flex flex-wrap items-center justify-center gap-4 text-sm font-mono">
-      <span class="flex items-center gap-2"><span>\u2705</span> <span class="text-nc-fg-dim">Shipped</span></span>
-      <span class="flex items-center gap-2"><span>\uD83D\uDD28</span> <span class="text-nc-fg-dim">Building</span></span>
-      <span class="flex items-center gap-2"><span>\uD83C\uDFAF</span> <span class="text-nc-fg-dim">Next</span></span>
-      <span class="flex items-center gap-2"><span>\uD83D\uDCCB</span> <span class="text-nc-fg-dim">Planned</span></span>
-      <span class="flex items-center gap-2"><span>\uD83D\uDD2E</span> <span class="text-nc-fg-dim">Roadmap</span></span>
-      <span class="flex items-center gap-2"><span>\uD83C\uDF10</span> <span class="text-nc-fg-dim">Vision</span></span>
+      <span class="flex items-center gap-2"><span>✅</span> <span class="text-nc-fg-dim">Shipped</span></span>
+      <span class="flex items-center gap-2"><span>🔨</span> <span class="text-nc-fg-dim">Building</span></span>
+      <span class="flex items-center gap-2"><span>🎯</span> <span class="text-nc-fg-dim">Next</span></span>
+      <span class="flex items-center gap-2"><span>📋</span> <span class="text-nc-fg-dim">Planned</span></span>
+      <span class="flex items-center gap-2"><span>🔮</span> <span class="text-nc-fg-dim">Roadmap</span></span>
+      <span class="flex items-center gap-2"><span>🌐</span> <span class="text-nc-fg-dim">Vision</span></span>
     </div>
   </Section>
 
@@ -150,7 +151,7 @@ const phases = [
           <ul class="grid sm:grid-cols-2 gap-2">
             {phase.items.map((item) => (
               <li class="flex items-start gap-3 text-nc-fg-dim text-sm">
-                <span class="text-nc-accent mt-0.5">\u25B6</span>
+                <span class="text-nc-accent mt-0.5">▶</span>
                 {item}
               </li>
             ))}

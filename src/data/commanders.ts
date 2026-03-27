@@ -53,7 +53,7 @@ export const commanders: Commander[] = [
       'Strategic alignment scoring',
     ],
     actions: 'Priority recommendations, schedule suggestions, avoidance alerts',
-    insight: 'SC doesn\'t own primary data — it synthesises from all others. "Even though WC says BTC is at a buy signal, FC says you can\'t afford it and PC says you should be focused on BMS delivery."',
+    insight: 'SC doesn\'t own primary data — it synthesises from all others. "Even though WC says BTC is at a buy signal, FC says you can\'t afford it and PC says you should be focused on PokeTrader v2 delivery."',
     status: 'Launch',
     statusLabel: 'Launching April 2026',
     variant: 'sc',

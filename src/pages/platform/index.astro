@@ -17,59 +17,106 @@ const capabilities = [
       'Structured context preservation in local SQLite',
       'Session resume with full context restoration',
       'Cross-session intelligence linking',
-      '37+ active projects monitored',
+      'SHA-256 provenance chain with privacy redaction',
     ],
   },
   {
     id: 'provider-gateway',
     eyebrow: 'Routing',
     title: 'Provider Gateway',
-    description: 'Privacy-aware routing across local and cloud AI models.',
+    description: 'Privacy-aware routing across local and cloud AI models with full audit trail.',
     features: [
       'Local-first: Ollama for zero-cost, zero-telemetry inference',
-      'Cloud routing: Groq, OpenRouter, Cerebras with your API keys',
+      'Cloud routing: Groq, OpenRouter, Cerebras with your API keys (BYOK)',
       'Privacy classification: sensitive queries route locally automatically',
       '9 models verified at 100% structured tool-calling reliability',
-      'Failover chain: if primary model fails, automatic cascade',
+      'Routing reason log: see exactly why each provider was chosen or skipped',
+      'Circuit breaker + capacity filters with skip reason tracking',
+    ],
+  },
+  {
+    id: 'email-intelligence',
+    eyebrow: 'Email',
+    title: 'Email Intelligence',
+    description: 'Full email pipeline — sync, classify, triage, reply — with PII protection at every layer.',
+    features: [
+      'IMAP sync engine with OAuth2, IDLE push, per-folder retry',
+      '4Q classification (28 rules) + sender triage with k-NN flywheel',
+      'PII scanner (11 patterns) with vault-gated redaction',
+      'AI Reply: commander-contextual drafting via agent loop',
+      'Contact graph extraction, thread reconstruction, tagging (FTS5)',
+      'Calendar extraction from inline ICS and attachments',
+      'SMTP send with TLS, rate limiting, sent log audit trail',
+    ],
+  },
+  {
+    id: 'attestation',
+    eyebrow: 'Trust',
+    title: 'Document Attestation',
+    description: 'Hash-chained document signing with verifiable proof and revocation.',
+    features: [
+      'SHA-256 hash chain — each attestation references the previous',
+      'Sign documents from CLI, Telegram, or TUI',
+      'Proof PDFs with QR codes for offline verification',
+      'Revocation chain: revoke any attestation with a new chain record',
+      'Chain integrity verification: detect any tampering',
+      'Jurisdiction-neutral legal framework',
+    ],
+  },
+  {
+    id: 'commander-room',
+    eyebrow: 'Governance',
+    title: 'Commander Room',
+    description: 'Multi-agent governance. Your commanders discuss, debate, and reach consensus.',
+    features: [
+      'Start a topic: commanders take turns contributing perspectives',
+      'Each commander speaks from its domain expertise',
+      'Persistent transcripts stored as structured conversation data',
+      'Real-time turn-by-turn updates via Telegram',
+      'Token tracking and duration metrics per discussion',
+      'Layer 3 Team Hot Memory implementation',
     ],
   },
   {
     id: 'persona-agents',
     eyebrow: 'Agents',
     title: 'Persona Agents',
-    description: 'Named AI advisors with isolated memory and unique capabilities.',
+    description: 'Six named AI commanders with isolated memory and unique capabilities.',
     features: [
-      'Persona templates: strategist, analyst, operator, business analyst',
+      '6 named commanders: Farida, Hakim, Kai, Zara, Raya, Diderot',
       'Per-persona hot memory isolation (Layer 1 architecture)',
       'Custom soul.md files define personality, expertise, boundaries',
-      'Switch agents without losing context',
-      'Foundation for Premium Licensed Personas (Year 2+)',
+      'Commander knowledge notes — persistent per-commander memory',
+      'Switch commanders without losing context',
+      'Persona grants control which tools each commander can access',
     ],
   },
   {
-    id: 'encrypted-vault',
-    eyebrow: 'Storage',
-    title: 'Encrypted Vault',
-    description: 'Your institutional knowledge, searchable and sovereign.',
+    id: 'tui-dashboard',
+    eyebrow: 'Interface',
+    title: 'TUI Dashboard',
+    description: 'Full terminal interface with 11 panels and responsive sidebar navigation.',
     features: [
-      'Obsidian vault integration',
-      'PII detection and encryption gate',
-      'Zero telemetry, zero cloud dependency',
-      'Markdown-native, human-readable',
-      'VaultAccessGrants control which agents see what',
+      '11 panels: Dashboard, Commander Room, Email, Projects, Briefing, Attestation, Peers, Signals, Routing, Provenance, Schedules',
+      'Sidebar with arrow-key navigation + commander status indicators',
+      'Direct chat input bar for commander conversations',
+      'Context-sensitive help overlay',
+      'Responsive: sidebar collapses on narrow terminals',
+      'Built with Bubble Tea (Go TUI framework)',
     ],
   },
   {
     id: 'telegram-access',
-    eyebrow: 'Interface',
-    title: 'Telegram Access',
-    description: 'Your AI basestation in your pocket.',
+    eyebrow: 'Mobile',
+    title: 'Telegram Control Centre',
+    description: '40+ commands. Full control of your AI basestation from your pocket.',
     features: [
-      'Query your vault from anywhere',
-      'Talk to your persona agents',
-      'Receive morning briefings and proactive alerts',
-      'Approve queued actions on the go',
-      'Works over any mobile connection',
+      'Commander switching, persona agents, soul inspection',
+      'Email: search, triage, draft, send, tag, AI reply, sender classification',
+      'Document attestation: sign, verify, chain audit, proof PDFs',
+      'Provider routing inspection, provenance verification',
+      'Session management, project monitoring, daily briefings',
+      'Feedback capture (bugs, features, ideas), scheduling, Jira sync',
     ],
   },
 ];
@@ -80,14 +127,14 @@ const capabilities = [
   <!-- Hero -->
   <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-5xl mx-auto text-center">
-      <Badge variant="accent" class="mb-8">Shipping March 2026</Badge>
+      <Badge variant="accent" class="mb-8">Launching April 2026</Badge>
       <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
         Your hardware. Your intelligence. Your rules.
       </h1>
       <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
-        Neural Commander is a Go daemon that runs on your machine. It extracts structured
-        intelligence from your AI sessions, maintains an encrypted knowledge vault, routes
-        queries across local and cloud models, and gives you full control from Telegram.
+        Neural Commander is a Go daemon that runs on your machine. It manages email intelligence,
+        document attestation, multi-agent governance, provider routing — and gives you full control
+        from Telegram, CLI, or TUI dashboard.
       </p>
     </div>
   </section>
@@ -103,13 +150,13 @@ const capabilities = [
           <ul class="space-y-3">
             {cap.features.map((feature) => (
               <li class="flex items-start gap-3 text-nc-fg-dim text-sm">
-                <span class="text-nc-accent mt-0.5">&#9654;</span>
+                <span class="text-nc-accent mt-0.5">▶</span>
                 {feature}
               </li>
             ))}
           </ul>
         </div>
-        <div class:list={['rounded-xl border border-nc-border bg-nc-elevated p-8', i % 2 !== 0 && 'lg:order-1']}>
+        <div class:list={['rounded-xl border border-nc-panel-border bg-nc-elevated p-8', i % 2 !== 0 && 'lg:order-1']}>
           <div class="font-mono text-sm space-y-2">
             {cap.id === 'session-intelligence' && (
               <Fragment>
@@ -126,49 +173,95 @@ const capabilities = [
               <Fragment>
                 <div class="text-nc-fg-muted"># Provider Gateway routing</div>
                 <div class="text-nc-fg-dim">query: "review this contract clause"</div>
-                <div class="text-nc-gold">PII detected → routing locally</div>
+                <div class="text-nc-gold">⚠ PII detected → routing locally</div>
                 <div class="text-nc-fg-dim">provider: ollama/llama3.1:8b</div>
-                <div class="text-nc-accent">response: 340ms, zero telemetry</div>
+                <div class="text-nc-accent">✓ response: 340ms, zero telemetry</div>
                 <div class="text-nc-fg-dim mt-2">query: "summarise this public repo"</div>
                 <div class="text-nc-fg-dim">provider: groq/llama-3.3-70b</div>
-                <div class="text-nc-accent">response: 680ms, cloud-safe</div>
+                <div class="text-nc-fg-dim">skipped: ollama (capacity), cerebras (model)</div>
+                <div class="text-nc-accent">✓ response: 680ms, cloud-safe</div>
+              </Fragment>
+            )}
+            {cap.id === 'email-intelligence' && (
+              <Fragment>
+                <div class="text-nc-fg-muted"># Email triage</div>
+                <div class="text-nc-accent">$ nc email search "invoice overdue"</div>
+                <div class="text-nc-fg-dim">Found 3 messages (Q1: actionable)</div>
+                <div class="text-nc-fg-dim">  [1] Etsy — Invoice #312 (5 days overdue)</div>
+                <div class="text-nc-fg-dim">  [2] AWS — Payment reminder</div>
+                <div class="text-nc-fg-dim">  [3] Xero — Auto-generated statement</div>
+                <div class="text-nc-gold">PII: 2 fields redacted (account numbers)</div>
+                <div class="text-nc-accent mt-2">AI Reply: drafted follow-up for #312</div>
+                <div class="text-nc-fg-dim">[Send] [Edit] [Cancel]</div>
+              </Fragment>
+            )}
+            {cap.id === 'attestation' && (
+              <Fragment>
+                <div class="text-nc-fg-muted"># Document attestation</div>
+                <div class="text-nc-accent">$ nc attest sign contract.pdf</div>
+                <div class="text-nc-fg-dim">SHA-256: a7f3e2...9b4d1c</div>
+                <div class="text-nc-fg-dim">Chain position: #47</div>
+                <div class="text-nc-fg-dim">Previous hash: 8c2d1f...3a7e9b</div>
+                <div class="text-nc-accent">✓ Attestation recorded</div>
+                <div class="text-nc-accent">✓ Proof PDF generated with QR code</div>
+                <div class="text-nc-fg-muted mt-2"># Verify later</div>
+                <div class="text-nc-accent">$ nc attest verify contract.pdf</div>
+                <div class="text-nc-accent">✓ Document matches chain record #47</div>
+              </Fragment>
+            )}
+            {cap.id === 'commander-room' && (
+              <Fragment>
+                <div class="text-nc-fg-muted"># Commander Room session</div>
+                <div class="text-nc-accent">/room start "Should we pivot pricing?"</div>
+                <div class="text-nc-sc">SC: Revenue filter says current pricing</div>
+                <div class="text-nc-sc">    captures only 12% of addressable...</div>
+                <div class="text-nc-fc">FC: Cash runway is 8.1 weeks. Any price</div>
+                <div class="text-nc-fc">    change must increase MRR within 30d.</div>
+                <div class="text-nc-kc">KC: Session transcripts show 3 prospects</div>
+                <div class="text-nc-kc">    balked at Enterprise tier complexity.</div>
+                <div class="text-nc-fg-muted mt-2">Turn 3/5 · 2,847 tokens · 12.4s</div>
               </Fragment>
             )}
             {cap.id === 'persona-agents' && (
               <Fragment>
-                <div class="text-nc-fg-muted"># Active persona agents</div>
-                <div class="text-nc-accent">strategist</div>
-                <div class="text-nc-fg-dim">  soul: strategic-advisor.md</div>
-                <div class="text-nc-fg-dim">  memory: 2,341 entries (isolated)</div>
-                <div class="text-nc-accent">analyst</div>
-                <div class="text-nc-fg-dim">  soul: market-analyst.md</div>
-                <div class="text-nc-fg-dim">  memory: 891 entries (isolated)</div>
-                <div class="text-nc-accent">operator</div>
-                <div class="text-nc-fg-dim">  soul: ops-manager.md</div>
-                <div class="text-nc-fg-dim">  memory: 1,547 entries (isolated)</div>
+                <div class="text-nc-fg-muted"># Active commanders</div>
+                <div class="text-nc-hc">farida <span class="text-nc-fg-muted">(HC)</span></div>
+                <div class="text-nc-fg-dim">  health, energy, recovery, appointments</div>
+                <div class="text-nc-sc">hakim <span class="text-nc-fg-muted">(SC)</span></div>
+                <div class="text-nc-fg-dim">  strategy, priorities, 4Q classification</div>
+                <div class="text-nc-fc">kai <span class="text-nc-fg-muted">(FC)</span></div>
+                <div class="text-nc-fg-dim">  cash flow, invoices, compliance</div>
+                <div class="text-nc-kc">diderot <span class="text-nc-fg-muted">(KC)</span></div>
+                <div class="text-nc-fg-dim">  knowledge, attestation, memory</div>
               </Fragment>
             )}
-            {cap.id === 'encrypted-vault' && (
+            {cap.id === 'tui-dashboard' && (
               <Fragment>
-                <div class="text-nc-fg-muted"># Vault query</div>
-                <div class="text-nc-accent">$ nc vault search "pricing decision"</div>
-                <div class="text-nc-fg-dim">Found 3 entries across 2 projects:</div>
-                <div class="text-nc-fg-dim">  [NC] Founders' Rate locked at $12/mo</div>
-                <div class="text-nc-fg-dim">  [NC] Annual discount: 15%</div>
-                <div class="text-nc-fg-dim">  [BMS] Hourly rate: $185 AUD</div>
-                <div class="text-nc-gold">PII gate: 0 fields redacted (CLI=max trust)</div>
+                <div class="text-nc-fg-muted">┌─ NC Dashboard ──────────────────┐</div>
+                <div class="text-nc-fg-dim">│ <span class="text-nc-accent">→</span> Dashboard      │ System: <span class="text-nc-accent">online</span>  │</div>
+                <div class="text-nc-fg-dim">│   Commander Room │ Providers: <span class="text-nc-accent">3/9</span> │</div>
+                <div class="text-nc-fg-dim">│   Email          │ Email: <span class="text-nc-accent">synced</span>   │</div>
+                <div class="text-nc-fg-dim">│   Projects       │ Alerts: <span class="text-nc-gold">2</span>       │</div>
+                <div class="text-nc-fg-dim">│   Briefing       │               │</div>
+                <div class="text-nc-fg-dim">│   Attestation    │               │</div>
+                <div class="text-nc-fg-dim">│ ──────────────── │               │</div>
+                <div class="text-nc-fg-dim">│ <span class="text-nc-hc">●</span> farida  <span class="text-nc-sc">●</span> hakim │               │</div>
+                <div class="text-nc-fg-dim">│ <span class="text-nc-fc">●</span> kai     <span class="text-nc-kc">●</span> diderot│               │</div>
+                <div class="text-nc-fg-muted">└──────────────────────────────────┘</div>
               </Fragment>
             )}
             {cap.id === 'telegram-access' && (
               <Fragment>
-                <div class="text-nc-fg-muted"># Telegram → NC</div>
-                <div class="text-nc-fg-dim">You: "What's my cash position?"</div>
-                <div class="text-nc-accent">FC: $12,400 across 3 accounts.</div>
-                <div class="text-nc-accent">    Runway: 6.2 weeks at current burn.</div>
-                <div class="text-nc-accent">    BMS invoice #847 overdue 7 days.</div>
-                <div class="text-nc-fg-dim mt-2">You: "Draft a follow-up for that invoice"</div>
-                <div class="text-nc-accent">Drafted. Approve to send?</div>
-                <div class="text-nc-fg-dim">[Approve] [Edit] [Cancel]</div>
+                <div class="text-nc-fg-muted"># Telegram → NC (40+ commands)</div>
+                <div class="text-nc-fg-dim">/commander hakim</div>
+                <div class="text-nc-sc">Switched to Hakim (Strategic Commander)</div>
+                <div class="text-nc-fg-dim mt-2">/email search "overdue invoice"</div>
+                <div class="text-nc-accent">Found 2 messages. [View] [Triage]</div>
+                <div class="text-nc-fg-dim mt-2">/senders</div>
+                <div class="text-nc-accent">Next: noreply@aws.com (47 msgs)</div>
+                <div class="text-nc-fg-dim">[Q1] [Q2] [Q3] [Q4] [Skip]</div>
+                <div class="text-nc-fg-dim mt-2">/attest</div>
+                <div class="text-nc-accent">Recent attestations · [Verify] [Chain]</div>
               </Fragment>
             )}
           </div>
@@ -186,15 +279,15 @@ const capabilities = [
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
       <Card>
         <div class="text-nc-accent font-mono text-sm font-semibold mb-2">Go</div>
-        <p class="text-nc-fg-dim text-sm">160,000+ lines across 500+ files. Single binary.</p>
+        <p class="text-nc-fg-dim text-sm">175,000+ lines across 550+ files. Single binary.</p>
       </Card>
       <Card>
         <div class="text-nc-accent font-mono text-sm font-semibold mb-2">SQLite + FTS5</div>
         <p class="text-nc-fg-dim text-sm">Local-first storage. Full-text search. Zero server required.</p>
       </Card>
       <Card>
-        <div class="text-nc-accent font-mono text-sm font-semibold mb-2">1,200+ Tests</div>
-        <p class="text-nc-fg-dim text-sm">37,000+ lines of test code. 23% test ratio.</p>
+        <div class="text-nc-accent font-mono text-sm font-semibold mb-2">1,500+ Tests</div>
+        <p class="text-nc-fg-dim text-sm">40,000+ lines of test code across every subsystem.</p>
       </Card>
       <Card>
         <div class="text-nc-accent font-mono text-sm font-semibold mb-2">Apache 2.0</div>
