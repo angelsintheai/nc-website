@@ -6,6 +6,7 @@ import Card from '../components/Card.astro';
 import Badge from '../components/Badge.astro';
 import Button from '../components/Button.astro';
 import PricingTeaser from '../components/PricingTeaser.astro';
+import { commanders } from '../data/commanders';
 
 const problemCards = [
   {
@@ -30,98 +31,47 @@ const problemCards = [
   },
 ];
 
-const commanders = [
-  {
-    abbr: 'SC',
-    name: 'Strategic Commander',
-    question: 'What should I do right now and why?',
-    description: 'Priority decisions, resource allocation, goal tracking, weekly reviews. Synthesises from all other commanders.',
-    status: 'Phase 1',
-    variant: 'accent' as const,
-  },
-  {
-    abbr: 'RC',
-    name: 'Relationships Commander',
-    question: 'Who matters and what do they need from me?',
-    description: 'Relationship health scoring, decay detection, meeting pre-briefs, warm intro mapping, sentiment analysis.',
-    status: 'Phase 3',
-    variant: 'warm' as const,
-  },
-  {
-    abbr: 'FC',
-    name: 'Finances Commander',
-    question: 'Can I afford this and am I meeting my obligations?',
-    description: 'Cash flow projection, expense tracking, invoice aging, burn rate, runway calculation, tax compliance.',
-    status: 'Phase 2',
-    variant: 'gold' as const,
-  },
-  {
-    abbr: 'IC',
-    name: 'Investments Commander',
-    question: 'What are my assets worth and what should I change?',
-    description: 'Portfolio monitoring, rebalancing signals, market correlation, position tracking.',
-    status: 'Phase 2',
-    variant: 'gold' as const,
-  },
-  {
-    abbr: 'PC',
-    name: 'Projects Commander',
-    question: 'Are my projects healthy and am I making progress?',
-    description: 'Project inactivity detection, dependency chain analysis, velocity tracking, milestone risk scoring.',
-    status: 'Phase 1',
-    variant: 'accent' as const,
-  },
-  {
-    abbr: 'HC',
-    name: 'Health Commander',
-    question: 'Am I well enough to do what I\'m trying to do?',
-    description: 'Energy pattern tracking, appointment reminders, medication alerts, recovery monitoring. Overrides all other commanders.',
-    status: 'Phase 3',
-    variant: 'warm' as const,
-  },
-];
-
 const memoryLayers = [
   {
     layer: 'L1',
     name: 'Agent Hot Memory',
     description: 'Per-agent isolated context. Named agents from persona templates, each with unique soul, tools, and permissions.',
     color: 'nc-accent',
-    status: 'Shipping',
+    status: 'Shipped',
   },
   {
     layer: 'L2',
     name: 'Cold Memory',
     description: 'All conversations indexed and searchable. Topic-tagged, entity-linked, cross-agent queries. Your project\'s permanent brain.',
     color: 'nc-secondary',
-    status: 'Month 3',
+    status: 'Building',
   },
   {
     layer: 'L3',
     name: 'Team Hot Memory',
-    description: 'Agent swarms with shared conversation context. Multiple AI advisors in group chat, reaching consensus.',
+    description: 'Agent swarms with shared conversation context. Multiple AI advisors in group chat, reaching consensus via Commander Room.',
     color: 'nc-gold',
-    status: 'Post-Launch',
+    status: 'Shipped',
   },
   {
     layer: 'L4',
     name: 'Federated Agent Memory',
     description: 'Agents negotiate across Holochain membranes. Cryptographic boundaries, digital attestations, sovereign by design.',
     color: 'nc-warm',
-    status: 'Post-Funding',
+    status: 'Foundation shipped',
   },
 ];
 
 const stats = [
-  { value: '160K+', label: 'lines of Go' },
-  { value: '1,200+', label: 'tests' },
-  { value: '500+', label: 'files' },
+  { value: '175K+', label: 'lines of Go' },
+  { value: '1,500+', label: 'tests' },
+  { value: '550+', label: 'files' },
   { value: '9', label: 'verified models' },
 ];
 
 const proofPoints = [
-  { value: '160K+', label: 'lines of Go (37K test lines)' },
-  { value: '1,200+', label: 'tests across 500+ files' },
+  { value: '175K+', label: 'lines of Go (40K+ test lines)' },
+  { value: '1,500+', label: 'tests across 550+ files' },
   { value: '1st Place', label: 'UTS Startups AI 2025' },
   { value: 'Apache 2.0', label: 'open source core' },
 ];
@@ -132,7 +82,7 @@ const proofPoints = [
   <!-- ═══ HERO ═══ -->
   <section class="pt-32 sm:pt-40 pb-20 px-4 sm:px-6 lg:px-8">
     <div class="max-w-5xl mx-auto text-center">
-      <Badge variant="accent" class="mb-8">Pre-Seed &middot; Launching March 2026</Badge>
+      <Badge variant="accent" class="mb-8">Pre-Seed &middot; Launching April 2026</Badge>
 
       <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl text-nc-fg leading-[1.08] mb-6">
         Your machine becomes<br/>your AI basestation
@@ -195,22 +145,36 @@ const proofPoints = [
           <div class="flex gap-4">
             <span class="text-nc-accent mt-1">&#9654;</span>
             <div>
-              <p class="text-nc-fg font-medium">NC Core</p>
-              <p class="text-nc-fg-dim text-sm">Persistent memory vault, provider gateway, 9-model routing, daemon</p>
+              <p class="text-nc-fg font-medium">NC Core + Provider Gateway</p>
+              <p class="text-nc-fg-dim text-sm">Daemon, 9-model routing, privacy tiers, provenance chain, session intelligence</p>
             </div>
           </div>
           <div class="flex gap-4">
             <span class="text-nc-accent mt-1">&#9654;</span>
             <div>
-              <p class="text-nc-fg font-medium">SC-Go CE (Scanner Commander)</p>
-              <p class="text-nc-fg-dim text-sm">FTS5 codebase analysis, health scoring, technical debt quantification</p>
+              <p class="text-nc-fg font-medium">Email Intelligence</p>
+              <p class="text-nc-fg-dim text-sm">IMAP sync, 4Q classification, PII vault, sender triage, AI reply, contact graph</p>
             </div>
           </div>
           <div class="flex gap-4">
             <span class="text-nc-accent mt-1">&#9654;</span>
             <div>
               <p class="text-nc-fg font-medium">Agent Interface</p>
-              <p class="text-nc-fg-dim text-sm">Telegram bot + CLI. Full control from your phone or terminal</p>
+              <p class="text-nc-fg-dim text-sm">Telegram bot + CLI + TUI dashboard. Full control from your phone or terminal</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <span class="text-nc-accent mt-1">&#9654;</span>
+            <div>
+              <p class="text-nc-fg font-medium">Document Attestation</p>
+              <p class="text-nc-fg-dim text-sm">Hash-chained signing, proof PDFs, revocation, verifiable document provenance</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <span class="text-nc-accent mt-1">&#9654;</span>
+            <div>
+              <p class="text-nc-fg font-medium">Commander Room</p>
+              <p class="text-nc-fg-dim text-sm">Multi-agent governance, persistent transcripts, collaborative decision-making</p>
             </div>
           </div>
           <div class="flex gap-4">
@@ -230,22 +194,22 @@ const proofPoints = [
           <div class="flex gap-4">
             <Badge variant="gold">Phase 2</Badge>
             <div>
-              <p class="text-nc-fg font-medium">Financial + Intelligence Commanders</p>
-              <p class="text-nc-fg-dim text-sm">Runway tracking, cost attribution, cross-project pattern detection</p>
+              <p class="text-nc-fg font-medium">FC + WC</p>
+              <p class="text-nc-fg-dim text-sm">Runway tracking, cost attribution, portfolio monitoring, wealth strategy</p>
             </div>
           </div>
           <div class="flex gap-4">
             <Badge variant="warm">Phase 3</Badge>
             <div>
-              <p class="text-nc-fg font-medium">Resource + Human Commanders</p>
-              <p class="text-nc-fg-dim text-sm">Infrastructure governance, stakeholder reports, changelog generation</p>
+              <p class="text-nc-fg font-medium">RC + HC</p>
+              <p class="text-nc-fg-dim text-sm">Relationship intelligence, health monitoring, energy-based scheduling</p>
             </div>
           </div>
           <div class="flex gap-4">
             <Badge variant="dim">Phase 4</Badge>
             <div>
-              <p class="text-nc-fg font-medium">Full Event Bus</p>
-              <p class="text-nc-fg-dim text-sm">Cross-commander intelligence, real-time coordination, fleet memory</p>
+              <p class="text-nc-fg font-medium">Full Event Bus + Morning Briefing Compositor</p>
+              <p class="text-nc-fg-dim text-sm">Cross-commander intelligence, real-time coordination, unified daily brief</p>
             </div>
           </div>
         </div>
@@ -257,7 +221,7 @@ const proofPoints = [
   <Section dark id="commanders">
     <SectionHeader
       eyebrow="Intelligence Suite"
-      title="Six commanders. One event bus."
+      title="Seven commanders. One event bus."
       subtitle="Each commander owns a domain question. Together they form a compound intelligence layer that gets smarter as your project evolves."
     />
 
@@ -265,8 +229,8 @@ const proofPoints = [
       {commanders.map((cmd) => (
         <Card>
           <div class="flex items-center justify-between mb-4">
-            <span class="font-mono text-nc-accent text-xl font-bold">{cmd.abbr}</span>
-            <Badge variant={cmd.variant}>{cmd.status}</Badge>
+            <span class={`font-mono text-${cmd.color} text-xl font-bold`}>{cmd.abbr}</span>
+            <Badge variant={cmd.variant as any}>{cmd.status}</Badge>
           </div>
           <h3 class="text-nc-fg font-medium mb-2">{cmd.name}</h3>
           <p class="text-nc-fg-dim text-sm italic mb-3">"{cmd.question}"</p>
@@ -275,8 +239,8 @@ const proofPoints = [
       ))}
     </div>
     <p class="text-center text-nc-fg-muted text-sm mt-8">
-      Cross-commander events mean the Scanner informing the Intelligence Commander of a debt spike,
-      which triggers the Project Commander to re-prioritize the sprint.
+      Cross-commander events mean the Strategic Commander informing the Wealth Commander of a cash constraint,
+      which triggers the Projects Commander to re-prioritize the sprint. Seven domains, one intelligence layer.
     </p>
   </Section>
 
@@ -293,7 +257,7 @@ const proofPoints = [
         <Card>
           <div class="flex items-center gap-3 mb-4">
             <span class={`font-mono text-${layer.color} text-lg font-bold`}>{layer.layer}</span>
-            <Badge variant={layer.status === 'Shipping' ? 'accent' : layer.status === 'Post-Funding' ? 'warm' : 'gold'}>
+            <Badge variant={layer.status === 'Shipped' ? 'accent' : layer.status === 'Foundation shipped' ? 'warm' : 'gold'}>
               {layer.status}
             </Badge>
           </div>

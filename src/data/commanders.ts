@@ -1,0 +1,170 @@
+export interface Commander {
+  abbr: string;
+  name: string;
+  question: string;
+  description: string;
+  domain: string;
+  cadence: string;
+  sources: string;
+  intelligence: string[];
+  actions: string;
+  insight: string;
+  status: string;
+  statusLabel: string;
+  variant: string;
+  color: string;
+}
+
+export const commanders: Commander[] = [
+  {
+    abbr: 'HC',
+    name: 'Health Commander',
+    question: 'Am I well enough to do what I\'m trying to do?',
+    description: 'Energy pattern tracking, appointment reminders, medication alerts, recovery monitoring. Overrides all other commanders.',
+    domain: 'Physical health, mental health, energy, recovery, spiritual, diet, exercise',
+    cadence: 'Daily energy check',
+    sources: 'Apple Health/wearables, calendar, medication schedule, exercise log',
+    intelligence: [
+      'Energy pattern tracking',
+      'Appointment reminders',
+      'Medication alerts',
+      'Recovery protocol monitoring',
+    ],
+    actions: 'Energy-based scheduling, recovery alerts, appointment prep',
+    insight: 'Priority: HIGHEST — HC overrides all other commanders. "You can\'t build an empire from a hospital bed."',
+    status: 'Launch',
+    statusLabel: 'Launching April 2026',
+    variant: 'hc',
+    color: 'nc-hc',
+  },
+  {
+    abbr: 'SC',
+    name: 'Strategic Commander',
+    question: 'What should I do right now and why?',
+    description: 'Priority decisions, resource allocation, goal tracking, weekly reviews. Synthesises from all other commanders.',
+    domain: 'Priority decisions, resource allocation, goal tracking, weekly reviews',
+    cadence: 'Daily morning brief, weekly review, quarterly planning',
+    sources: 'All other commanders (SC is the meta-layer)',
+    intelligence: [
+      'Revenue filter enforcement',
+      'Quadrant mapping (4Q classification)',
+      'Commitment overload detection',
+      'Avoidance pattern detection',
+      'Strategic alignment scoring',
+    ],
+    actions: 'Priority recommendations, schedule suggestions, avoidance alerts',
+    insight: 'SC doesn\'t own primary data — it synthesises from all others. "Even though WC says BTC is at a buy signal, FC says you can\'t afford it and PC says you should be focused on BMS delivery."',
+    status: 'Launch',
+    statusLabel: 'Launching April 2026',
+    variant: 'sc',
+    color: 'nc-sc',
+  },
+  {
+    abbr: 'FC',
+    name: 'Finances Commander',
+    question: 'Can I afford this and am I meeting my obligations?',
+    description: 'Cash flow projection, expense tracking, invoice aging, burn rate, runway calculation, tax compliance.',
+    domain: 'Cash flow, expenses, revenue, debt, AP/AR',
+    cadence: 'Daily cash position, weekly cash flow projection, monthly P&L',
+    sources: 'Bank feeds (API or import), AirTable financials, invoicing, calendar',
+    intelligence: [
+      'Real-time cash position',
+      'Cash flow projection',
+      'Expense anomaly detection',
+      'Invoice aging & burn rate',
+      'Tax obligation tracking (BAS)',
+    ],
+    actions: '"Pay this bill", "Chase this invoice", "You can\'t afford that", forecasts',
+    insight: 'Has sub-module: Compliance & Governance (17+ entities, ASIC, tax deadlines).',
+    status: 'Launch',
+    statusLabel: 'Launching April 2026',
+    variant: 'fc',
+    color: 'nc-fc',
+  },
+  {
+    abbr: 'PC',
+    name: 'Projects Commander',
+    question: 'Are my projects healthy and am I making progress?',
+    description: 'Project inactivity detection, dependency chain analysis, velocity tracking, milestone risk scoring.',
+    domain: 'Projects, tasks, milestones, dependencies, execution',
+    cadence: 'Daily activity check',
+    sources: 'Git, AirTable tasks, Jira (via JessieSync), file system',
+    intelligence: [
+      'Project inactivity detection (>14 days)',
+      'Dependency chain analysis',
+      'Velocity tracking',
+      'Milestone risk scoring',
+    ],
+    actions: 'Status updates, blocker alerts, velocity reports',
+    insight: 'Alert threshold: project inactive >14 days. PC tracks execution; SC decides priority.',
+    status: 'Launch',
+    statusLabel: 'Launching April 2026',
+    variant: 'pc',
+    color: 'nc-pc',
+  },
+  {
+    abbr: 'RC',
+    name: 'Relationships Commander',
+    question: 'Who matters and what do they need from me?',
+    description: 'Relationship health scoring, decay detection, meeting pre-briefs, warm intro mapping, sentiment analysis.',
+    domain: 'People, relationships, communication intelligence',
+    cadence: 'Daily enrichment, real-time for calendar pre-briefs',
+    sources: 'LinkedIn, X, ASIC, Google News, Calendar, Gmail, TG exports, CRM',
+    intelligence: [
+      'Relationship health scoring (frequency, recency, reciprocity, sentiment)',
+      'Decay detection',
+      'Warm intro path mapping',
+      'Milestone tracking',
+      'Sentiment shift detection',
+    ],
+    actions: 'Draft birthday notes, touchpoint suggestions, meeting pre-briefs',
+    insight: 'Alert threshold: relationship decay >30 days. RC feeds directly into SC meeting prep.',
+    status: 'Launch',
+    statusLabel: 'Launching April 2026',
+    variant: 'rc',
+    color: 'nc-rc',
+  },
+  {
+    abbr: 'WC',
+    name: 'Wealth Commander',
+    question: 'What are my assets worth and what should I change?',
+    description: 'Portfolio monitoring, rebalancing signals, market correlation, position tracking, wealth building strategy.',
+    domain: 'Portfolio, markets, assets, wealth building',
+    cadence: 'Hourly (market data)',
+    sources: 'Market APIs, portfolio platforms (Bamboo, Raiz)',
+    intelligence: [
+      'Position monitoring',
+      'Rebalancing signals',
+      'Market correlation analysis',
+      'Wealth building strategy alignment',
+    ],
+    actions: 'Rebalance alerts, market event notifications',
+    insight: 'Key difference from FC: FC is cash flow and operations. WC is assets and growth. Alert threshold: position +/-20% from target.',
+    status: 'Launch',
+    statusLabel: 'Launching April 2026',
+    variant: 'wc',
+    color: 'nc-wc',
+  },
+  {
+    abbr: 'KC',
+    name: 'Knowledge Commander',
+    question: 'What do I know and what should I learn?',
+    description: 'Knowledge graph, document attestation, session memory, cross-project intelligence, learning recommendations.',
+    domain: 'Knowledge, memory, documents, attestations, learning',
+    cadence: 'Continuous (session memory), daily (knowledge graph)',
+    sources: 'Obsidian vault, session transcripts, attestation chain, email archive',
+    intelligence: [
+      'Knowledge gap detection',
+      'Document attestation chain',
+      'Cross-project pattern recognition',
+      'Session memory consolidation',
+      'Learning path recommendations',
+    ],
+    actions: 'Knowledge summaries, learning recommendations, attestation reports, memory consolidation',
+    insight: 'KC owns the persistent memory layer. Other commanders query KC for context. The attestation chain provides verifiable document provenance.',
+    status: 'Launch',
+    statusLabel: 'Launching April 2026',
+    variant: 'kc',
+    color: 'nc-kc',
+  },
+];
