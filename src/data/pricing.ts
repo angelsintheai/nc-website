@@ -15,15 +15,14 @@ export const tiers: PricingTier[] = [
     name: 'Community',
     price: 'Free',
     period: 'forever',
-    description: 'NC Core + SC-Go CE on your hardware. Apache 2.0.',
+    description: 'NC Core + SC/PC/KC on your hardware. Apache 2.0.',
     features: [
-      'NC Core Infrastructure (daemon, vault, session intelligence)',
-      'Provider Gateway (Ollama local, unlimited, zero telemetry)',
-      'Commander Framework (base interface)',
-      'SC-Go CE (Gmail triage, 4Q classification)',
-      'Single persona agent',
-      'Agent Interface (Telegram + CLI)',
-      'Obsidian vault integration',
+      'NC Core Infrastructure (daemon, vault, provenance chain)',
+      'Provider Gateway (Ollama local, BYOK cloud, 9 verified models)',
+      'Commander Framework + 3 commanders (SC, PC, KC)',
+      'Email Intelligence (IMAP sync, 4Q classification, PII vault)',
+      'Document Attestation (hash chain, proof PDFs)',
+      'Agent Interface (Telegram + CLI + TUI)',
       'Zero telemetry guaranteed',
     ],
     cta: 'Get Started Free',
@@ -68,23 +67,6 @@ export const tiers: PricingTier[] = [
     ctaLink: 'mailto:hello@neuralcommander.ai',
     highlight: false,
   },
-  {
-    name: 'Enterprise',
-    price: 'Custom',
-    period: '',
-    description: 'On-prem deployment, SLA, dedicated support.',
-    features: [
-      'Everything in Team, plus:',
-      'On-premise deployment support',
-      'Custom integrations',
-      'SLA guarantees',
-      'Dedicated support',
-      'Custom persona development',
-    ],
-    cta: 'Contact Sales',
-    ctaLink: 'mailto:enterprise@neuralcommander.ai',
-    highlight: false,
-  },
 ];
 
 export const annualDiscount = 15;
@@ -111,7 +93,7 @@ export const scPro = {
   description: 'Add-on to NC Pro',
   status: 'Coming Soon',
   features: [
-    'Six-commander event bus integration',
+    'Seven-commander event bus integration',
     'Cross-commander synthesis',
     'Morning briefing compositor + action queue',
     'Full GUI desktop application',
@@ -127,7 +109,7 @@ export const faqs = [
   },
   {
     q: 'Is the Community tier really free forever?',
-    a: 'Yes. The Apache 2.0 core is free forever. You can run NC Core, SC-Go CE, the Provider Gateway with Ollama, and control it from Telegram or CLI — all at zero cost.',
+    a: 'Yes. The Apache 2.0 core is free forever. You can run NC Core, the Commander Framework with SC/PC/KC, Email Intelligence, the Provider Gateway with Ollama, and control it from Telegram, CLI, or TUI — all at zero cost.',
   },
   {
     q: 'What\'s the Founders\' Rate?',

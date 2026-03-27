@@ -8,13 +8,18 @@ import Button from '../components/Button.astro';
 const phases = [
   {
     icon: '\u2705',
-    title: 'Shipping Now — NC Community Edition v1.0',
+    title: 'Shipped — NC Community Edition v1.0',
     variant: 'accent' as const,
     items: [
       'Go daemon (session monitoring, context extraction, vault management)',
       'Provider Gateway (Ollama local, Groq/OpenRouter/Cerebras cloud, 9 verified models)',
       'Encrypted Obsidian vault (PII gate, FTS5 indexing, zero telemetry)',
       'Telegram bot (5 native tools, 5 persona agents)',
+      'Email Intelligence (IMAP sync, 4Q classification, PII vault, sender triage, AI reply)',
+      'Document Attestation (hash-chained signing, proof PDFs, revocation)',
+      'TUI dashboard (sidebar navigation, direct chat, commander room)',
+      'Commander Room (multi-agent governance, persistent transcripts)',
+      'Session provenance chain (SHA-256 hash chain, privacy redaction)',
       'Plugin system (15 features, compile-time security)',
       'Session intelligence (crash recovery, cross-session linking)',
       'CLI interface (nc menu, nc status, nc recover)',
@@ -23,15 +28,15 @@ const phases = [
   },
   {
     icon: '\uD83D\uDD28',
-    title: 'Building Now — SC-Go CE (Strategic Commander)',
+    title: 'Building Now — Commander Suite Expansion',
     variant: 'accent' as const,
     items: [
-      'Gmail triage with 4Q classification',
-      'Rule-based classifier (57 regex patterns)',
-      'Multi-entity email management',
-      'Vault note auto-writing',
-      'Contact graph extraction',
-      'Works standalone — lights up with NC daemon',
+      'Morning briefing compositor (overnight cycle → single daily brief)',
+      'Knowledge graph (cross-project pattern recognition)',
+      'Event bus foundation (inter-commander events)',
+      'Commander knowledge notes (persistent per-commander memory)',
+      'SC + PC + KC commander implementations',
+      'Binary distribution (Linux, macOS, Windows)',
     ],
   },
   {
@@ -39,14 +44,10 @@ const phases = [
     title: 'Phase 1 — Commander Foundation (Months 1-3)',
     variant: 'accent' as const,
     items: [
-      'Event bus + state store + action queue',
-      'Commander base framework',
-      'SC implementation (strategic synthesis)',
-      'PC implementation (project intelligence)',
+      'Full event bus + state store + action queue',
       'SC \u2194 PC event integration',
       'Briefing compositor (morning brief from real data)',
       'nc setup wizard',
-      'Binary distribution (Linux, macOS, Windows)',
       'Foundation 100 soft launch \u2192 Public launch',
     ],
   },
@@ -56,9 +57,9 @@ const phases = [
     variant: 'gold' as const,
     items: [
       'FC: Bank feed integration, cash flow projection, expense tracking',
-      'IC: Portfolio API connections, market data feeds',
+      'WC: Portfolio API connections, market data feeds',
       'Execution Engine: approved actions \u2192 external services',
-      'Cross-commander events: FC \u2194 SC, IC \u2194 FC, PC \u2194 FC',
+      'Cross-commander events: FC \u2194 SC, WC \u2194 FC, PC \u2194 FC',
     ],
   },
   {
@@ -67,7 +68,7 @@ const phases = [
     variant: 'warm' as const,
     items: [
       'RC: LinkedIn enrichment, calendar integration, contact graph',
-      'HC: Foundation \u2014 appointment tracking, medication reminders',
+      'HC: Foundation \u2014 appointment tracking, medication reminders, energy monitoring',
       'Full event bus: all cross-commander events live',
     ],
   },
@@ -76,11 +77,11 @@ const phases = [
     title: 'Phase 4 — Full Suite (Q3)',
     variant: 'gold' as const,
     items: [
-      'All six commanders running autonomously',
+      'All seven commanders running autonomously',
       'Full event bus with cross-commander intelligence',
       'Unified morning briefing',
       'Mobile-friendly action queue',
-      'Dashboard UI',
+      'SC Pro dashboard UI',
     ],
   },
   {
@@ -91,7 +92,7 @@ const phases = [
       'MCP server (universal intelligence layer)',
       'VS Code extension marketplace',
       'Multi-tenant support',
-      'SC Pro (six-commander GUI, event bus, analytics dashboards)',
+      'SC Pro (seven-commander GUI, event bus, analytics dashboards)',
     ],
   },
   {
@@ -174,7 +175,7 @@ const phases = [
   <!-- Last Updated -->
   <div class="text-center py-8 px-4">
     <p class="text-nc-fg-muted text-sm font-mono">
-      Last updated: February 2026. This roadmap is updated monthly.
+      Last updated: March 2026. This roadmap is updated monthly.
     </p>
   </div>
 
