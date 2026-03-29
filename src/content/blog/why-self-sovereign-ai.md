@@ -50,7 +50,7 @@ Neural Commander v1.0 ships with:
 - Provider Gateway routing across 9 verified models
 - Telegram bot and CLI for full remote control
 - Email Intelligence with IMAP sync, 4Q classification, PII vault, and sender triage
-- Apache 2.0 licensed. Free forever.
+- Free forever.
 
 The Community Edition runs entirely on your hardware with zero cost and zero telemetry.
 

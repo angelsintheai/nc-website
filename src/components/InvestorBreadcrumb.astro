@@ -1,0 +1,18 @@
+---
+interface Props {
+  current: string;
+}
+const { current } = Astro.props;
+---
+
+<nav class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-32" aria-label="Breadcrumb">
+  <ol class="flex items-center gap-2 text-sm font-mono">
+    <li>
+      <a href="/investors" class="text-nc-fg-muted hover:text-nc-accent transition-colors">
+        Investors
+      </a>
+    </li>
+    <li class="text-nc-fg-muted">/</li>
+    <li class="text-nc-gold">{current}</li>
+  </ol>
+</nav>

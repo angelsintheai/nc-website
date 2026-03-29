@@ -188,7 +188,7 @@ function getWaitlistEmail(name: string): string {
     </div>
     <div class="footer">
       <p>Neural Commander • Self-Sovereign AI Orchestration</p>
-      <p>© 2026 Artilect Ventures Pty Ltd. All Rights Reserved.</p>
+      <p>© 2026 Neural Commander Pty Ltd. All Rights Reserved.</p>
     </div>
   </div>
 </body>
@@ -239,7 +239,7 @@ function getFoundation100Email(name: string): string {
     </div>
     <div class="footer">
       <p>Neural Commander • Self-Sovereign AI Orchestration</p>
-      <p>© 2026 Artilect Ventures Pty Ltd. All Rights Reserved.</p>
+      <p>© 2026 Neural Commander Pty Ltd. All Rights Reserved.</p>
     </div>
   </div>
 </body>

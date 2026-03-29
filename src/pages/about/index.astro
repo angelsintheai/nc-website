@@ -6,14 +6,16 @@ import Card from '../../components/Card.astro';
 import Button from '../../components/Button.astro';
 
 const credentials = [
-  '35+ years computing (started 1982)',
-  '1st Place, UTS Startups AI Pitch Competition 2025',
-  'UTS Alumnus',
-  'Founder, AI Sydney (community)',
+  '35+ years in technology (started 1982)',
+  '9 months building with Claude Code across Go, TypeScript, React, Python',
+  'Winner, UTS Startups AI Pitch Night (November 2025)',
+  'UTS (Diploma of IT Professional Practice)',
+  'Founder, AI Sydney (community, registered on Meetup.com)',
+  'Co-founder, Blockchain Sydney (5,500+ members, ~200 events, 8 years)',
   'Founder, Australian Institute of AI Pty Ltd',
-  'Founder, Augmentium AI Pty Ltd',
+  'Founder, Artilect Ventures Pty Ltd',
   'Founder, Business Marketing Systems (since 2009)',
-  'Built 175K+ lines of Go using AI-assisted parallel development',
+  'Built 200K+ lines of Go using AI-assisted parallel development',
 ];
 ---
 
@@ -22,7 +24,7 @@ const credentials = [
   <!-- Hero -->
   <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-5xl mx-auto text-center">
-      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+      <h1 class="font-display text-5xl sm:text-6xl shimmer-text leading-[1.08] mb-6">
         Built from operational scars,<br/>not product imagination
       </h1>
       <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
@@ -46,8 +48,11 @@ const credentials = [
         logic was wrong, and the context needed to fix it was gone.
       </p>
       <p class="text-nc-fg-dim text-lg leading-relaxed">
-        Every morning: re-explain the architecture. Every afternoon: re-establish the same decisions.
-        The AI was brilliant in the moment but had the memory of a goldfish.
+        Five hours of debugging context — gone. The requirement spec, the architectural
+        constraints, the three approaches already tried and rejected. Next morning: start
+        from zero. Re-explain the same architecture. Re-establish the same constraints.
+        Watch the AI confidently suggest the same approach you'd already ruled out the
+        day before. Not because it was wrong, but because it couldn't remember being told.
       </p>
       <p class="text-nc-fg-dim text-lg leading-relaxed">
         That was the moment Neural Commander stopped being an idea and started being a necessity.
@@ -65,18 +70,24 @@ const credentials = [
     />
     <div class="max-w-3xl mx-auto space-y-6">
       <p class="text-nc-fg-dim text-lg leading-relaxed">
-        Before the seven-commander architecture existed in code, it existed as a manual prototype:
-        dedicated Claude Code sessions, each assigned a commander domain. One session for strategy,
-        one for finances, one for projects — each maintaining its own context, tools, and decision history.
+        Before the seven-commander architecture existed in code, it existed as a lived
+        experience. Six soul files. Six sets of domain knowledge. One Claude session,
+        one founder, and Claudette running the show.
       </p>
       <p class="text-nc-fg-dim text-lg leading-relaxed">
-        Running seven AI sessions simultaneously, context-switching between them, manually
-        carrying decisions from one to another — this is what Neural Commander automates.
-        The event bus, the shared vault, the morning briefing compositor — all of it was
-        prototyped by hand before it was built in Go.
+        Every morning, Claudette would assess priorities. Farida would flag cash
+        constraints. Hakim would check whether the operator had slept enough to make
+        good decisions. The "Commander Room" was a prompt. The "event bus" was Bradley
+        copying Farida's warning into Claudette's context window by hand.
       </p>
       <p class="text-nc-fg-dim text-lg leading-relaxed">
-        175,000+ lines of production Go later, the prototype has become the product.
+        It was manual. It was slow. It was transformative. Six AI advisors who knew
+        your health, your finances, your relationships, your projects — operating from
+        persistent knowledge built up over weeks. The insight density was unlike
+        anything a single AI conversation produces.
+      </p>
+      <p class="text-nc-fg-dim text-lg leading-relaxed">
+        200,000+ lines of Go later, the manual prototype has become the product.
       </p>
     </div>
   </Section>
@@ -99,7 +110,7 @@ const credentials = [
       <div class="space-y-6">
         <Card>
           <h3 class="text-nc-fg font-mono text-sm font-semibold mb-2">Contact</h3>
-          <p class="text-nc-fg-dim text-sm">bradley@artilect.ventures</p>
+          <p class="text-nc-fg-dim text-sm">bradley@neuralcommander.ai</p>
         </Card>
         <Card>
           <h3 class="text-nc-fg font-mono text-sm font-semibold mb-2">Social</h3>
@@ -110,7 +121,7 @@ const credentials = [
         </Card>
         <Card>
           <h3 class="text-nc-fg font-mono text-sm font-semibold mb-2">Company</h3>
-          <p class="text-nc-fg-dim text-sm">Artilect Ventures Pty Ltd<br/>Sydney, Australia</p>
+          <p class="text-nc-fg-dim text-sm">Neural Commander Pty Ltd<br/>Sydney, Australia</p>
         </Card>
       </div>
     </div>

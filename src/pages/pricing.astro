@@ -5,7 +5,7 @@ import SectionHeader from '../components/SectionHeader.astro';
 import Card from '../components/Card.astro';
 import Badge from '../components/Badge.astro';
 import Button from '../components/Button.astro';
-import { tiers, annualDiscount, foundersRate, proAnnual, teamAnnual, scPro, faqs } from '../data/pricing';
+import { tiers, annualDiscount, foundersRate, proAnnual, teamAnnual, comingToPro, faqs } from '../data/pricing';
 ---
 
 <Layout title="Pricing - Neural Commander">
@@ -13,7 +13,7 @@ import { tiers, annualDiscount, foundersRate, proAnnual, teamAnnual, scPro, faqs
   <!-- Hero -->
   <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-5xl mx-auto text-center">
-      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+      <h1 class="font-display text-5xl sm:text-6xl shimmer-text leading-[1.08] mb-6">
         Simple, transparent, sovereignty-first
       </h1>
       <p class="text-lg text-nc-fg-dim max-w-2xl mx-auto leading-relaxed">
@@ -94,25 +94,25 @@ import { tiers, annualDiscount, foundersRate, proAnnual, teamAnnual, scPro, faqs
     </div>
   </Section>
 
-  <!-- SC Pro Coming Soon -->
+  <!-- Coming to Pro -->
   <Section dark>
     <SectionHeader
-      eyebrow="Coming Soon"
-      title="SC Pro — Seven-commander intelligence"
-      subtitle="Add-on to NC Pro. The full Strategic Commander desktop experience."
+      eyebrow="Roadmap"
+      title="What's coming to Pro"
+      subtitle="Included at your locked Founders' Rate. Every future feature, no price increase."
     />
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
-      {scPro.features.map((feature) => (
+      {comingToPro.features.map((item) => (
         <Card>
-          <div class="flex items-start gap-3">
-            <span class="text-nc-gold mt-0.5">&#9654;</span>
-            <p class="text-nc-fg-dim text-sm">{feature}</p>
+          <div class="flex items-start justify-between gap-3">
+            <p class="text-nc-fg-dim text-sm">{item.feature}</p>
+            <Badge variant="gold">{item.timing}</Badge>
           </div>
         </Card>
       ))}
     </div>
     <p class="text-center text-nc-fg-muted text-sm mt-8">
-      SC Pro pricing will be announced when the seven-commander event bus ships in Phase 4.
+      Founders' Rate users get every future feature at $12/mo. Forever.
     </p>
   </Section>
 
@@ -120,8 +120,8 @@ import { tiers, annualDiscount, foundersRate, proAnnual, teamAnnual, scPro, faqs
   <Section>
     <SectionHeader
       eyebrow="Why these prices"
-      title="BYOK = zero API costs for us"
-      subtitle="93-96% gross margins because we don't proxy your AI calls."
+      title="BYOK = zero API markup"
+      subtitle="0% API markup — BYOK means you pay providers directly."
     />
     <div class="grid sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
       <div class="text-center">

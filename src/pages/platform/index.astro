@@ -13,10 +13,11 @@ const capabilities = [
     title: 'Provider Gateway',
     description: 'Privacy-aware routing across local and cloud AI models with full audit trail.',
     features: [
+      'PicoLM: zero-dependency 1.1B local model — works without Ollama',
       'Local-first: Ollama for zero-cost, zero-telemetry inference',
       'Cloud routing: Groq, OpenRouter, Cerebras with your API keys (BYOK)',
       'Privacy classification: sensitive queries route locally automatically',
-      '9 models verified at 100% structured tool-calling reliability',
+      '9+ verified models with structured tool-calling support',
       'Routing reason log: see exactly why each provider was chosen or skipped',
       'Circuit breaker + capacity filters with skip reason tracking',
     ],
@@ -28,7 +29,7 @@ const capabilities = [
     description: 'Full email pipeline — sync, classify, triage, reply — with PII protection at every layer.',
     features: [
       'IMAP sync engine with OAuth2, IDLE push, per-folder retry',
-      '4Q classification (28 rules) + sender triage with k-NN flywheel',
+      '4Q classification engine + sender triage with k-NN flywheel',
       'PII scanner (11 patterns) with vault-gated redaction',
       'AI Reply: commander-contextual drafting via agent loop',
       'Contact graph extraction, thread reconstruction, tagging (FTS5)',
@@ -56,12 +57,12 @@ const capabilities = [
     title: 'Commander Room',
     description: 'Multi-agent governance. Your commanders discuss, debate, and reach consensus.',
     features: [
-      'Start a topic: commanders take turns contributing perspectives',
-      'Each commander speaks from its domain expertise',
-      'Persistent transcripts stored as structured conversation data',
-      'Real-time turn-by-turn updates via Telegram',
-      'Token tracking and duration metrics per discussion',
-      'Layer 3 Team Hot Memory implementation',
+      'Operator-grounded orchestration: SC asks YOU for facts before commanders speak',
+      'Seven commanders debate priorities based on real data, not assumptions',
+      'Operator checkpoints between rounds — correct, redirect, or continue',
+      'Operator votes on all motions as Chairman of the Board (casting vote + veto)',
+      'Persistent transcripts with meeting summaries and action items',
+      'Real-time updates via 13-panel TUI and Telegram',
     ],
   },
   {
@@ -70,11 +71,11 @@ const capabilities = [
     title: 'Persona Agents',
     description: 'Seven named AI commanders with isolated memory and unique capabilities.',
     features: [
-      '7 named commanders: Farida, Hakim, Kai, Zara, Raya, Diderot, Claudette',
-      'Per-persona hot memory isolation (Layer 1 architecture)',
-      'Custom soul.md files define personality, expertise, boundaries',
-      'Commander knowledge notes — persistent per-commander memory',
-      'Switch commanders without losing context',
+      '7 named commanders with persistent memory and soul files',
+      'Per-commander knowledge notes — structured facts that survive restarts',
+      'Custom soul files define personality, expertise, and domain boundaries',
+      'Commander-specific privacy levels (HC/FC/WC = maximum privacy)',
+      'Direct 1-on-1 chat with any commander via TUI or Telegram',
       'Persona grants control which tools each commander can access',
     ],
   },
@@ -82,9 +83,9 @@ const capabilities = [
     id: 'tui-dashboard',
     eyebrow: 'Interface',
     title: 'TUI Dashboard',
-    description: 'Full terminal interface with 11 panels and responsive sidebar navigation.',
+    description: 'Full terminal interface with 13 panels and responsive sidebar navigation.',
     features: [
-      '11 panels: Dashboard, Commander Room, Email, Projects, Briefing, Attestation, Peers, Signals, Routing, Provenance, Schedules',
+      '13 panels: Dashboard, Commander Room, Email, Projects, Briefing, Attestation, Peers, Signals, Routing, Provenance, Schedules, Settings, Upgrade',
       'Sidebar with arrow-key navigation + commander status indicators',
       'Direct chat input bar for commander conversations',
       'Context-sensitive help overlay',
@@ -96,12 +97,12 @@ const capabilities = [
     id: 'session-intelligence',
     eyebrow: 'Infrastructure',
     title: 'Session Intelligence',
-    description: 'Your AI context persists across crashes, restarts, and tool switches.',
+    description: 'Your AI context persists across crashes, restarts, and daemon lifecycles.',
     features: [
-      'Automatic extraction from Claude Code, Cursor, Copilot sessions',
-      'Structured context preservation in local SQLite',
-      'Session resume with full context restoration',
-      'Cross-session intelligence linking',
+      'Persistent context across daemon restarts and crashes',
+      'Structured session data in local SQLite with FTS5 search',
+      'Crash recovery with full context restoration',
+      'Cross-session intelligence linking via provenance chain',
       'SHA-256 provenance chain with privacy redaction',
     ],
   },
@@ -109,7 +110,7 @@ const capabilities = [
     id: 'telegram-access',
     eyebrow: 'Mobile',
     title: 'Telegram Control Centre',
-    description: '40+ commands. Full control of your AI basestation from your pocket.',
+    description: '36+ commands, 80+ interactive callbacks. Full control from your pocket.',
     features: [
       'Commander switching, persona agents, soul inspection',
       'Email: search, triage, draft, send, tag, AI reply, sender classification',
@@ -128,7 +129,7 @@ const capabilities = [
   <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-5xl mx-auto text-center">
       <Badge variant="accent" class="mb-8">Launching April 2026</Badge>
-      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+      <h1 class="font-display text-5xl sm:text-6xl shimmer-text leading-[1.08] mb-6">
         Your hardware.<br/>Your intelligence.<br/>Your rules.
       </h1>
       <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
@@ -160,13 +161,13 @@ const capabilities = [
           <div class="font-mono text-sm space-y-2">
             {cap.id === 'session-intelligence' && (
               <Fragment>
-                <div class="text-nc-fg-muted"># Session recovered after crash</div>
-                <div class="text-nc-accent">$ nc session resume</div>
-                <div class="text-nc-fg-dim">Restoring context from 3 sessions...</div>
-                <div class="text-nc-fg-dim">  [1] claude-code: NC v1.0 release prep (2.4h)</div>
-                <div class="text-nc-fg-dim">  [2] cursor: API endpoint refactor (45m)</div>
-                <div class="text-nc-fg-dim">  [3] copilot: test suite expansion (1.1h)</div>
-                <div class="text-nc-accent">Context merged. 847 decisions preserved.</div>
+                <div class="text-nc-fg-muted"># Session persistence</div>
+                <div class="text-nc-accent">$ nc daemon</div>
+                <div class="text-nc-fg-dim">Session restored from last shutdown</div>
+                <div class="text-nc-fg-dim">  [1] 3 commander conversations recovered</div>
+                <div class="text-nc-fg-dim">  [2] 47 knowledge notes loaded</div>
+                <div class="text-nc-fg-dim">  [3] 12 meeting transcripts available</div>
+                <div class="text-nc-accent">Context intact. Provenance chain verified.</div>
               </Fragment>
             )}
             {cap.id === 'provider-gateway' && (
@@ -174,11 +175,11 @@ const capabilities = [
                 <div class="text-nc-fg-muted"># Provider Gateway routing</div>
                 <div class="text-nc-fg-dim">query: "review this contract clause"</div>
                 <div class="text-nc-gold">⚠ PII detected → routing locally</div>
-                <div class="text-nc-fg-dim">provider: ollama/llama3.1:8b</div>
-                <div class="text-nc-accent">✓ response: 340ms, zero telemetry</div>
+                <div class="text-nc-fg-dim">provider: picolm/1.1b (zero telemetry)</div>
+                <div class="text-nc-accent">✓ response: 520ms, no network required</div>
                 <div class="text-nc-fg-dim mt-2">query: "summarise this public repo"</div>
                 <div class="text-nc-fg-dim">provider: groq/llama-3.3-70b</div>
-                <div class="text-nc-fg-dim">skipped: ollama (capacity), cerebras (model)</div>
+                <div class="text-nc-fg-dim">skipped: picolm (capacity), ollama (offline)</div>
                 <div class="text-nc-accent">✓ response: 680ms, cloud-safe</div>
               </Fragment>
             )}
@@ -211,27 +212,34 @@ const capabilities = [
             )}
             {cap.id === 'commander-room' && (
               <Fragment>
-                <div class="text-nc-fg-muted"># Commander Room session</div>
-                <div class="text-nc-accent">/room start "Should we pivot pricing?"</div>
-                <div class="text-nc-sc">SC: Revenue filter says current pricing</div>
-                <div class="text-nc-sc">    captures only 12% of addressable...</div>
-                <div class="text-nc-fc">FC: Cash runway is 8.1 weeks. Any price</div>
-                <div class="text-nc-fc">    change must increase MRR within 30d.</div>
-                <div class="text-nc-kc">KC: Session transcripts show 3 prospects</div>
-                <div class="text-nc-kc">    balked at Enterprise tier complexity.</div>
-                <div class="text-nc-fg-muted mt-2">Turn 3/5 · 2,847 tokens · 12.4s</div>
+                <div class="text-nc-fg-muted"># Commander Room — Grounded Orchestration</div>
+                <div class="text-nc-accent">/room start "Should we delay launch?"</div>
+                <div class="text-nc-sc mt-2">🧠 Claudette (SC) — SCOPING</div>
+                <div class="text-nc-fg-dim">Before we discuss, I need facts:</div>
+                <div class="text-nc-fg-dim">1. Current cash runway in days?</div>
+                <div class="text-nc-fg-dim">2. Is April 28 flexible?</div>
+                <div class="text-nc-fg-muted mt-2">> Runway is 22 days. Launch is firm.</div>
+                <div class="text-nc-fc mt-2">💰 Farida (FC): With 22-day runway,</div>
+                <div class="text-nc-fc">the deck is revenue-critical.</div>
+                <div class="text-nc-fg-muted mt-2">YOUR VOTE (Chairman): [Y] [N] [V] [D]</div>
               </Fragment>
             )}
             {cap.id === 'persona-agents' && (
               <Fragment>
                 <div class="text-nc-fg-muted"># Active commanders</div>
-                <div class="text-nc-hc">farida <span class="text-nc-fg-muted">(HC)</span></div>
-                <div class="text-nc-fg-dim">  health, energy, recovery, appointments</div>
-                <div class="text-nc-sc">hakim <span class="text-nc-fg-muted">(SC)</span></div>
+                <div class="text-nc-hc">🏥 hakim <span class="text-nc-fg-muted">(HC)</span></div>
+                <div class="text-nc-fg-dim">  health, energy, recovery, medication</div>
+                <div class="text-nc-sc">🧠 claudette <span class="text-nc-fg-muted">(SC)</span></div>
                 <div class="text-nc-fg-dim">  strategy, priorities, 4Q classification</div>
-                <div class="text-nc-fc">kai <span class="text-nc-fg-muted">(FC)</span></div>
+                <div class="text-nc-fc">💰 farida <span class="text-nc-fg-muted">(FC)</span></div>
                 <div class="text-nc-fg-dim">  cash flow, invoices, compliance</div>
-                <div class="text-nc-kc">diderot <span class="text-nc-fg-muted">(KC)</span></div>
+                <div class="text-nc-pc">🔧 kai <span class="text-nc-fg-muted">(PC)</span></div>
+                <div class="text-nc-fg-dim">  projects, tasks, milestones</div>
+                <div class="text-nc-rc">🤝 raya <span class="text-nc-fg-muted">(RC)</span></div>
+                <div class="text-nc-fg-dim">  relationships, network, comms</div>
+                <div class="text-nc-wc">💎 zara <span class="text-nc-fg-muted">(WC)</span></div>
+                <div class="text-nc-fg-dim">  portfolio, markets, wealth</div>
+                <div class="text-nc-kc">📚 diderot <span class="text-nc-fg-muted">(KC)</span></div>
                 <div class="text-nc-fg-dim">  knowledge, attestation, memory</div>
               </Fragment>
             )}
@@ -244,15 +252,18 @@ const capabilities = [
                 <div class="text-nc-fg-dim">│   Projects       │ Alerts: <span class="text-nc-gold">2</span>       │</div>
                 <div class="text-nc-fg-dim">│   Briefing       │               │</div>
                 <div class="text-nc-fg-dim">│   Attestation    │               │</div>
+                <div class="text-nc-fg-dim">│   Settings       │               │</div>
                 <div class="text-nc-fg-dim">│ ──────────────── │               │</div>
-                <div class="text-nc-fg-dim">│ <span class="text-nc-hc">●</span> farida  <span class="text-nc-sc">●</span> hakim │               │</div>
-                <div class="text-nc-fg-dim">│ <span class="text-nc-fc">●</span> kai     <span class="text-nc-kc">●</span> diderot│               │</div>
+                <div class="text-nc-fg-dim">│ <span class="text-nc-hc">●</span> hakim   <span class="text-nc-sc">●</span> claudette│            │</div>
+                <div class="text-nc-fg-dim">│ <span class="text-nc-fc">●</span> farida  <span class="text-nc-pc">●</span> kai     │            │</div>
+                <div class="text-nc-fg-dim">│ <span class="text-nc-rc">●</span> raya    <span class="text-nc-wc">●</span> zara    │            │</div>
+                <div class="text-nc-fg-dim">│ <span class="text-nc-kc">●</span> diderot               │            │</div>
                 <div class="text-nc-fg-muted">└──────────────────────────────────┘</div>
               </Fragment>
             )}
             {cap.id === 'telegram-access' && (
               <Fragment>
-                <div class="text-nc-fg-muted"># Telegram → NC (40+ commands)</div>
+                <div class="text-nc-fg-muted"># Telegram → NC (36+ commands)</div>
                 <div class="text-nc-fg-dim">/commander hakim</div>
                 <div class="text-nc-sc">Switched to Hakim (Strategic Commander)</div>
                 <div class="text-nc-fg-dim mt-2">/email search "overdue invoice"</div>
@@ -279,7 +290,7 @@ const capabilities = [
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
       <Card>
         <div class="text-nc-accent font-mono text-sm font-semibold mb-2">Go</div>
-        <p class="text-nc-fg-dim text-sm">175,000+ lines across 550+ files. Single binary.</p>
+        <p class="text-nc-fg-dim text-sm">200,000+ lines across 690+ files. Single binary.</p>
       </Card>
       <Card>
         <div class="text-nc-accent font-mono text-sm font-semibold mb-2">SQLite + FTS5</div>
@@ -287,11 +298,11 @@ const capabilities = [
       </Card>
       <Card>
         <div class="text-nc-accent font-mono text-sm font-semibold mb-2">1,500+ Tests</div>
-        <p class="text-nc-fg-dim text-sm">40,000+ lines of test code across every subsystem.</p>
+        <p class="text-nc-fg-dim text-sm">45,000+ lines of test code across every subsystem.</p>
       </Card>
       <Card>
-        <div class="text-nc-accent font-mono text-sm font-semibold mb-2">Apache 2.0</div>
-        <p class="text-nc-fg-dim text-sm">Open core. Fork it, audit it, own it.</p>
+        <div class="text-nc-accent font-mono text-sm font-semibold mb-2">Free Forever</div>
+        <p class="text-nc-fg-dim text-sm">Run it locally, verify zero telemetry, own your data.</p>
       </Card>
     </div>
   </Section>

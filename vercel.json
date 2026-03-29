@@ -20,6 +20,7 @@
     { "source": "/foundation-100", "destination": "/waitlist", "permanent": true },
     { "source": "/community", "destination": "/waitlist", "permanent": true },
     { "source": "/about/team", "destination": "/about", "permanent": true },
-    { "source": "/investors/overview", "destination": "/investors", "permanent": true }
+    { "source": "/investors/overview", "destination": "/investors", "permanent": true },
+    { "source": "/investors/structure", "destination": "/investors/faq", "permanent": true }
   ]
 }

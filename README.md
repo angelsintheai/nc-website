@@ -76,4 +76,4 @@ MIT License - see [LICENSE](LICENSE)
 
 ---
 
-© 2025 Neural Commander Pty Ltd • IP held by Artilect Ventures Pty Ltd
+© 2026 Neural Commander Pty Ltd. All Rights Reserved.

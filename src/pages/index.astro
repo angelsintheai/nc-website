@@ -27,7 +27,7 @@ const problemCards = [
   {
     icon: '>>',
     title: 'Security Risk',
-    description: 'ClawHavoc proved agentic AI can exfiltrate data. If your AI infrastructure isn\'t self-sovereign, your attack surface is someone else\'s cloud.',
+    description: 'ClawHavoc exposed 1,184+ malicious skills and 312K+ vulnerable instances in the OpenClaw marketplace. If your AI infrastructure isn\'t self-sovereign, your attack surface is someone else\'s cloud.',
   },
 ];
 
@@ -35,7 +35,7 @@ const memoryLayers = [
   {
     layer: 'L1',
     name: 'Agent Hot Memory',
-    description: 'Per-agent isolated context. Named agents from persona templates, each with unique soul, tools, and permissions.',
+    description: 'Per-commander persistent memory. Direct chat history stored across daemon restarts. Structured knowledge notes per domain. Each commander maintains independent context with the operator.',
     color: 'nc-accent',
     status: 'Shipping',
   },
@@ -49,31 +49,31 @@ const memoryLayers = [
   {
     layer: 'L3',
     name: 'Team Hot Memory',
-    description: 'Agent swarms with shared conversation context. Multiple AI advisors in group chat, reaching consensus via Commander Room.',
+    description: 'Commander Room with multi-agent governance. Seven commanders debate priorities with auto-summary, action items, and meeting transcripts stored permanently.',
     color: 'nc-gold',
     status: 'Shipping',
   },
   {
     layer: 'L4',
     name: 'Federated Agent Memory',
-    description: 'Agents negotiate across Holochain membranes. Cryptographic boundaries, digital attestations, sovereign by design.',
+    description: 'Voluntary cross-basestation intelligence sharing. Provenance chain and document attestation shipping as foundation. Full Holochain federation post-funding. Sovereign by design.',
     color: 'nc-warm',
-    status: 'Foundation built',
+    status: 'Foundation shipping',
   },
 ];
 
 const stats = [
-  { value: '175K+', label: 'lines of Go' },
+  { value: '200K+', label: 'lines of Go' },
   { value: '1,500+', label: 'tests' },
-  { value: '550+', label: 'files' },
+  { value: '690+', label: 'files' },
   { value: '9', label: 'verified models' },
 ];
 
 const proofPoints = [
-  { value: '175K+', label: 'lines of Go (40K+ test lines)' },
-  { value: '1,500+', label: 'tests across 550+ files' },
-  { value: '1st Place', label: 'UTS Startups AI 2025' },
-  { value: 'Apache 2.0', label: 'open source core' },
+  { value: '200K+', label: 'lines of Go (45K+ test lines)' },
+  { value: '1,500+', label: 'tests across 690+ files' },
+  { value: 'Winner', label: 'UTS Startups AI Pitch Night 2025' },
+  { value: 'Free Forever', label: 'community edition' },
 ];
 ---
 
@@ -82,7 +82,7 @@ const proofPoints = [
   <!-- ═══ HERO ═══ -->
   <section class="pt-32 sm:pt-40 pb-20 px-4 sm:px-6 lg:px-8">
     <div class="max-w-5xl mx-auto text-center">
-      <Badge variant="accent" class="mb-8">Pre-Seed &middot; Launching April 2026</Badge>
+      <Badge variant="accent" class="mb-8">Pre-Seed &middot; Launching April 28, 2026</Badge>
 
       <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.08] mb-6 shimmer-text">
         Your machine becomes<br/>your AI basestation
@@ -115,8 +115,8 @@ const proofPoints = [
   <Section dark id="problem">
     <SectionHeader
       eyebrow="The Problem"
-      title="Every AI tool forgets everything when the session ends"
-      subtitle="Your project context is scattered across ChatGPT, Claude, Cursor, Copilot, and a dozen terminal sessions. None of them talk to each other. None of them remember."
+      title="Every AI tool lives in its own silo — and you don't own what they remember"
+      subtitle="Your project context is scattered across ChatGPT, Claude, Cursor, Copilot, and a dozen terminal sessions. None of them talk to each other. None of them see the full picture."
     />
 
     <div class="grid sm:grid-cols-2 gap-6">
@@ -181,7 +181,7 @@ const proofPoints = [
             <span class="text-nc-accent mt-1">&#9654;</span>
             <div>
               <p class="text-nc-fg font-medium">Community Edition</p>
-              <p class="text-nc-fg-dim text-sm">Free forever. Apache 2.0 core</p>
+              <p class="text-nc-fg-dim text-sm">Free forever. Community Edition</p>
             </div>
           </div>
         </div>
@@ -194,22 +194,22 @@ const proofPoints = [
           <div class="flex gap-4">
             <Badge variant="gold">Phase 2</Badge>
             <div>
-              <p class="text-nc-fg font-medium">FC + WC</p>
-              <p class="text-nc-fg-dim text-sm">Runway tracking, cost attribution, portfolio monitoring, wealth strategy</p>
+              <p class="text-nc-fg font-medium">Advanced Intelligence Modules</p>
+              <p class="text-nc-fg-dim text-sm">Deep FC runway analysis, WC portfolio correlation, morning briefing compositor, automated rebalancing signals</p>
             </div>
           </div>
           <div class="flex gap-4">
             <Badge variant="warm">Phase 3</Badge>
             <div>
-              <p class="text-nc-fg font-medium">RC + HC</p>
-              <p class="text-nc-fg-dim text-sm">Relationship intelligence, health monitoring, energy-based scheduling</p>
+              <p class="text-nc-fg font-medium">Desktop GUI</p>
+              <p class="text-nc-fg-dim text-sm">Tauri v2 + SolidJS desktop app. The Bridge, commander stations, visual setup wizard</p>
             </div>
           </div>
           <div class="flex gap-4">
             <Badge variant="dim">Phase 4</Badge>
             <div>
-              <p class="text-nc-fg font-medium">Full Event Bus + Morning Briefing Compositor</p>
-              <p class="text-nc-fg-dim text-sm">Cross-commander intelligence, real-time coordination, unified daily brief</p>
+              <p class="text-nc-fg font-medium">Sovereign Federation</p>
+              <p class="text-nc-fg-dim text-sm">Cross-basestation intelligence sharing. Voluntary peer-to-peer vault exchange. Cryptographic boundaries.</p>
             </div>
           </div>
         </div>
@@ -238,9 +238,10 @@ const proofPoints = [
         </Card>
       ))}
     </div>
-    <p class="text-center text-nc-fg-muted text-sm mt-8">
-      Cross-commander events mean the Strategic Commander informing the Wealth Commander of a cash constraint,
-      which triggers the Projects Commander to re-prioritize the sprint. Seven domains, one intelligence layer.
+    <p class="text-center text-nc-fg-muted text-sm mt-8 max-w-3xl mx-auto">
+      In the Commander Room, seven commanders debate your priorities in real-time — grounded in facts you provide,
+      not assumptions they generate. Each brings domain expertise. Together they form a compound intelligence layer
+      that gets smarter as your data grows. Seven domains, one intelligence layer.
     </p>
   </Section>
 
@@ -257,7 +258,7 @@ const proofPoints = [
         <Card>
           <div class="flex items-center gap-3 mb-4">
             <span class={`font-mono text-${layer.color} text-lg font-bold`}>{layer.layer}</span>
-            <Badge variant={layer.status === 'Shipping' ? 'accent' : layer.status === 'Foundation built' ? 'warm' : 'gold'}>
+            <Badge variant={layer.status === 'Shipping' ? 'accent' : layer.status === 'Foundation shipping' ? 'warm' : 'gold'}>
               {layer.status}
             </Badge>
           </div>

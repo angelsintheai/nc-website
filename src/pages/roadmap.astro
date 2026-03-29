@@ -7,104 +7,96 @@ import Button from '../components/Button.astro';
 
 const phases = [
   {
-    icon: '▶',
-    title: 'Shipping April 28th — NC Community Edition v1.0',
+    icon: '✅',
+    title: 'Shipping April 28 — NC v1.0',
     variant: 'accent' as const,
     items: [
-      'Go daemon (session monitoring, context extraction, vault management)',
-      'Provider Gateway (Ollama local, Groq/OpenRouter/Cerebras cloud, 9 verified models)',
-      'Encrypted Obsidian vault (PII gate, FTS5 indexing, zero telemetry)',
-      'Telegram bot (40+ commands, 6 named commanders, email/attestation/routing UI)',
-      'Email Intelligence (IMAP sync, 4Q classification, PII vault, sender triage, AI reply)',
-      'Document Attestation (hash-chained signing, proof PDFs, QR codes, revocation)',
-      'TUI dashboard (11 panels, sidebar navigation, direct chat, responsive layout)',
-      'Commander Room (multi-agent governance, persistent transcripts)',
-      'Session provenance chain (SHA-256 hash chain, privacy redaction)',
-      'Routing reason log (skip tracking, commander propagation)',
-      'Plugin system (15 features, compile-time security)',
+      'Go daemon (single binary, zero dependencies)',
+      '7 domain-specific commanders with soul files and persistent memory (HC Hakim, SC Claudette, FC Farida, PC Kai, RC Raya, WC Zara, KC Diderot)',
+      'Commander Room with operator-grounded orchestration (SC scoping, operator checkpoints, chairman voting with veto)',
+      'Persistent commander memory (knowledge notes, direct chat history, meeting transcripts)',
+      'Provider Gateway (PicoLM → Ollama → Groq → Anthropic → OpenRouter)',
+      'Encrypted Obsidian vault (ChaCha20-Poly1305 + Argon2id, FTS5 indexing)',
+      'Telegram bot (36+ commands, 80+ callbacks)',
+      'Email Intelligence (IMAP sync, 4Q classification, PII vault, contact graph, calendar extraction)',
+      'Document Attestation (Ed25519 signing, SHA-256 hash chain, proof PDFs, revocation)',
+      'TUI dashboard (13 panels, sidebar arrow navigation, direct commander chat)',
+      'Sovereignty infrastructure (provenance chain, budget gates, routing reason log, peer intelligence, multi-entity config, daily briefing scheduler)',
+      'PicoLM local inference (1.1B model, zero-dependency)',
       'Session intelligence (crash recovery, cross-session linking)',
-      'CLI interface (nc menu, nc status, nc recover, nc email, nc attest)',
-      'Apache 2.0 licensed, free forever',
+      'CLI interface (nc setup, nc status, nc daemon, nc email, nc attest)',
+      'Community Edition: all 7 commanders (base), free forever',
+      'Pro Edition: full intelligence depth, Ed25519 licence key, $12/mo Founders\' Rate',
     ],
   },
   {
     icon: '🔨',
-    title: 'Building Now — Commander Suite Expansion',
+    title: 'Final Pre-Launch (March–April 2026)',
     variant: 'accent' as const,
     items: [
-      'Morning briefing compositor (overnight cycle → single daily brief)',
-      'Knowledge graph (cross-project pattern recognition)',
-      'Event bus foundation (inter-commander events)',
-      'Commander knowledge notes (persistent per-commander memory)',
-      'All seven commander domain prototypes',
-      'Binary distribution (Linux, macOS, Windows)',
+      'Commander Room v2 operator-grounded orchestration',
+      'Website refresh and investor materials',
+      'Cross-platform binary testing (Linux, macOS, Windows)',
+      'QA security audit (8 P0 fixes resolved)',
+      'Foundation 100 soft launch preparation',
+    ],
+  },
+  {
+    icon: '📋',
+    title: 'Phase 2 — Deep Intelligence Modules (Q2 2026, May–June)',
+    variant: 'gold' as const,
+    items: [
+      'Morning briefing compositor (full 7-commander daily brief via Telegram)',
+      'Cross-commander event bus (automatic inter-domain intelligence)',
+      'Cron-scheduled autonomous tasks',
+      'FC: Advanced runway analysis, bank feed integration, cash flow projection',
+      'WC: Portfolio API connections, market data feeds, rebalancing signals',
+      'KC: Agentic memory intelligence (fact extraction, cross-commander retrieval)',
+      'Context Budget Manager (smart vault search injection into LLM prompts)',
+      'Vector search with local embedding model',
+      'Cross-device vault sync (encrypted, sovereignty-preserving)',
     ],
   },
   {
     icon: '🎯',
-    title: 'Phase 1 — Commander Foundation (Months 1–3)',
-    variant: 'accent' as const,
-    items: [
-      'Full event bus + state store + action queue',
-      'SC ↔ PC event integration',
-      'Briefing compositor (morning brief from real data)',
-      'nc setup wizard',
-      'Foundation 100 soft launch → Public launch',
-    ],
-  },
-  {
-    icon: '📋',
-    title: 'Phase 2 — Financial Intelligence (Months 4–5)',
+    title: 'Phase 3 — Desktop GUI + Team (Q3 2026, Jul–Sep)',
     variant: 'gold' as const,
     items: [
-      'FC: Bank feed integration, cash flow projection, expense tracking',
-      'WC: Portfolio API connections, market data feeds',
-      'Execution Engine: approved actions → external services',
-      'Cross-commander events: FC ↔ SC, WC ↔ FC, PC ↔ FC',
+      'Tauri v2 + SolidJS desktop application (The Bridge)',
+      'Commander stations with hex navigation',
+      'Visual setup wizard and 4Q task management',
+      'RC: Deep relationship scoring, LinkedIn enrichment, contact graph',
+      'HC: Wearable integration, energy-based scheduling',
+      'Developer tools: codebase analysis, doc generation, tech debt scoring',
+      'Team deployment with shared vaults',
+      'Multi-operator Commander Room',
+      'Advanced analytics dashboards',
+      'Calendar + Jira deep integration',
     ],
   },
   {
-    icon: '📋',
-    title: 'Phase 3 — Relationship Intelligence (Months 5–6)',
+    icon: '🔮',
+    title: 'Phase 4 — Enterprise + Federation (Q4 2026, Oct–Dec)',
     variant: 'warm' as const,
     items: [
-      'RC: LinkedIn enrichment, calendar integration, contact graph',
-      'HC: Foundation — appointment tracking, medication reminders, energy monitoring',
-      'Full event bus: all cross-commander events live',
-    ],
-  },
-  {
-    icon: '🔮',
-    title: 'Phase 4 — Full Suite (Q3)',
-    variant: 'gold' as const,
-    items: [
-      'All seven commanders operational with domain-specific automation',
-      'Full event bus with cross-commander intelligence',
-      'Unified morning briefing',
-      'Mobile-friendly action queue',
-      'SC Pro dashboard UI',
-    ],
-  },
-  {
-    icon: '🔮',
-    title: 'Phase 5 — Platform (Q3–Q4)',
-    variant: 'gold' as const,
-    items: [
-      'MCP server (universal intelligence layer)',
-      'VS Code extension marketplace',
-      'Multi-tenant support',
-      'SC Pro (seven-commander GUI, event bus, analytics dashboards)',
+      'Sovereign federation (cross-basestation intelligence sharing)',
+      'Cryptographic vault exchange between trusted peers',
+      'Enterprise deployment and administration',
+      'MCP server as universal intelligence layer',
+      'Network effects demonstration',
+      'Knowledge Portal Publisher (KPP)',
+      'Seed round (targeted Month 7–9 post-launch)',
     ],
   },
   {
     icon: '🌐',
-    title: '2027+ — Federation',
+    title: '2027+ — Sovereign Federation Network',
     variant: 'warm' as const,
     items: [
       'Holochain agent-centric substrate',
       'Mycelium Protocol for voluntary intelligence sharing',
       'Digital attestations, agent wallets',
-      'Layer 4: Federated Agent Memory',
+      'Federated agent memory across sovereign nodes',
     ],
   },
 ];
@@ -115,7 +107,7 @@ const phases = [
   <!-- Hero -->
   <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-5xl mx-auto text-center">
-      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+      <h1 class="font-display text-5xl sm:text-6xl shimmer-text leading-[1.08] mb-6">
         What we're building and when
       </h1>
       <p class="text-lg text-nc-fg-dim max-w-2xl mx-auto">
@@ -127,11 +119,11 @@ const phases = [
   <!-- Legend -->
   <Section dark>
     <div class="flex flex-wrap items-center justify-center gap-4 text-sm font-mono">
-      <span class="flex items-center gap-2"><span>▶</span> <span class="text-nc-fg-dim">Shipping</span></span>
+      <span class="flex items-center gap-2"><span>✅</span> <span class="text-nc-fg-dim">Shipping</span></span>
       <span class="flex items-center gap-2"><span>🔨</span> <span class="text-nc-fg-dim">Building</span></span>
-      <span class="flex items-center gap-2"><span>🎯</span> <span class="text-nc-fg-dim">Next</span></span>
       <span class="flex items-center gap-2"><span>📋</span> <span class="text-nc-fg-dim">Planned</span></span>
-      <span class="flex items-center gap-2"><span>🔮</span> <span class="text-nc-fg-dim">Roadmap</span></span>
+      <span class="flex items-center gap-2"><span>🎯</span> <span class="text-nc-fg-dim">Next</span></span>
+      <span class="flex items-center gap-2"><span>🔮</span> <span class="text-nc-fg-dim">Future</span></span>
       <span class="flex items-center gap-2"><span>🌐</span> <span class="text-nc-fg-dim">Vision</span></span>
     </div>
   </Section>
@@ -176,7 +168,7 @@ const phases = [
   <!-- Last Updated -->
   <div class="text-center py-8 px-4">
     <p class="text-nc-fg-muted text-sm font-mono">
-      Last updated: March 2026. This roadmap is updated monthly.
+      Last updated: April 2026. This roadmap is updated monthly.
     </p>
   </div>
 
