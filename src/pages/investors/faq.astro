@@ -4,7 +4,8 @@ import Section from '../../components/Section.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import Card from '../../components/Card.astro';
 import Badge from '../../components/Badge.astro';
-import Button from '../../components/Button.astro';
+import InvestorBreadcrumb from '../../components/InvestorBreadcrumb.astro';
+import InvestorNav from '../../components/InvestorNav.astro';
 
 const faqs = [
   {
@@ -16,11 +17,11 @@ const faqs = [
       },
       {
         q: 'How is this different from Claude Code or Cursor?',
-        a: 'Those tools are brilliant in the moment but forget everything between sessions. NC adds the persistence layer — it remembers your project structure, decisions, relationships, and context so every AI session starts informed, not cold. It also works across ALL AI tools simultaneously, not just one.',
+        a: 'Those tools are brilliant in the moment but context is siloed — every session starts cold. NC adds the persistence layer — it remembers your project structure, decisions, relationships, and context so every AI session starts informed, not cold. It also works across ALL AI tools simultaneously, not just one.',
       },
       {
         q: 'Why local-first instead of cloud?',
-        a: 'Privacy, speed, and cost. Your code and personal data never leave your machine. Processing is instant (no upload latency). And BYOK means you use your own API keys — zero inference costs for us, zero vendor lock-in for you.',
+        a: 'Privacy, speed, and cost. Your code and personal data never leave your machine. Processing is instant (no upload latency). BYOK means you use your own API keys — zero inference costs for us, zero vendor lock-in for you. Local-first architecture is also APP 8 / OAIC-aligned, positioning NC well as AI privacy regulation increases globally.',
       },
       {
         q: 'What are the seven commanders?',
@@ -46,23 +47,23 @@ const faqs = [
     ],
   },
   {
-    category: 'Corporate Structure',
+    category: 'Company & Investment Entity',
     questions: [
       {
-        q: 'Why are there two companies (AV and NC)?',
-        a: 'Artilect Ventures Pty Ltd holds the core IP, patents, and trademarks. Neural Commander Pty Ltd operates the commercial product. This protects IP from operational risk, enables dual investment paths, and ensures the Apache 2.0 Community Edition can exist independently.',
+        q: 'What entity am I investing in?',
+        a: 'Neural Commander Pty Ltd — a single entity that owns all IP, code, brand, and customer relationships. Your SAFE converts to NC equity. There is no dual-entity structure or royalty arrangement.',
       },
       {
-        q: 'What is the 7.777% royalty?',
-        a: 'NC pays 7.777% of net revenue to AV for the exclusive IP license. This covers IP maintenance, patent costs, and trademark protection. AV is a lean entity — the vast majority of revenue stays in NC for growth.',
+        q: 'Is Neural Commander ESIC-eligible?',
+        a: 'Yes. Neural Commander qualifies as an Early Stage Innovation Company (ESIC). Qualifying investors receive a 20% non-refundable tax offset on the amount invested, plus a 10-year capital gains tax exemption on shares acquired.',
       },
       {
-        q: 'Can I invest in just the IP or just the operating company?',
-        a: 'Yes. AV investment gives exposure to IP royalty stream (lower risk, steady growth). NC investment gives exposure to operational growth (higher risk, higher potential return). The dual-entity structure was designed for this flexibility.',
+        q: 'Is the Community Edition open source?',
+        a: 'No. The Community Edition is proprietary freeware — free forever, but not open source. Sovereignty comes from architecture (local-first, zero telemetry, BYOK) rather than source code access. The codebase represents 200K+ lines and 9 months of development.',
       },
       {
-        q: 'Why is the Community Edition open source?',
-        a: 'Trust and adoption. Apache 2.0 licensing ensures developers can audit the code, fork it, and build on it. The trademark is protected (you can\'t call your fork "Neural Commander"), but the code is freely available. Open core drives adoption; Pro features drive revenue.',
+        q: 'What protects against competitors?',
+        a: '200K+ lines of production Go, 9 months of architecture, and a proprietary seven-commander intelligence framework. The four-layer memory vault was designed with federation in mind from day one. Compile-time plugin security and privacy-compliant AI routing (APP 8 aligned) create additional defensibility.',
       },
     ],
   },
@@ -71,7 +72,7 @@ const faqs = [
     questions: [
       {
         q: 'What\'s the business model?',
-        a: 'Open core with PLG (product-led growth). Community Edition is free forever (Apache 2.0). Pro is $19/mo ($12/mo Founders\' Rate for first 100 users). Team is $19/user/mo (5+ seats). Enterprise is custom. 93-96% gross margins because BYOK means zero inference costs.',
+        a: 'Freemium with PLG (product-led growth). Community Edition is free forever. Pro is $19/mo ($12/mo Founders\' Rate for first 100 users). Team is $19/user/mo (5+ seats). BYOK means zero inference costs for us.',
       },
       {
         q: 'What is the Founders\' Rate?',
@@ -83,7 +84,7 @@ const faqs = [
       },
       {
         q: 'What are the key metrics you\'re targeting?',
-        a: 'Free → Pro conversion: 10%. Monthly churn: <5% (conservative for dev tools). LTV:CAC ratio: >25x. Organic CAC: ~$15. Pro LTV: $408 (24-month average). Break-even: ~Month 15-18 at ~350 paid users.',
+        a: 'Free → Pro conversion: 10%. Projected monthly churn: <5% (conservative for dev tools). Projected LTV:CAC: >25x. Organic CAC: ~$15. Pro LTV: $408 (24-month average). Projected break-even: ~Month 15-18 at ~350 paid users. All metrics are projections based on conservative modelling.',
       },
     ],
   },
@@ -92,7 +93,7 @@ const faqs = [
     questions: [
       {
         q: 'How much are you raising?',
-        a: '$150K via SAFE (Simple Agreement for Future Equity). Valuation cap of $1.5-2.5M, negotiable. This is a pre-seed round designed to fund 12-15 months of development through to revenue validation.',
+        a: '$250K via SAFE (Simple Agreement for Future Equity). Valuation cap of $2.5M-$5M, negotiable. This is a pre-seed round designed to fund 12-15 months of development through to revenue validation.',
       },
       {
         q: 'What will the funds be used for?',
@@ -100,15 +101,15 @@ const faqs = [
       },
       {
         q: 'How does non-dilutive leverage work?',
-        a: 'NSW MVP Ventures provides up to $25K in matching grants. The R&D Tax Incentive returns 43.5% on eligible R&D spend (~$65K). Together, $150K in raised capital effectively deploys as ~$240K.',
+        a: 'ESIC provides investors with a 20% tax offset + 10-year CGT exemption. NSW MVP Ventures provides up to $50K in matching grants. The R&D Tax Incentive returns 43.5% on eligible R&D spend. Combined, a $250K raise supports approximately $335K in total funding.',
       },
       {
         q: 'What\'s the timeline to profitability?',
-        a: 'Unit economics are profitable from day one (93-96% gross margins). Company-level break-even is projected at Month 15-18 with ~350 paid users, assuming organic growth only. With paid marketing or enterprise pilots, this could accelerate.',
+        a: 'Unit economics are profitable from day one (zero inference costs via BYOK). Company-level break-even is projected at Month 15-18 with ~350 paid users, assuming organic growth only. With paid marketing or enterprise pilots, this could accelerate.',
       },
       {
         q: 'What de-risks this investment?',
-        a: 'Technical risk is substantially de-risked: 175K+ lines of production Go code, 1,500+ tests, 550+ files, 9 verified AI models. The product works today — this isn\'t a prototype. The remaining risk is market adoption, which the $150K funds.',
+        a: 'Technical risk is substantially de-risked: 200K+ lines of production Go code, 1,500+ tests, 690+ files, 9 verified AI models. The product works today — this isn\'t a prototype. The remaining risk is market adoption, which the $250K funds.',
       },
     ],
   },
@@ -117,11 +118,13 @@ const faqs = [
 
 <Layout title="FAQ - Neural Commander Investors">
 
+  <InvestorBreadcrumb current="FAQ" />
+
   <!-- Hero -->
-  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+  <section class="pt-8 sm:pt-12 pb-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-5xl mx-auto text-center">
-      <Badge variant="gold" class="mb-8">FAQ</Badge>
-      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+      <Badge variant="gold-strong" size="lg" class="mb-8">FAQ</Badge>
+      <h1 class="font-display text-5xl sm:text-6xl shimmer-text leading-[1.08] mb-6">
         Investor questions, answered
       </h1>
       <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
@@ -145,16 +148,6 @@ const faqs = [
     </Section>
   ))}
 
-  <!-- More Questions CTA -->
-  <Section>
-    <div class="max-w-3xl mx-auto text-center">
-      <h2 class="font-display text-3xl text-nc-fg mb-4">More questions?</h2>
-      <p class="text-nc-fg-dim mb-8">We're happy to discuss anything not covered here.</p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <Button href="/investors/contact" variant="primary">Get in Touch &rarr;</Button>
-        <Button href="/investors" variant="secondary">&larr; Back to Portal</Button>
-      </div>
-    </div>
-  </Section>
+  <InvestorNav current="faq" />
 
 </Layout>

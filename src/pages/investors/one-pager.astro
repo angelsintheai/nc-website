@@ -1,21 +1,25 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Badge from '../../components/Badge.astro';
+import InvestorBreadcrumb from '../../components/InvestorBreadcrumb.astro';
+import InvestorNav from '../../components/InvestorNav.astro';
 ---
 
 <Layout title="One-Pager - Neural Commander Investors">
 
-  <section class="pt-32 sm:pt-40 pb-20 px-4 sm:px-6 lg:px-8">
+  <InvestorBreadcrumb current="One-Pager" />
+
+  <section class="pt-8 sm:pt-12 pb-20 px-4 sm:px-6 lg:px-8">
     <div class="max-w-4xl mx-auto">
 
       <!-- Print Header -->
       <div class="text-center mb-12">
-        <Badge variant="gold" class="mb-4 print:hidden">Investor One-Pager</Badge>
-        <h1 class="font-display text-4xl sm:text-5xl text-nc-fg leading-[1.08] mb-4">
+        <Badge variant="gold-strong" size="lg" class="mb-4 print:hidden">Investor One-Pager</Badge>
+        <h1 class="font-display text-4xl sm:text-5xl shimmer-text leading-[1.08] mb-4">
           Neural Commander
         </h1>
         <p class="text-nc-fg-dim text-lg">Self-Sovereign AI Orchestration Platform</p>
-        <p class="text-nc-fg-muted text-sm font-mono mt-2">Pre-Seed &middot; $150K SAFE &middot; Launching April 2026</p>
+        <p class="text-nc-fg-muted text-sm font-mono mt-2">Pre-Seed &middot; $250K SAFE &middot; Launching April 2026</p>
       </div>
 
       <!-- Two Column Grid -->
@@ -28,7 +32,7 @@ import Badge from '../../components/Badge.astro';
           <div class="rounded-xl bg-nc-surface border border-nc-border p-6">
             <h2 class="text-nc-warm font-mono text-xs font-semibold uppercase tracking-wider mb-3">The Problem</h2>
             <ul class="space-y-2 text-nc-fg-dim text-sm">
-              <li>Every AI tool forgets everything when the session ends</li>
+              <li>Every AI tool operates in isolation — context siloed per session</li>
               <li>10+ hrs/month lost to context rebuilding (IDC)</li>
               <li>$15K/year per developer in lost productivity</li>
               <li>Zero solutions preserve context AND maintain data sovereignty</li>
@@ -45,7 +49,7 @@ import Badge from '../../components/Badge.astro';
             <div class="space-y-2 text-sm">
               <div class="flex items-center gap-2">
                 <Badge variant="accent">Shipping</Badge>
-                <span class="text-nc-fg-dim">NC Core + Email Intelligence (Free, Apache 2.0)</span>
+                <span class="text-nc-fg-dim">NC Community Edition (Free forever)</span>
               </div>
               <div class="flex items-center gap-2">
                 <Badge variant="gold">Pro</Badge>
@@ -53,7 +57,7 @@ import Badge from '../../components/Badge.astro';
               </div>
               <div class="flex items-center gap-2">
                 <Badge variant="dim">Future</Badge>
-                <span class="text-nc-fg-dim">SC Pro (seven-commander GUI)</span>
+                <span class="text-nc-fg-dim">Desktop GUI (seven-commander dashboard)</span>
               </div>
             </div>
           </div>
@@ -63,9 +67,10 @@ import Badge from '../../components/Badge.astro';
             <h2 class="text-nc-accent font-mono text-xs font-semibold uppercase tracking-wider mb-3">Differentiators</h2>
             <ul class="space-y-2 text-nc-fg-dim text-sm">
               <li class="flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Local-first: your code never leaves your machine</li>
-              <li class="flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> BYOK: zero inference costs, 93-96% gross margins</li>
-              <li class="flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Tool-agnostic: works across Claude, ChatGPT, Cursor, Copilot</li>
+              <li class="flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> BYOK: zero inference costs, no API markup</li>
+              <li class="flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Privacy-compliant (APP 8 / OAIC-aligned)</li>
               <li class="flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Compile-time plugin security (ClawHavoc-proof)</li>
+              <li class="flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> ESIC-eligible for investor tax benefits</li>
             </ul>
           </div>
 
@@ -74,11 +79,11 @@ import Badge from '../../components/Badge.astro';
             <h2 class="text-nc-accent font-mono text-xs font-semibold uppercase tracking-wider mb-3">Founder</h2>
             <p class="text-nc-fg font-medium mb-2">Bradley C Hughes</p>
             <ul class="space-y-1 text-nc-fg-dim text-sm">
-              <li>35+ years computing, UTS Alumnus</li>
-              <li>1st Place, UTS Startups AI Pitch 2025</li>
+              <li>35+ years computing, UTS (Diploma of IT)</li>
+              <li>Winner, UTS Startups AI Pitch Night (November 2025)</li>
               <li>Founder, AI Sydney / Australian Institute of AI</li>
               <li>Founder, Business Marketing Systems (since 2009)</li>
-              <li>175K+ lines of Go via AI-assisted parallel development</li>
+              <li>200K+ lines of Go via AI-assisted parallel development</li>
             </ul>
           </div>
 
@@ -112,8 +117,8 @@ import Badge from '../../components/Badge.astro';
             <h2 class="text-nc-gold font-mono text-xs font-semibold uppercase tracking-wider mb-3">Financial Highlights</h2>
             <div class="space-y-2 text-sm">
               <div class="flex justify-between">
-                <span class="text-nc-fg-dim">Gross Margin</span>
-                <span class="text-nc-accent font-mono">93-96%</span>
+                <span class="text-nc-fg-dim">Inference Cost</span>
+                <span class="text-nc-accent font-mono">$0 (BYOK)</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-nc-fg-dim">LTV:CAC</span>
@@ -131,6 +136,10 @@ import Badge from '../../components/Badge.astro';
                 <span class="text-nc-fg-dim">Break-even</span>
                 <span class="text-nc-accent font-mono">~Month 15-18</span>
               </div>
+              <div class="flex justify-between">
+                <span class="text-nc-fg-dim">ESIC Offset</span>
+                <span class="text-nc-accent font-mono">20%</span>
+              </div>
             </div>
           </div>
 
@@ -138,11 +147,10 @@ import Badge from '../../components/Badge.astro';
           <div class="rounded-xl bg-nc-surface border border-nc-border p-6">
             <h2 class="text-nc-gold font-mono text-xs font-semibold uppercase tracking-wider mb-3">Structure</h2>
             <ul class="space-y-2 text-nc-fg-dim text-sm">
-              <li><strong class="text-nc-fg">IP:</strong> Artilect Ventures Pty Ltd (holder)</li>
-              <li><strong class="text-nc-fg">Operations:</strong> Neural Commander Pty Ltd (operating co.)</li>
-              <li><strong class="text-nc-fg">Royalty:</strong> 7.777% from NC to AV</li>
-              <li><strong class="text-nc-fg">Ask:</strong> $150K SAFE ($1.5-2.5M cap, negotiable)</li>
-              <li><strong class="text-nc-fg">Leverage:</strong> $150K &rarr; ~$240K (NSW MVP + R&D Tax)</li>
+              <li><strong class="text-nc-fg">Entity:</strong> Neural Commander Pty Ltd (owns all IP, code, brand)</li>
+              <li><strong class="text-nc-fg">ESIC:</strong> Eligible — 20% tax offset + 10-year CGT exemption</li>
+              <li><strong class="text-nc-fg">Ask:</strong> $250K SAFE ($2.5M-$5M cap, negotiable)</li>
+              <li><strong class="text-nc-fg">Leverage:</strong> ESIC + NSW MVP $50K + RDTI 43.5% = ~$335K total</li>
             </ul>
           </div>
 
@@ -151,7 +159,7 @@ import Badge from '../../components/Badge.astro';
             <h2 class="text-nc-gold font-mono text-xs font-semibold uppercase tracking-wider mb-3">Traction (Pre-Funding)</h2>
             <div class="grid grid-cols-2 gap-3 text-sm">
               <div>
-                <div class="text-nc-accent font-mono font-bold">175K+</div>
+                <div class="text-nc-accent font-mono font-bold">200K+</div>
                 <div class="text-nc-fg-muted text-xs">lines of Go</div>
               </div>
               <div>
@@ -159,7 +167,7 @@ import Badge from '../../components/Badge.astro';
                 <div class="text-nc-fg-muted text-xs">tests</div>
               </div>
               <div>
-                <div class="text-nc-accent font-mono font-bold">550+</div>
+                <div class="text-nc-accent font-mono font-bold">690+</div>
                 <div class="text-nc-fg-muted text-xs">files</div>
               </div>
               <div>
@@ -173,7 +181,7 @@ import Badge from '../../components/Badge.astro';
           <div class="rounded-xl bg-nc-accent/5 border border-nc-accent/20 p-6">
             <h2 class="text-nc-accent font-mono text-xs font-semibold uppercase tracking-wider mb-3">Contact</h2>
             <div class="space-y-1 text-nc-fg-dim text-sm">
-              <p><a href="mailto:bradley@artilect.ventures" class="text-nc-accent hover:text-nc-fg">bradley@artilect.ventures</a></p>
+              <p><a href="mailto:bradley@neuralcommander.ai" class="text-nc-accent hover:text-nc-fg">bradley@neuralcommander.ai</a></p>
               <p>linkedin.com/in/angelsintheai</p>
               <p>neuralcommander.ai/investors</p>
             </div>
@@ -185,12 +193,14 @@ import Badge from '../../components/Badge.astro';
       <!-- Print Footer -->
       <div class="mt-8 pt-6 border-t border-nc-border text-center">
         <p class="text-nc-fg-muted text-xs font-mono">
-          &copy; 2026 Artilect Ventures Pty Ltd. All Rights Reserved. neuralcommander.ai
+          &copy; 2026 Neural Commander Pty Ltd. All Rights Reserved. neuralcommander.ai
         </p>
       </div>
 
     </div>
   </section>
+
+  <InvestorNav current="one-pager" />
 
 </Layout>
 

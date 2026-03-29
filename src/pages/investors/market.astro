@@ -4,7 +4,8 @@ import Section from '../../components/Section.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import Card from '../../components/Card.astro';
 import Badge from '../../components/Badge.astro';
-import Button from '../../components/Button.astro';
+import InvestorBreadcrumb from '../../components/InvestorBreadcrumb.astro';
+import InvestorNav from '../../components/InvestorNav.astro';
 
 const competitors = [
   { category: 'AI Coding Assistants', examples: 'Cursor, GitHub Copilot, Windsurf', advantage: 'NC adds persistence to any assistant — not locked to one vendor' },
@@ -24,15 +25,17 @@ const tailwinds = [
 
 <Layout title="Market Validation - Neural Commander Investors">
 
+  <InvestorBreadcrumb current="Market Validation" />
+
   <!-- Hero -->
-  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+  <section class="pt-8 sm:pt-12 pb-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-5xl mx-auto text-center">
-      <Badge variant="gold" class="mb-8">Market Validation</Badge>
-      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+      <Badge variant="gold-strong" size="lg" class="mb-8">Market Validation</Badge>
+      <h1 class="font-display text-5xl sm:text-6xl shimmer-text leading-[1.08] mb-6">
         $60B+ market. Zero local-first competitors.
       </h1>
       <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
-        Every AI tool forgets. Every developer rebuilds context. The market for persistent,
+        Every AI tool operates in isolation. Every developer rebuilds context. The market for persistent,
         sovereign AI infrastructure is wide open.
       </p>
     </div>
@@ -75,7 +78,7 @@ const tailwinds = [
           <span class="text-nc-accent font-mono text-xl font-bold shrink-0">01</span>
           <div>
             <h3 class="text-nc-fg font-medium mb-1">Context loss costs $15K/year per developer</h3>
-            <p class="text-nc-fg-dim text-sm">IDC estimates 10+ hours/month lost to context rebuilding across AI tool sessions. At average developer rates, that's $15,000/year in lost productivity.</p>
+            <p class="text-nc-fg-dim text-sm">IDC (2024) estimates 10+ hours/month lost to context rebuilding across AI tool sessions. At average developer rates, that's $15,000/year in lost productivity.</p>
           </div>
         </div>
       </Card>
@@ -83,7 +86,7 @@ const tailwinds = [
         <div class="flex items-start gap-4">
           <span class="text-nc-accent font-mono text-xl font-bold shrink-0">02</span>
           <div>
-            <h3 class="text-nc-fg font-medium mb-1">"Claude forgets everything" is a universal complaint</h3>
+            <h3 class="text-nc-fg font-medium mb-1">"Context loss" is a universal complaint</h3>
             <p class="text-nc-fg-dim text-sm">Reddit, HN, and developer forums consistently surface context loss as the #1 frustration with AI coding assistants. The problem is tool-agnostic — it affects Claude, ChatGPT, Copilot, and Cursor equally.</p>
           </div>
         </div>
@@ -113,7 +116,7 @@ const tailwinds = [
   <Section dark>
     <SectionHeader eyebrow="Competition" title="Competitive landscape" subtitle="No direct competitor exists in persistent, local-first AI orchestration. NC competes tangentially across five categories." />
     <div class="max-w-4xl mx-auto">
-      <div class="rounded-xl bg-nc-elevated border border-nc-border overflow-hidden">
+      <div class="rounded-xl bg-nc-elevated border border-nc-border overflow-x-auto">
         <table class="w-full text-sm">
           <thead>
             <tr class="border-b border-nc-border">
@@ -175,6 +178,8 @@ const tailwinds = [
               <p class="text-nc-fg text-sm">Cross-tool persistence</p>
               <p class="text-nc-fg text-sm">Four-layer memory vault</p>
               <p class="text-nc-fg text-sm">Compile-time security</p>
+              <p class="text-nc-fg text-sm">Privacy-compliant AI routing (APP 8 aligned)</p>
+              <p class="text-nc-fg text-sm">ESIC-eligible for investor tax benefits</p>
             </div>
           </div>
         </div>
@@ -182,15 +187,6 @@ const tailwinds = [
     </div>
   </Section>
 
-  <!-- Navigation -->
-  <Section>
-    <div class="max-w-3xl mx-auto text-center">
-      <h2 class="font-display text-3xl text-nc-fg mb-8">Continue reading</h2>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <Button href="/investors/team" variant="primary">Team &rarr;</Button>
-        <Button href="/investors/structure" variant="secondary">&larr; Corporate Structure</Button>
-      </div>
-    </div>
-  </Section>
+  <InvestorNav current="market" />
 
 </Layout>

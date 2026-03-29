@@ -4,7 +4,8 @@ import Section from '../../components/Section.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import Card from '../../components/Card.astro';
 import Badge from '../../components/Badge.astro';
-import Button from '../../components/Button.astro';
+import InvestorBreadcrumb from '../../components/InvestorBreadcrumb.astro';
+import InvestorNav from '../../components/InvestorNav.astro';
 
 const commanders = [
   { abbr: 'HC', name: 'Health Commander', question: 'Am I well enough to do what I\'m trying to do?', variant: 'warm' as const },
@@ -18,7 +19,7 @@ const commanders = [
 
 const moats = [
   { title: 'Architecture Moat', description: 'Four memory layers designed for federation from day one. The schema for Layer 1 was designed with Layer 4 in mind.' },
-  { title: 'Privacy Moat', description: 'Zero telemetry, local-first, compile-time plugin security. In a post-ClawHavoc world, this is a defensible position.' },
+  { title: 'Privacy Moat', description: 'Zero telemetry, local-first, compile-time plugin security, APP 8 privacy compliance. As AI privacy regulation increases globally, this is a defensible position.' },
   { title: 'Context Moat', description: 'Session intelligence across ALL AI tools — not locked to one vendor. Cross-tool context is a network effect.' },
   { title: 'Switching Cost Moat', description: 'Your vault grows more valuable every month. 6 months of institutional knowledge is hard to rebuild elsewhere.' },
 ];
@@ -26,11 +27,13 @@ const moats = [
 
 <Layout title="Product Vision - Neural Commander Investors">
 
+  <InvestorBreadcrumb current="Product Vision" />
+
   <!-- Hero -->
-  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+  <section class="pt-8 sm:pt-12 pb-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-5xl mx-auto text-center">
-      <Badge variant="gold" class="mb-8">Product Vision</Badge>
-      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+      <Badge variant="gold-strong" size="lg" class="mb-8">Product Vision</Badge>
+      <h1 class="font-display text-5xl sm:text-6xl shimmer-text leading-[1.08] mb-6">
         The AI basestation that runs on your hardware
       </h1>
       <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
@@ -49,7 +52,7 @@ const moats = [
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
       <Card>
         <div class="text-3xl font-display text-nc-warm mb-2">$60B+</div>
-        <p class="text-nc-fg-dim text-sm">Context loss market. Developers lose 10+ hrs/month re-explaining context to AI tools (IDC).</p>
+        <p class="text-nc-fg-dim text-sm">Context loss market. Developers lose 10+ hrs/month re-explaining context to AI tools (estimated, IDC 2024).</p>
       </Card>
       <Card>
         <div class="text-3xl font-display text-nc-warm mb-2">73.8M</div>
@@ -73,13 +76,16 @@ const moats = [
         <div class="flex items-center gap-3 mb-4">
           <Badge variant="accent">Ships at Launch</Badge>
           <h3 class="text-nc-fg font-display text-xl">NC Community Edition</h3>
-          <span class="text-nc-fg-muted font-mono text-xs">Free, Apache 2.0</span>
+          <span class="text-nc-fg-muted font-mono text-xs">Free forever</span>
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
           <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> NC Core Infrastructure (daemon, vault, session intelligence)</p>
-          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Commander Framework (base interface)</p>
-          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Agent Interface (Telegram + CLI)</p>
-          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Provider Gateway (Ollama local, zero telemetry)</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> All 7 commanders at base tier</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Telegram + CLI + TUI interfaces</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Provider Gateway (PicoLM local + Ollama + 1 cloud provider)</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Email Intelligence (basic classification)</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> 3 projects, 1 email account, 1 vault</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Zero telemetry, runs entirely on your hardware</p>
         </div>
       </div>
 
@@ -87,7 +93,7 @@ const moats = [
         <div class="flex items-center gap-3 mb-4">
           <Badge variant="accent">Ships at Launch</Badge>
           <h3 class="text-nc-fg font-display text-xl">Email Intelligence</h3>
-          <span class="text-nc-fg-muted font-mono text-xs">Included in CE, Apache 2.0</span>
+          <span class="text-nc-fg-muted font-mono text-xs">Included in Community Edition</span>
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
           <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> IMAP sync with 4Q classification</p>
@@ -105,25 +111,12 @@ const moats = [
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
           <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-gold">&#9654;</span> NC Entities (multi-vault, cross-project intelligence)</p>
-          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-gold">&#9654;</span> Cloud-accelerated vault analysis</p>
-          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-gold">&#9654;</span> Cross-device vault sync + Vector search (Milvus)</p>
-          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-gold">&#9654;</span> Enhanced Provider Gateway (cloud routing, BYOK)</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-gold">&#9654;</span> 15 projects, 15 email accounts, 15 vaults</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-gold">&#9654;</span> 5 cloud providers (BYOK), AI Reply, priority support</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-gold">&#9654;</span> Provider Gateway cloud routing + PicoLM</p>
         </div>
       </div>
 
-      <div class="rounded-xl border border-nc-border bg-nc-surface p-6 sm:p-8">
-        <div class="flex items-center gap-3 mb-4">
-          <Badge variant="dim">Future</Badge>
-          <h3 class="text-nc-fg font-display text-xl">SC Pro</h3>
-          <span class="text-nc-fg-muted font-mono text-xs">Add-on to NC Pro</span>
-        </div>
-        <div class="grid sm:grid-cols-2 gap-3">
-          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-fg-muted">&#9654;</span> Full GUI desktop application</p>
-          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-fg-muted">&#9654;</span> Seven-commander event bus integration</p>
-          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-fg-muted">&#9654;</span> Cross-commander synthesis + briefing compositor</p>
-          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-fg-muted">&#9654;</span> Jira + Calendar integration</p>
-        </div>
-      </div>
     </div>
   </Section>
 
@@ -202,15 +195,6 @@ const moats = [
     </div>
   </Section>
 
-  <!-- Navigation -->
-  <Section>
-    <div class="max-w-3xl mx-auto text-center">
-      <h2 class="font-display text-3xl text-nc-fg mb-8">Continue reading</h2>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <Button href="/investors/financials" variant="primary">Financial Model &rarr;</Button>
-        <Button href="/investors" variant="secondary">&larr; Back to Portal</Button>
-      </div>
-    </div>
-  </Section>
+  <InvestorNav current="vision" />
 
 </Layout>

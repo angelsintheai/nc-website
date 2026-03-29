@@ -4,7 +4,8 @@ import Section from '../../components/Section.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import Card from '../../components/Card.astro';
 import Badge from '../../components/Badge.astro';
-import Button from '../../components/Button.astro';
+import InvestorBreadcrumb from '../../components/InvestorBreadcrumb.astro';
+import InvestorNav from '../../components/InvestorNav.astro';
 
 const projections = [
   { month: '3', pro: '40', team: '5', mrr: '$575', arr: '$6,900' },
@@ -27,12 +28,14 @@ const milestones = [
 
 <Layout title="Financial Model - Neural Commander Investors">
 
+  <InvestorBreadcrumb current="Financial Model" />
+
   <!-- Hero -->
-  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+  <section class="pt-8 sm:pt-12 pb-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-5xl mx-auto text-center">
-      <Badge variant="gold" class="mb-8">Financial Model</Badge>
-      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
-        BYOK economics: 93-96% gross margins
+      <Badge variant="gold-strong" size="lg" class="mb-8">Financial Model</Badge>
+      <h1 class="font-display text-5xl sm:text-6xl shimmer-text leading-[1.08] mb-6">
+        BYOK economics: zero inference costs
       </h1>
       <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
         Users bring their own API keys. NC processes intelligence locally. Zero inference costs.
@@ -44,12 +47,12 @@ const milestones = [
   <!-- Revenue Model -->
   <Section dark>
     <SectionHeader eyebrow="Revenue" title="Pricing tiers" />
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
       <Card>
         <h3 class="text-nc-fg font-mono text-sm font-semibold uppercase tracking-wider mb-2">Community</h3>
         <div class="text-3xl font-display text-nc-fg mb-1">Free</div>
-        <p class="text-nc-fg-muted text-xs mb-3">forever, Apache 2.0</p>
-        <p class="text-nc-fg-dim text-sm">NC Core, Email Intelligence, Provider Gateway (Ollama), Telegram + CLI + TUI</p>
+        <p class="text-nc-fg-muted text-xs mb-3">forever</p>
+        <p class="text-nc-fg-dim text-sm">All 7 commanders (base), Email Intelligence, Provider Gateway (Ollama), Telegram + CLI + TUI</p>
       </Card>
       <Card>
         <div class="flex items-center justify-between mb-2">
@@ -58,19 +61,13 @@ const milestones = [
         </div>
         <div class="text-3xl font-display text-nc-fg mb-1">$19<span class="text-nc-fg-dim text-lg">/mo</span></div>
         <p class="text-nc-fg-muted text-xs mb-3">$16.15/mo annual (15% off)</p>
-        <p class="text-nc-fg-dim text-sm">Multi-entity vaults, cloud sync, vector search, multi-persona, PII gate</p>
+        <p class="text-nc-fg-dim text-sm">Full commander intelligence, 15 projects/15 emails/15 vaults, 5 providers, AI Reply, priority support</p>
       </Card>
       <Card>
         <h3 class="text-nc-fg font-mono text-sm font-semibold uppercase tracking-wider mb-2">Team</h3>
         <div class="text-3xl font-display text-nc-fg mb-1">$19<span class="text-nc-fg-dim text-lg">/user/mo</span></div>
         <p class="text-nc-fg-muted text-xs mb-3">5+ seats, $16.15 annual</p>
         <p class="text-nc-fg-dim text-sm">Shared context (L3), centralised vault, admin dashboard, SSO</p>
-      </Card>
-      <Card>
-        <h3 class="text-nc-fg font-mono text-sm font-semibold uppercase tracking-wider mb-2">Enterprise</h3>
-        <div class="text-3xl font-display text-nc-fg mb-1">Custom</div>
-        <p class="text-nc-fg-muted text-xs mb-3">&nbsp;</p>
-        <p class="text-nc-fg-dim text-sm">On-prem, custom integrations, SLA, dedicated support</p>
       </Card>
     </div>
   </Section>
@@ -80,14 +77,14 @@ const milestones = [
     <SectionHeader eyebrow="Unit Economics" title="Why BYOK = best economics in dev tools" />
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
       <div class="text-center">
-        <div class="text-4xl font-display text-nc-accent mb-2">93-96%</div>
-        <div class="text-nc-fg font-medium text-sm">Gross Margin</div>
-        <div class="text-nc-fg-muted text-xs">Zero inference costs</div>
+        <div class="text-4xl font-display text-nc-accent mb-2">$0</div>
+        <div class="text-nc-fg font-medium text-sm">Inference Cost</div>
+        <div class="text-nc-fg-muted text-xs">BYOK model</div>
       </div>
       <div class="text-center">
-        <div class="text-4xl font-display text-nc-accent mb-2">>25x</div>
+        <div class="text-4xl font-display text-nc-accent mb-2">Proj. >25x</div>
         <div class="text-nc-fg font-medium text-sm">LTV:CAC</div>
-        <div class="text-nc-fg-muted text-xs">Organic acquisition</div>
+        <div class="text-nc-fg-muted text-xs">projected, organic</div>
       </div>
       <div class="text-center">
         <div class="text-4xl font-display text-nc-accent mb-2">$408</div>
@@ -101,7 +98,7 @@ const milestones = [
       </div>
     </div>
     <p class="text-center text-nc-fg-muted text-sm mt-8">
-      Monthly churn estimate: 5% (conservative for dev tools). Payback period: &lt;1 month.
+      Projected monthly churn: 5% (conservative for dev tools). Payback period: &lt;1 month.
     </p>
   </Section>
 
@@ -110,10 +107,10 @@ const milestones = [
     <SectionHeader
       eyebrow="Projections"
       title="Organic growth projections"
-      subtitle="No paid marketing. Community-driven adoption via Apache 2.0 core + developer relations."
+      subtitle="No paid marketing. Community-driven adoption via free Community Edition + developer relations."
     />
     <div class="max-w-3xl mx-auto">
-      <div class="rounded-xl bg-nc-elevated border border-nc-border overflow-hidden">
+      <div class="rounded-xl bg-nc-elevated border border-nc-border overflow-x-auto">
         <table class="w-full text-sm">
           <thead>
             <tr class="border-b border-nc-border">
@@ -138,9 +135,9 @@ const milestones = [
         </table>
       </div>
       <div class="mt-6 space-y-2 text-nc-fg-muted text-sm">
-        <p>Break-even: ~Month 15-18 at ~350 paid users (organic only)</p>
-        <p>Path to $10K MRR: Month 6-9 with Foundation 100 + organic growth</p>
-        <p>Path to $50K MRR: Month 18-24 with enterprise pilots</p>
+        <p>Projected break-even: ~Month 15-18 at ~350 paid users (organic only)</p>
+        <p>Projected path to $10K MRR: Month 6-9 with Foundation 100 + organic growth</p>
+        <p>Projected path to $50K MRR: Month 18-24 with enterprise pilots</p>
       </div>
     </div>
   </Section>
@@ -151,8 +148,8 @@ const milestones = [
     <div class="grid sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
       <div>
         <Card>
-          <h3 class="text-nc-fg font-mono text-sm font-semibold uppercase tracking-wider mb-4">$150K SAFE</h3>
-          <p class="text-nc-fg-dim text-sm mb-4">Uncapped or $1.5-2.5M cap, negotiable</p>
+          <h3 class="text-nc-fg font-mono text-sm font-semibold uppercase tracking-wider mb-4">$250K SAFE</h3>
+          <p class="text-nc-fg-dim text-sm mb-4">$2.5M-$5M cap, negotiable</p>
           <div class="space-y-3">
             <div class="flex justify-between text-sm">
               <span class="text-nc-fg-dim">Engineering</span>
@@ -182,16 +179,24 @@ const milestones = [
           <h3 class="text-nc-fg font-mono text-sm font-semibold uppercase tracking-wider mb-4">Non-Dilutive Leverage</h3>
           <div class="space-y-4">
             <div>
-              <p class="text-nc-fg font-medium text-sm">NSW MVP Ventures</p>
-              <p class="text-nc-fg-dim text-sm">Up to $25K matching grant</p>
+              <p class="text-nc-fg font-medium text-sm">ESIC Tax Offset</p>
+              <p class="text-nc-fg-dim text-sm">20% of investment (~$50K offset on $250K)</p>
             </div>
             <div>
-              <p class="text-nc-fg font-medium text-sm">R&D Tax Incentive (43.5%)</p>
-              <p class="text-nc-fg-dim text-sm">~$65K on eligible R&D spend</p>
+              <p class="text-nc-fg font-medium text-sm">ESIC CGT Exemption</p>
+              <p class="text-nc-fg-dim text-sm">Zero CGT for 10 years (investors)</p>
+            </div>
+            <div>
+              <p class="text-nc-fg font-medium text-sm">NSW MVP Ventures</p>
+              <p class="text-nc-fg-dim text-sm">Up to $50K matching grant (NC)</p>
+            </div>
+            <div>
+              <p class="text-nc-fg font-medium text-sm">R&D Tax Incentive</p>
+              <p class="text-nc-fg-dim text-sm">43.5% refundable offset on eligible R&D (NC)</p>
             </div>
             <div class="pt-4 border-t border-nc-border">
-              <p class="text-nc-accent font-medium text-sm">Effective deployment:</p>
-              <p class="text-nc-fg font-display text-2xl">$150K &rarr; ~$240K</p>
+              <p class="text-nc-accent font-medium text-sm">Combined leverage:</p>
+              <p class="text-nc-fg font-display text-lg">$250K raise supports ~$335K total funding</p>
             </div>
           </div>
         </Card>
@@ -206,7 +211,7 @@ const milestones = [
   <Section dark>
     <SectionHeader eyebrow="Milestones" title="Revenue validation checkpoints" />
     <div class="max-w-3xl mx-auto">
-      <div class="rounded-xl bg-nc-elevated border border-nc-border overflow-hidden">
+      <div class="rounded-xl bg-nc-elevated border border-nc-border overflow-x-auto">
         <table class="w-full text-sm">
           <thead>
             <tr class="border-b border-nc-border">
@@ -237,7 +242,7 @@ const milestones = [
       </Card>
       <Card>
         <div class="text-nc-accent font-mono text-lg font-bold mb-2">2</div>
-        <p class="text-nc-fg-dim text-sm">Technical risk is de-risked: 175K+ lines of working Go code, 1,500+ tests</p>
+        <p class="text-nc-fg-dim text-sm">Technical risk is de-risked: 200K+ lines of working Go code, 1,500+ tests</p>
       </Card>
       <Card>
         <div class="text-nc-accent font-mono text-lg font-bold mb-2">3</div>
@@ -253,20 +258,11 @@ const milestones = [
       </Card>
       <Card>
         <div class="text-nc-accent font-mono text-lg font-bold mb-2">6</div>
-        <p class="text-nc-fg-dim text-sm">Open core model: community drives adoption, Pro drives revenue</p>
+        <p class="text-nc-fg-dim text-sm">ESIC-eligible: 20% tax offset + 10-year CGT exemption. Free tier drives adoption, Pro drives revenue</p>
       </Card>
     </div>
   </Section>
 
-  <!-- Navigation -->
-  <Section dark>
-    <div class="max-w-3xl mx-auto text-center">
-      <h2 class="font-display text-3xl text-nc-fg mb-8">Continue reading</h2>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <Button href="/investors/structure" variant="primary">Corporate Structure &rarr;</Button>
-        <Button href="/investors/vision" variant="secondary">&larr; Product Vision</Button>
-      </div>
-    </div>
-  </Section>
+  <InvestorNav current="financials" />
 
 </Layout>

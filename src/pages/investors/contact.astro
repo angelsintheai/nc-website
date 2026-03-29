@@ -4,16 +4,19 @@ import Section from '../../components/Section.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import Card from '../../components/Card.astro';
 import Badge from '../../components/Badge.astro';
-import Button from '../../components/Button.astro';
+import InvestorBreadcrumb from '../../components/InvestorBreadcrumb.astro';
+import InvestorNav from '../../components/InvestorNav.astro';
 ---
 
 <Layout title="Contact - Neural Commander Investors">
 
+  <InvestorBreadcrumb current="Contact" />
+
   <!-- Hero -->
-  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+  <section class="pt-8 sm:pt-12 pb-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-5xl mx-auto text-center">
-      <Badge variant="gold" class="mb-8">Contact</Badge>
-      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+      <Badge variant="gold-strong" size="lg" class="mb-8">Contact</Badge>
+      <h1 class="font-display text-5xl sm:text-6xl shimmer-text leading-[1.08] mb-6">
         Let's talk
       </h1>
       <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
@@ -29,8 +32,8 @@ import Button from '../../components/Button.astro';
       <Card>
         <h3 class="text-nc-fg font-mono text-sm font-semibold uppercase tracking-wider mb-4">Email</h3>
         <p class="text-nc-fg-dim text-sm mb-2">For investor inquiries:</p>
-        <a href="mailto:bradley@artilect.ventures" class="text-nc-accent hover:text-nc-fg transition-colors text-sm">
-          bradley@artilect.ventures
+        <a href="mailto:investors@neuralcommander.ai" class="text-nc-accent hover:text-nc-fg transition-colors text-sm">
+          investors@neuralcommander.ai
         </a>
       </Card>
       <Card>
@@ -62,12 +65,12 @@ import Button from '../../components/Button.astro';
           </p>
           <p>
             He built Neural Commander to solve his own context loss problem across 37+ active projects.
-            175K+ lines of production Go written using AI-assisted parallel development — dedicated Claude
-            Code sessions for each commander domain as a prototype for the seven-commander architecture.
+            200K+ lines of production Go written using AI-assisted parallel development — seven commander
+            soul files maintained as a lived prototype before a single line of Go was written.
           </p>
           <div class="flex flex-wrap gap-2 pt-2">
-            <Badge variant="accent">UTS Alumnus</Badge>
-            <Badge variant="gold">1st Place UTS Startups AI 2025</Badge>
+            <Badge variant="accent">UTS</Badge>
+            <Badge variant="gold">Winner, UTS Startups AI Pitch Night 2025</Badge>
             <Badge variant="dim">AI Sydney Founder</Badge>
             <Badge variant="dim">Australian Institute of AI</Badge>
           </div>
@@ -86,7 +89,7 @@ import Button from '../../components/Button.astro';
       </Card>
       <Card>
         <h3 class="text-nc-fg font-medium mb-3">Pre-seed terms</h3>
-        <p class="text-nc-fg-dim text-sm">$150K SAFE with $1.5-2.5M valuation cap (negotiable). Non-dilutive leverage via NSW MVP Ventures + R&D Tax Incentive extends every dollar by ~60%.</p>
+        <p class="text-nc-fg-dim text-sm">$250K SAFE with $2.5M-$5M valuation cap (negotiable). ESIC-eligible: 20% tax offset + 10-year CGT exemption. Non-dilutive leverage via NSW MVP ($50K) + RDTI (43.5%) — $250K raise supports ~$335K total funding.</p>
       </Card>
       <Card>
         <h3 class="text-nc-fg font-medium mb-3">Timeline</h3>
@@ -94,7 +97,7 @@ import Button from '../../components/Button.astro';
       </Card>
       <Card>
         <h3 class="text-nc-fg font-medium mb-3">Due diligence</h3>
-        <p class="text-nc-fg-dim text-sm">Full technical demo, codebase walkthrough, financial model, and legal documentation available upon request. 175K+ lines of working Go code — this is not a slide deck.</p>
+        <p class="text-nc-fg-dim text-sm">Full technical demo, codebase walkthrough, financial model, and legal documentation available upon request. 200K+ lines of working Go code — this is not a slide deck.</p>
       </Card>
     </div>
   </Section>
@@ -103,43 +106,20 @@ import Button from '../../components/Button.astro';
   <Section>
     <SectionHeader eyebrow="Legal Entity" title="Company details" />
     <div class="max-w-3xl mx-auto">
-      <div class="grid sm:grid-cols-2 gap-6">
-        <Card>
-          <div class="flex items-center gap-3 mb-3">
-            <Badge variant="accent">IP Holder</Badge>
-          </div>
-          <h3 class="text-nc-fg font-medium mb-2">Artilect Ventures Pty Ltd</h3>
-          <div class="space-y-1 text-nc-fg-dim text-sm">
-            <p>Sydney, New South Wales, Australia</p>
-            <p>Holds all Neural Commander IP</p>
-            <p>Patent-pending architectures + trademarks</p>
-          </div>
-        </Card>
-        <Card>
-          <div class="flex items-center gap-3 mb-3">
-            <Badge variant="gold">Operating Co.</Badge>
-          </div>
-          <h3 class="text-nc-fg font-medium mb-2">Neural Commander Pty Ltd</h3>
-          <div class="space-y-1 text-nc-fg-dim text-sm">
-            <p>Sydney, New South Wales, Australia</p>
-            <p>Builds, ships, and sells the product</p>
-            <p>Revenue-generating entity for investors</p>
-          </div>
-        </Card>
-      </div>
+      <Card>
+        <div class="flex items-center gap-3 mb-3">
+          <Badge variant="accent">Investment Entity</Badge>
+        </div>
+        <h3 class="text-nc-fg font-medium mb-2">Neural Commander Pty Ltd</h3>
+        <div class="space-y-1 text-nc-fg-dim text-sm">
+          <p>Sydney, New South Wales, Australia</p>
+          <p>Owns all IP, code, brand, and customer relationships</p>
+          <p>ESIC-eligible for investor tax benefits</p>
+        </div>
+      </Card>
     </div>
   </Section>
 
-  <!-- CTA -->
-  <Section dark>
-    <div class="max-w-3xl mx-auto text-center">
-      <h2 class="font-display text-3xl text-nc-fg mb-4">Ready to learn more?</h2>
-      <p class="text-nc-fg-dim mb-8">Download the one-pager or explore the full investor portal.</p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <Button href="/investors/one-pager" variant="primary">One-Pager &rarr;</Button>
-        <Button href="/investors" variant="secondary">&larr; Back to Portal</Button>
-      </div>
-    </div>
-  </Section>
+  <InvestorNav current="contact" />
 
 </Layout>

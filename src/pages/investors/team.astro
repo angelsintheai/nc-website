@@ -4,17 +4,18 @@ import Section from '../../components/Section.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import Card from '../../components/Card.astro';
 import Badge from '../../components/Badge.astro';
-import Button from '../../components/Button.astro';
+import InvestorBreadcrumb from '../../components/InvestorBreadcrumb.astro';
+import InvestorNav from '../../components/InvestorNav.astro';
 
 const credentials = [
   '35+ years computing (started 1982)',
-  '1st Place, UTS Startups AI Pitch Competition 2025',
-  'UTS Alumnus',
+  'Winner, UTS Startups AI Pitch Night (November 2025)',
+  'UTS (Diploma of IT Professional Practice)',
   'Founder, AI Sydney (community)',
   'Founder, Australian Institute of AI Pty Ltd',
-  'Founder, Augmentium AI Pty Ltd',
+  'Sole Director, Neural Commander Pty Ltd',
   'Founder, Business Marketing Systems (since 2009)',
-  'Built 175K+ lines of Go using AI-assisted parallel development',
+  'Built 200K+ lines of Go using AI-assisted parallel development',
 ];
 
 const founderFit = [
@@ -28,7 +29,7 @@ const founderFit = [
   },
   {
     title: 'Builder mentality',
-    description: '175K+ lines of production Go written with AI-assisted parallel development. Dedicated Claude Code sessions for each commander domain as a prototype for the seven-commander architecture.',
+    description: '200K+ lines of production Go written with AI-assisted parallel development. Seven commander soul files maintained as a lived prototype before a single line of Go was written.',
   },
   {
     title: 'Community experience',
@@ -37,19 +38,21 @@ const founderFit = [
 ];
 
 const hiringPlan = [
-  { role: 'Go Developer', timing: 'Month 2', focus: 'Commander framework, event bus, financial integrations' },
-  { role: 'Frontend / Desktop Engineer', timing: 'Month 4', focus: 'SC Pro GUI, dashboard, analytics' },
-  { role: 'Developer Advocate', timing: 'Month 3', focus: 'Documentation, community, content marketing' },
+  { role: 'Go Developer', timing: 'Month 3', focus: 'Commander framework, email depth, testing' },
+  { role: 'Frontend / Desktop Engineer', timing: 'Month 5-6', focus: 'Desktop GUI (Tauri v2 + SolidJS)' },
+  { role: 'Developer Advocate', timing: 'Month 3-4', focus: 'Documentation, community, content marketing' },
 ];
 ---
 
 <Layout title="Team - Neural Commander Investors">
 
+  <InvestorBreadcrumb current="Team" />
+
   <!-- Hero -->
-  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+  <section class="pt-8 sm:pt-12 pb-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-5xl mx-auto text-center">
-      <Badge variant="gold" class="mb-8">Team</Badge>
-      <h1 class="font-display text-5xl sm:text-6xl text-nc-fg leading-[1.08] mb-6">
+      <Badge variant="gold-strong" size="lg" class="mb-8">Team</Badge>
+      <h1 class="font-display text-5xl sm:text-6xl shimmer-text leading-[1.08] mb-6">
         Founder & team
       </h1>
     </div>
@@ -74,7 +77,7 @@ const hiringPlan = [
         <Card>
           <h3 class="text-nc-fg font-mono text-sm font-semibold mb-2">Contact</h3>
           <p class="text-nc-fg-dim text-sm">
-            <a href="mailto:bradley@artilect.ventures" class="text-nc-accent hover:text-nc-fg">bradley@artilect.ventures</a>
+            <a href="mailto:bradley@neuralcommander.ai" class="text-nc-accent hover:text-nc-fg">bradley@neuralcommander.ai</a>
           </p>
         </Card>
         <Card>
@@ -86,7 +89,7 @@ const hiringPlan = [
         </Card>
         <Card>
           <h3 class="text-nc-fg font-mono text-sm font-semibold mb-2">Company</h3>
-          <p class="text-nc-fg-dim text-sm">Artilect Ventures Pty Ltd<br/>Sydney, Australia</p>
+          <p class="text-nc-fg-dim text-sm">Neural Commander Pty Ltd<br/>Sydney, Australia</p>
         </Card>
       </div>
     </div>
@@ -132,14 +135,6 @@ const hiringPlan = [
     </div>
   </Section>
 
-  <!-- Navigation -->
-  <Section>
-    <div class="max-w-3xl mx-auto text-center">
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <Button href="/investors/faq" variant="primary">FAQ &rarr;</Button>
-        <Button href="/investors" variant="secondary">&larr; Back to Portal</Button>
-      </div>
-    </div>
-  </Section>
+  <InvestorNav current="team" />
 
 </Layout>

@@ -1,0 +1,40 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  current: string;
+}
+
+const { current } = Astro.props;
+
+const pages = [
+  { slug: 'one-pager', label: 'One-Pager' },
+  { slug: 'vision', label: 'Vision' },
+  { slug: 'financials', label: 'Financials' },
+  { slug: 'market', label: 'Market' },
+  { slug: 'team', label: 'Team' },
+  { slug: 'faq', label: 'FAQ' },
+  { slug: 'contact', label: 'Contact' },
+];
+
+const idx = pages.findIndex((p) => p.slug === current);
+const prev = pages[(idx - 1 + pages.length) % pages.length];
+const next = pages[(idx + 1) % pages.length];
+---
+
+<section class="py-16 px-4 sm:px-6 lg:px-8 border-t border-nc-border">
+  <div class="max-w-3xl mx-auto flex items-center justify-between">
+    <Button href={`/investors/${prev.slug}`} variant="secondary">
+      &larr; {prev.label}
+    </Button>
+    <a
+      href="/investors"
+      class="text-nc-fg-dim hover:text-nc-fg text-sm font-mono transition-colors hidden sm:inline"
+    >
+      Investor Portal
+    </a>
+    <Button href={`/investors/${next.slug}`} variant="primary">
+      {next.label} &rarr;
+    </Button>
+  </div>
+</section>

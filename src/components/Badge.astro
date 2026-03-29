@@ -1,15 +1,17 @@
 ---
 interface Props {
-  variant?: 'accent' | 'warm' | 'gold' | 'dim' | 'hc' | 'sc' | 'fc' | 'pc' | 'rc' | 'wc' | 'kc';
+  variant?: 'accent' | 'warm' | 'gold' | 'gold-strong' | 'dim' | 'hc' | 'sc' | 'fc' | 'pc' | 'rc' | 'wc' | 'kc';
+  size?: 'sm' | 'lg';
   class?: string;
 }
 
-const { variant = 'accent', class: className = '' } = Astro.props;
+const { variant = 'accent', size = 'sm', class: className = '' } = Astro.props;
 
 const variantClasses: Record<string, string> = {
   accent: 'bg-nc-accent/10 text-nc-accent border-nc-accent/20',
   warm: 'bg-nc-warm/10 text-nc-warm border-nc-warm/20',
   gold: 'bg-nc-gold/10 text-nc-gold border-nc-gold/20',
+  'gold-strong': 'bg-nc-gold/25 text-nc-gold border-nc-gold/50',
   dim: 'bg-nc-fg-muted/10 text-nc-fg-dim border-nc-fg-muted/20',
   hc: 'bg-nc-hc/10 text-nc-hc border-nc-hc/20',
   sc: 'bg-nc-sc/10 text-nc-sc border-nc-sc/20',
@@ -19,11 +21,17 @@ const variantClasses: Record<string, string> = {
   wc: 'bg-nc-wc/10 text-nc-wc border-nc-wc/20',
   kc: 'bg-nc-kc/10 text-nc-kc border-nc-kc/20',
 };
+
+const sizeClasses: Record<string, string> = {
+  sm: 'px-3 py-1 text-xs',
+  lg: 'px-6 py-2 text-sm',
+};
 ---
 
 <span
   class:list={[
-    'inline-flex items-center px-3 py-1 rounded-full text-xs font-mono border',
+    'inline-flex items-center rounded-full font-mono border',
+    sizeClasses[size],
     variantClasses[variant],
     className,
   ]}
