@@ -18,7 +18,7 @@ export const tiers: PricingTier[] = [
     description: 'All 7 commanders on your hardware. Free forever.',
     features: [
       'NC Core Infrastructure (daemon, vault, provenance chain)',
-      'Provider Gateway (PicoLM + Ollama + Anthropic, 3 providers)',
+      'Provider Gateway (PicoLM + Ollama + Anthropic + Groq, 4 providers)',
       'All 7 commanders with base features',
       'Email Intelligence (IMAP sync, 4Q classification, PII vault — 2 accounts)',
       'Document Attestation (sign + verify + chain-verify)',
@@ -135,6 +135,6 @@ export const faqs = [
   },
   {
     q: 'What\'s the difference between Community and Pro?',
-    a: 'Community gives you all seven commanders with base features, 5 projects, 2 email accounts, 2 vaults, and 3 AI providers. Pro unlocks full commander intelligence (advanced analysis, proactive recommendations, deep integrations), raises limits to 15/15/15/5, adds Groq and OpenRouter to the Provider Gateway, and includes AI Reply for email.',
+    a: 'Community gives you all seven commanders with base features, 5 projects, 2 email accounts, 2 vaults, and 4 AI providers. Pro unlocks full commander intelligence (advanced analysis, proactive recommendations, deep integrations), raises limits to 15/15/15/5, adds Groq and OpenRouter to the Provider Gateway, and includes AI Reply for email.',
   },
 ];

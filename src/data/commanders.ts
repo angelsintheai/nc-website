@@ -1,5 +1,6 @@
 export interface Commander {
   abbr: string;
+  firstName: string;
   name: string;
   question: string;
   description: string;
@@ -18,6 +19,7 @@ export interface Commander {
 export const commanders: Commander[] = [
   {
     abbr: 'HC',
+    firstName: 'Hakim',
     name: 'Health Commander',
     question: 'Am I well enough to do what I\'m trying to do?',
     description: 'Energy pattern tracking, appointment reminders, medication alerts, recovery monitoring. Overrides all other commanders.',
@@ -33,12 +35,13 @@ export const commanders: Commander[] = [
     actions: 'Energy-based scheduling, recovery alerts, appointment prep',
     insight: 'Priority: HIGHEST — HC overrides all other commanders. "You can\'t build an empire from a hospital bed."',
     status: 'Shipping',
-    statusLabel: 'Shipping April 28th',
+    statusLabel: 'Shipping',
     variant: 'hc',
     color: 'nc-hc',
   },
   {
     abbr: 'SC',
+    firstName: 'Claudette',
     name: 'Strategic Commander',
     question: 'What should I do right now and why?',
     description: 'Priority decisions, resource allocation, goal tracking, weekly reviews. Synthesises from all other commanders.',
@@ -55,12 +58,13 @@ export const commanders: Commander[] = [
     actions: 'Priority recommendations, schedule suggestions, avoidance alerts',
     insight: 'SC doesn\'t own primary data — it synthesises from all others. "Even though WC says BTC is at a buy signal, FC says you can\'t afford it and PC says you should be focused on PokeTrader v2 delivery."',
     status: 'Shipping',
-    statusLabel: 'Shipping April 28th',
+    statusLabel: 'Shipping',
     variant: 'sc',
     color: 'nc-sc',
   },
   {
     abbr: 'FC',
+    firstName: 'Farida',
     name: 'Finances Commander',
     question: 'Can I afford this and am I meeting my obligations?',
     description: 'Cash flow projection, expense tracking, invoice aging, burn rate, runway calculation, tax compliance.',
@@ -77,12 +81,13 @@ export const commanders: Commander[] = [
     actions: '"Pay this bill", "Chase this invoice", "You can\'t afford that", forecasts',
     insight: 'Has sub-module: Compliance & Governance (17+ entities, ASIC, tax deadlines).',
     status: 'Shipping',
-    statusLabel: 'Shipping April 28th',
+    statusLabel: 'Shipping',
     variant: 'fc',
     color: 'nc-fc',
   },
   {
     abbr: 'PC',
+    firstName: 'Kai',
     name: 'Projects Commander',
     question: 'Are my projects healthy and am I making progress?',
     description: 'Project inactivity detection, dependency chain analysis, velocity tracking, milestone risk scoring.',
@@ -98,12 +103,13 @@ export const commanders: Commander[] = [
     actions: 'Status updates, blocker alerts, velocity reports',
     insight: 'Alert threshold: project inactive >14 days. PC tracks execution; SC decides priority.',
     status: 'Shipping',
-    statusLabel: 'Shipping April 28th',
+    statusLabel: 'Shipping',
     variant: 'pc',
     color: 'nc-pc',
   },
   {
     abbr: 'RC',
+    firstName: 'Raya',
     name: 'Relationships Commander',
     question: 'Who matters and what do they need from me?',
     description: 'Relationship health scoring, decay detection, meeting pre-briefs, warm intro mapping, sentiment analysis.',
@@ -120,12 +126,13 @@ export const commanders: Commander[] = [
     actions: 'Draft birthday notes, touchpoint suggestions, meeting pre-briefs',
     insight: 'Alert threshold: relationship decay >30 days. RC feeds directly into SC meeting prep.',
     status: 'Shipping',
-    statusLabel: 'Shipping April 28th',
+    statusLabel: 'Shipping',
     variant: 'rc',
     color: 'nc-rc',
   },
   {
     abbr: 'WC',
+    firstName: 'Zara',
     name: 'Wealth Commander',
     question: 'What are my assets worth and what should I change?',
     description: 'Portfolio monitoring, rebalancing signals, market correlation, position tracking, wealth building strategy.',
@@ -141,12 +148,13 @@ export const commanders: Commander[] = [
     actions: 'Rebalance alerts, market event notifications',
     insight: 'Key difference from FC: FC is cash flow and operations. WC is assets and growth. Alert threshold: position +/-20% from target.',
     status: 'Shipping',
-    statusLabel: 'Shipping April 28th',
+    statusLabel: 'Shipping',
     variant: 'wc',
     color: 'nc-wc',
   },
   {
     abbr: 'KC',
+    firstName: 'Diderot',
     name: 'Knowledge Commander',
     question: 'What do I know and what should I learn?',
     description: 'Knowledge graph, document attestation, session memory, cross-project intelligence, learning recommendations.',
@@ -163,7 +171,7 @@ export const commanders: Commander[] = [
     actions: 'Knowledge summaries, learning recommendations, attestation reports, memory consolidation',
     insight: 'KC owns the persistent memory layer. Other commanders query KC for context. The attestation chain provides verifiable document provenance.',
     status: 'Shipping',
-    statusLabel: 'Shipping April 28th',
+    statusLabel: 'Shipping',
     variant: 'kc',
     color: 'nc-kc',
   },

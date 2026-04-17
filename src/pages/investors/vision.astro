@@ -8,13 +8,13 @@ import InvestorBreadcrumb from '../../components/InvestorBreadcrumb.astro';
 import InvestorNav from '../../components/InvestorNav.astro';
 
 const commanders = [
-  { abbr: 'HC', name: 'Health Commander', question: 'Am I well enough to do what I\'m trying to do?', variant: 'warm' as const },
-  { abbr: 'SC', name: 'Strategic Commander', question: 'What should I do right now and why?', variant: 'accent' as const },
-  { abbr: 'FC', name: 'Finances Commander', question: 'Can I afford this and am I meeting my obligations?', variant: 'gold' as const },
-  { abbr: 'PC', name: 'Projects Commander', question: 'Are my projects healthy and am I making progress?', variant: 'accent' as const },
-  { abbr: 'RC', name: 'Relationships Commander', question: 'Who matters and what do they need from me?', variant: 'warm' as const },
-  { abbr: 'WC', name: 'Wealth Commander', question: 'What are my assets worth and what should I change?', variant: 'gold' as const },
-  { abbr: 'KC', name: 'Knowledge Commander', question: 'What do I know and what should I learn?', variant: 'warm' as const },
+  { name: 'Health Commander', question: 'Am I well enough to do what I\'m trying to do?', variant: 'warm' as const },
+  { name: 'Strategic Commander', question: 'What should I do right now and why?', variant: 'accent' as const },
+  { name: 'Finances Commander', question: 'Can I afford this and am I meeting my obligations?', variant: 'gold' as const },
+  { name: 'Projects Commander', question: 'Are my projects healthy and am I making progress?', variant: 'accent' as const },
+  { name: 'Relationships Commander', question: 'Who matters and what do they need from me?', variant: 'warm' as const },
+  { name: 'Wealth Commander', question: 'What are my assets worth and what should I change?', variant: 'gold' as const },
+  { name: 'Knowledge Commander', question: 'What do I know and what should I learn?', variant: 'warm' as const },
 ];
 
 const moats = [
@@ -59,8 +59,8 @@ const moats = [
         <p class="text-nc-fg-dim text-sm">Global developers, 82% using AI assistants. Zero solutions preserve context AND maintain sovereignty.</p>
       </Card>
       <Card>
-        <div class="text-3xl font-display text-nc-warm mb-2">341</div>
-        <p class="text-nc-fg-dim text-sm">Malicious runtime plugins in 3 months (ClawHavoc). Cloud-dependent AI tools have a fundamental security problem.</p>
+        <div class="text-3xl font-display text-nc-warm mb-2">1,184+</div>
+        <p class="text-nc-fg-dim text-sm">Malicious skills discovered in the OpenClaw marketplace (ClawHavoc). Cloud-dependent AI tools have a fundamental security problem.</p>
       </Card>
     </div>
   </Section>
@@ -82,9 +82,9 @@ const moats = [
           <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> NC Core Infrastructure (daemon, vault, session intelligence)</p>
           <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> All 7 commanders at base tier</p>
           <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Telegram + CLI + TUI interfaces</p>
-          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Provider Gateway (PicoLM local + Ollama + 1 cloud provider)</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Provider Gateway (PicoLM + Ollama + Anthropic + Groq — 4 providers)</p>
           <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Email Intelligence (basic classification)</p>
-          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> 3 projects, 1 email account, 1 vault</p>
+          <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> 5 projects, 2 email accounts, 2 vaults, 2 entities</p>
           <p class="text-nc-fg-dim text-sm flex items-start gap-2"><span class="text-nc-accent">&#9654;</span> Zero telemetry, runs entirely on your hardware</p>
         </div>
       </div>
@@ -131,7 +131,6 @@ const moats = [
       {commanders.map((cmd) => (
         <Card>
           <div class="flex items-center gap-3 mb-3">
-            <span class="font-mono text-nc-accent text-xl font-bold">{cmd.abbr}</span>
             <Badge variant={cmd.variant}>{cmd.name}</Badge>
           </div>
           <p class="text-nc-fg-dim text-sm italic">"{cmd.question}"</p>

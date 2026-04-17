@@ -10,26 +10,26 @@ import { commanders } from '../../data/commanders';
 const eventExamples = [
   {
     event: 'cash_flow_critical',
-    from: 'FC',
-    to: 'SC',
+    from: 'Finances',
+    to: 'Strategic',
     action: '"Pause all non-revenue projects"',
   },
   {
     event: 'relationship_decaying',
-    from: 'RC',
-    to: 'SC',
+    from: 'Relationships',
+    to: 'Strategic',
     action: '"Call Sam — advisory relationship at risk"',
   },
   {
     event: 'meeting_approaching',
     from: 'Calendar',
-    to: 'RC + PC + FC',
+    to: 'Relationships + Projects + Finances',
     action: 'Unified pre-brief with relationship context, project status, and financial position',
   },
   {
     event: 'knowledge_gap_detected',
-    from: 'KC',
-    to: 'SC + PC',
+    from: 'Knowledge',
+    to: 'Strategic + Projects',
     action: '"No prior art found for this integration — schedule research spike"',
   },
 ];
@@ -80,19 +80,19 @@ const eventExamples = [
     />
     <div class="max-w-3xl mx-auto">
       <div class="flex flex-wrap items-center justify-center gap-3 font-mono text-sm">
-        <span class="px-4 py-2 rounded-lg bg-nc-hc/20 text-nc-hc border border-nc-hc/30 font-semibold">HC</span>
+        <span class="px-4 py-2 rounded-lg bg-nc-hc/20 text-nc-hc border border-nc-hc/30 font-semibold">Health</span>
         <span class="text-nc-fg-muted">&rarr;</span>
-        <span class="px-4 py-2 rounded-lg bg-nc-sc/20 text-nc-sc border border-nc-sc/30 font-semibold">SC</span>
+        <span class="px-4 py-2 rounded-lg bg-nc-sc/20 text-nc-sc border border-nc-sc/30 font-semibold">Strategic</span>
         <span class="text-nc-fg-muted">&rarr;</span>
-        <span class="px-4 py-2 rounded-lg bg-nc-fc/20 text-nc-fc border border-nc-fc/30 font-semibold">FC</span>
+        <span class="px-4 py-2 rounded-lg bg-nc-fc/20 text-nc-fc border border-nc-fc/30 font-semibold">Finances</span>
         <span class="text-nc-fg-muted">&rarr;</span>
-        <span class="px-4 py-2 rounded-lg bg-nc-pc/20 text-nc-pc border border-nc-pc/30 font-semibold">PC</span>
+        <span class="px-4 py-2 rounded-lg bg-nc-pc/20 text-nc-pc border border-nc-pc/30 font-semibold">Projects</span>
         <span class="text-nc-fg-muted">&rarr;</span>
-        <span class="px-4 py-2 rounded-lg bg-nc-rc/20 text-nc-rc border border-nc-rc/30 font-semibold">RC</span>
+        <span class="px-4 py-2 rounded-lg bg-nc-rc/20 text-nc-rc border border-nc-rc/30 font-semibold">Relationships</span>
         <span class="text-nc-fg-muted">&rarr;</span>
-        <span class="px-4 py-2 rounded-lg bg-nc-wc/20 text-nc-wc border border-nc-wc/30 font-semibold">WC</span>
+        <span class="px-4 py-2 rounded-lg bg-nc-wc/20 text-nc-wc border border-nc-wc/30 font-semibold">Wealth</span>
         <span class="text-nc-fg-muted">&rarr;</span>
-        <span class="px-4 py-2 rounded-lg bg-nc-kc/20 text-nc-kc border border-nc-kc/30 font-semibold">KC</span>
+        <span class="px-4 py-2 rounded-lg bg-nc-kc/20 text-nc-kc border border-nc-kc/30 font-semibold">Knowledge</span>
       </div>
       <p class="text-center text-nc-fg-muted text-sm mt-4">HC overrides everything. SC applies family lens. FC constrains spend. KC provides context to all.</p>
     </div>
@@ -172,7 +172,7 @@ const eventExamples = [
       {commanders.map((cmd) => (
         <div class="rounded-xl border border-nc-border bg-nc-surface p-6 sm:p-8">
           <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-6">
-            <span class={`font-mono text-3xl font-bold text-${cmd.color}`}>{cmd.abbr}</span>
+            <span class={`font-mono text-3xl font-bold text-${cmd.color}`}>{cmd.firstName}</span>
             <div class="flex-1">
               <h3 class="text-nc-fg text-xl font-display">{cmd.name}</h3>
               <p class="text-nc-fg-dim italic">"{cmd.question}"</p>

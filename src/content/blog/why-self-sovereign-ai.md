@@ -56,4 +56,4 @@ The Community Edition runs entirely on your hardware with zero cost and zero tel
 
 ---
 
-*Neural Commander is launching April 2026. [Join the waitlist](/waitlist) to get early access.*
+*Neural Commander is launching in 2026. [Join the waitlist](/waitlist) to get early access.*
