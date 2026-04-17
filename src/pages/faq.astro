@@ -1,0 +1,426 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import Card from '../components/Card.astro';
+import Badge from '../components/Badge.astro';
+import Button from '../components/Button.astro';
+
+const sections = [
+  { id: 'product', label: 'Product' },
+  { id: 'commanders', label: 'Commanders' },
+  { id: 'technology', label: 'Technology' },
+  { id: 'pricing', label: 'Pricing' },
+  { id: 'methodology', label: 'Methodology' },
+  { id: 'category', label: 'Category' },
+  { id: 'founder', label: 'Founder' },
+];
+---
+
+<Layout title="Frequently Asked Questions - Neural Commander">
+
+  <!-- Hero -->
+  <section class="pt-32 sm:pt-40 pb-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto text-center">
+      <Badge variant="accent" size="lg" class="mb-8">FAQ</Badge>
+      <h1 class="font-display text-5xl sm:text-6xl shimmer-text leading-[1.08] mb-6">
+        Frequently Asked Questions
+      </h1>
+      <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
+        Common questions about Neural Commander, the self-sovereign AI intelligence harness.
+      </p>
+    </div>
+  </section>
+
+  <!-- Section Nav -->
+  <div class="pb-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        {sections.map((s) => (
+          <a
+            href={`#${s.id}`}
+            class="px-4 py-2 rounded-lg border border-nc-border text-nc-fg-dim hover:text-nc-fg hover:border-nc-accent/40 text-sm font-mono transition-colors"
+          >
+            {s.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 1: Product -->
+  <Section dark id="product">
+    <SectionHeader eyebrow="Product" title="About Neural Commander" />
+    <div class="max-w-3xl mx-auto space-y-10">
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">What is Neural Commander?</h3>
+        <div class="text-nc-fg-dim text-sm leading-relaxed space-y-4">
+          <p>
+            Neural Commander is a self-sovereign AI intelligence harness. A Go daemon that runs on your hardware,
+            maintains persistent intelligence across seven domain-specific commanders, and provides remote access
+            via Telegram and a 14-panel terminal interface.
+          </p>
+          <p>
+            The product is structured on four axes. Commanders (WHO) are the seven personas you talk to.
+            Intelligences (HOW) are nine structured reasoning protocols that deepen how each commander thinks.
+            Adjuvants (WHAT) are sovereign external tools whose data flows into NC. Knowledge Packs (WITH WHAT
+            DEPTH) are domain-specific stack configurations from a marketplace. Each axis compounds the value
+            of the others.
+          </p>
+          <p>
+            230,000+ lines of production Go. 1,500+ tests. 95 packages. Single binary, zero runtime dependencies.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">How is this different from Claude or ChatGPT with memory?</h3>
+        <div class="text-nc-fg-dim text-sm leading-relaxed space-y-4">
+          <p>
+            They remember conversations within their own platform. NC remembers everything across all of them
+            and stores it on your hardware in an encrypted vault you control.
+          </p>
+          <p>
+            NC works across tools (Claude, Copilot, ChatGPT, Cursor), not inside one. NC stores data locally,
+            not on vendor servers. NC has seven domain-specific commanders, not a single general assistant. NC
+            routes across five AI providers including zero-dependency local inference. Switch providers, nothing
+            changes. Your intelligence persists.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">Who are the competitors?</h3>
+        <div class="text-nc-fg-dim text-sm leading-relaxed space-y-4">
+          <p>
+            No existing product combines seven-commander governance, nine structured reasoning protocols,
+            sovereign tool integration, encrypted vault, email intelligence, document attestation, and remote
+            Telegram access in a single local-first binary.
+          </p>
+          <p>
+            Adjacent products occupy different categories. OpenClaw is a message router with a runtime skill
+            marketplace (and a significant security track record including 1,184+ malicious skills in the
+            ClawHavoc incident). Cursor and Windsurf are IDE-specific. Copilot is single-session and cloud-only.
+            Notion AI and Linear are cloud knowledge tools.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">What makes NC defensible?</h3>
+        <div class="text-nc-fg-dim text-sm leading-relaxed space-y-4">
+          <p>
+            The convergence architecture. Local-first daemon, multi-commander governance, intelligence framework,
+            adjuvant ecosystem, entity-project hierarchy, satellite database pattern, compiled binary. Each layer
+            reinforces the others. Cloud vendors cannot replicate this without cannibalising their own revenue
+            model. Productivity suites cannot replicate this because they own one silo each.
+          </p>
+          <p>
+            Every Adjuvant tool connected makes every commander smarter. Every month of usage deepens persistent
+            memory. Switching costs grow with time. The architecture compounds.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">What if the big AI companies build this?</h3>
+        <p class="text-nc-fg-dim text-sm leading-relaxed">
+          Their business models require user data on their servers. A truly local-first product would cannibalise
+          their cloud infrastructure investment. NC benefits from their model improvements (better models make
+          NC's Provider Gateway more powerful) without competing for the same revenue stream. NC is infrastructure
+          underneath their models, not a replacement for them.
+        </p>
+      </div>
+
+    </div>
+  </Section>
+
+  <!-- Section 2: The Seven Commanders -->
+  <Section id="commanders">
+    <SectionHeader eyebrow="The Seven Commanders" title="Domain-specific intelligence" />
+    <div class="max-w-3xl mx-auto space-y-10">
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">Why seven commanders?</h3>
+        <div class="text-nc-fg-dim text-sm leading-relaxed space-y-4">
+          <p>Each commander owns one domain question a founder needs answered every day.</p>
+          <div class="space-y-2 mt-4">
+            <p><span class="text-nc-fg">Hakim, Health Commander:</span> "Am I well enough to do what I'm trying to do?"</p>
+            <p><span class="text-nc-fg">Claudette, Strategy Commander:</span> "What should I do right now and why?"</p>
+            <p><span class="text-nc-fg">Farida, Finances Commander:</span> "Can I afford this?"</p>
+            <p><span class="text-nc-fg">Kai, Projects Commander:</span> "Where are my projects at?"</p>
+            <p><span class="text-nc-fg">Raya, Relationships Commander:</span> "Who needs my attention?"</p>
+            <p><span class="text-nc-fg">Zara, Wealth Commander:</span> "What are my assets worth?"</p>
+            <p><span class="text-nc-fg">Diderot, Knowledge Commander:</span> "What do I know and what should I learn?"</p>
+          </div>
+          <p>Seven is the natural boundary of a founder's operational life. The structure is locked.</p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">How do the commanders work together?</h3>
+        <div class="text-nc-fg-dim text-sm leading-relaxed space-y-4">
+          <p>
+            In the Commander Room, all seven debate your priorities in real-time. Each contributes domain
+            expertise. You sit as Chairman with veto and casting vote. Farida might flag a cash risk. Kai
+            proposes a timeline. Hakim challenges whether the timeline is sustainable for your health.
+            Claudette synthesises and proposes a motion. All commanders vote.
+          </p>
+          <p>Not agents that replace you. A council that serves you.</p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">What are Intelligences?</h3>
+        <p class="text-nc-fg-dim text-sm leading-relaxed">
+          An Intelligence is a structured reasoning protocol that loads into one or more commanders' prompt
+          chains. Nine Intelligences: six Core (Email, Session, Governance, Knowledge, Prompt, Build) and
+          three Specialist (Design, Luminary, Practice). They determine how deeply each commander thinks
+          about its domain. All nine are compiled into the binary. No runtime plugin loading.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">What are Adjuvants?</h3>
+        <div class="text-nc-fg-dim text-sm leading-relaxed space-y-4">
+          <p>
+            An Adjuvant is a sovereign external tool whose structured local data flows into NC. NC reads
+            Adjuvant data from the local filesystem. NC does not write to Adjuvants, depend on them, or
+            require any Adjuvant to function. Each connected Adjuvant makes every commander smarter.
+          </p>
+          <p>
+            Adjuvants must pass the Sovereignty Filter: open source, local-first, zero telemetry, structured
+            data format, actively maintained. Launch Adjuvants: Obsidian and Super Productivity. Planned:
+            Actual Budget, hledger, Paperless-ngx, Monica PRM.
+          </p>
+          <p>Connected, not surrendered.</p>
+        </div>
+      </div>
+
+    </div>
+  </Section>
+
+  <!-- Section 3: Technology -->
+  <Section dark id="technology">
+    <SectionHeader eyebrow="Technology" title="Under the hood" />
+    <div class="max-w-3xl mx-auto space-y-10">
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">Why is NC built in Go?</h3>
+        <p class="text-nc-fg-dim text-sm leading-relaxed">
+          Single binary distribution. No runtime dependencies. Cross-compiles to Linux, macOS, and Windows.
+          For a tool that runs on your hardware with zero setup, single-binary distribution matters.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">What is the security architecture?</h3>
+        <div class="text-nc-fg-dim text-sm leading-relaxed space-y-4">
+          <p>
+            ChaCha20-Poly1305 encryption with Argon2id key derivation for the vault. Ed25519 signing with
+            SHA-256 hash chain for document attestation. PII scanning with privacy-gated provider routing.
+            Compile-time skill architecture with no runtime plugin marketplace.
+          </p>
+          <p>
+            Zero telemetry. No phone-home, no analytics, no tracking. Verifiable by network traffic analysis.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">What is the Provider Gateway?</h3>
+        <p class="text-nc-fg-dim text-sm leading-relaxed">
+          Five-provider routing chain: PicoLM 1.1B (local, zero dependency) through Ollama (local, larger
+          models) through Groq (cloud, fast) through Anthropic Claude (cloud, capable) through OpenRouter
+          (cloud, model diversity). Privacy-aware routing ensures sensitive data stays local.
+          Complexity-aware routing matches the right model to the task. Manual override always available.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">What is the tech stack?</h3>
+        <p class="text-nc-fg-dim text-sm leading-relaxed">
+          Go single binary. SQLite with FTS5 for full-text search. Bubble Tea terminal interface.
+          Obsidian-format Markdown vault. Telegram bot for remote access. Tauri v2 with SolidJS for the
+          desktop GUI (coming Q3 2026). No Electron. No Docker. No cloud dependency.
+        </p>
+      </div>
+
+    </div>
+  </Section>
+
+  <!-- Section 4: Pricing -->
+  <Section id="pricing">
+    <SectionHeader eyebrow="Pricing" title="Community and Pro" />
+    <div class="max-w-3xl mx-auto space-y-10">
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">What does the Community Edition include?</h3>
+        <p class="text-nc-fg-dim text-sm leading-relaxed">
+          All seven commanders at base features. Five projects, two email accounts, two vaults, two entities,
+          four providers (PicoLM, Ollama, Anthropic, Groq). Free forever. Proprietary freeware.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">What does Pro add?</h3>
+        <div class="text-nc-fg-dim text-sm leading-relaxed space-y-4">
+          <p>
+            Full Intelligence protocol depth. Fifteen projects, fifteen email accounts, fifteen vaults, five
+            entities, all five providers with intelligent auto-routing. Priority support.
+          </p>
+          <p>
+            Pro Standard: $19/month (USD). Founders' Rate: $12/month for the first 100 users, locked at that
+            price forever.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">What is the BYOK model?</h3>
+        <p class="text-nc-fg-dim text-sm leading-relaxed">
+          Bring Your Own Keys. You provide your own AI inference. PicoLM is built in at zero cost. Ollama
+          runs local models. Cloud providers (Groq, Anthropic, OpenRouter) use your own API keys. NC never
+          sees your keys, never routes through NC servers, never costs NC per inference.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">Why is CE free? How does NC make money?</h3>
+        <div class="text-nc-fg-dim text-sm leading-relaxed space-y-4">
+          <p>
+            Community Edition demonstrates the value of sovereign AI infrastructure. Pro unlocks full
+            Intelligence depth for operators who need it. The upgrade path is natural: use CE, experience the
+            commanders, want deeper reasoning. That is Pro.
+          </p>
+          <p>
+            CE is proprietary freeware, not open source. The sovereignty promise is delivered through
+            architecture (zero telemetry, local-first, verifiable), not source code access.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </Section>
+
+  <!-- Section 5: Methodology -->
+  <Section dark id="methodology">
+    <SectionHeader eyebrow="Methodology" title="How NC was built" />
+    <div class="max-w-3xl mx-auto space-y-10">
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">How was NC built?</h3>
+        <p class="text-nc-fg-dim text-sm leading-relaxed">
+          One founder. Five parallel Claude Code sessions. Nine months. 230,000+ lines of production Go,
+          60,400+ lines of test code, 91,200+ lines of project documentation across 268 documents.
+          The founder architects the system, designs specifications, writes structured orchestration prompts,
+          reviews gate reports, and verifies output by running the binary. Claude Code writes all Go code
+          across five parallel sessions with specific roles: backend, UI, integration, QA, and adversarial
+          review.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">What is the build harness?</h3>
+        <div class="text-nc-fg-dim text-sm leading-relaxed space-y-4">
+          <p>
+            Five AI sessions ship code faster than one human can review. The harness removes that ceiling.
+            Every commit hits automated CI across three platforms. Then Claude reviews every pull request
+            against the design specs. Only then does it merge. The quality floor is mechanical. It does not
+            depend on which session wrote the code.
+          </p>
+          <p>230,000 lines of Go. Every commit earned.</p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">Can a team scale this methodology?</h3>
+        <p class="text-nc-fg-dim text-sm leading-relaxed">
+          That is the point. The three-layer orchestration protocol, 268 documents of project knowledge, and
+          CI harness are all designed to be inherited by a team. A new team member, human or AI, can join any
+          construct and be productive within one session. The methodology is infrastructure, not tribal knowledge.
+        </p>
+      </div>
+
+    </div>
+  </Section>
+
+  <!-- Section 6: Category -->
+  <Section id="category">
+    <SectionHeader eyebrow="The Category" title="Sovereign AI" />
+    <div class="max-w-3xl mx-auto space-y-10">
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">What category does NC define?</h3>
+        <p class="text-nc-fg-dim text-sm leading-relaxed">
+          Sovereign AI. Not privacy marketing. Architecturally sovereign. Your hardware, your data, your keys,
+          your veto. Cloud vendors cannot build here because their revenue requires your data. Productivity
+          suites cannot build here because they own one silo each. Only a platform built to run on your
+          hardware from day one can converge all of it.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">What is the vision?</h3>
+        <p class="text-nc-fg-dim text-sm leading-relaxed">
+          Every knowledge worker will have AI specialists that know them, run on their hardware, and move with
+          them for life. NC is nine months into building that platform. The four-axis architecture is designed
+          to compound: more connected tools make every commander smarter, more Intelligence protocols deepen
+          every domain, and Knowledge Packs make the system immediately useful in new verticals.
+        </p>
+      </div>
+
+    </div>
+  </Section>
+
+  <!-- Section 7: Founder -->
+  <Section dark id="founder">
+    <SectionHeader eyebrow="Founder" title="Bradley C Hughes" />
+    <div class="max-w-3xl mx-auto space-y-10">
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">Who is the founder?</h3>
+        <p class="text-nc-fg-dim text-sm leading-relaxed">
+          Bradley C Hughes, 55, Sydney, Australia. 44 years in technology. First computer 1982, Microbee 16KB.
+          Started B.Inf.Tech at UTS in 1989. First webmaster at UTS Library in 1994. Founded Business Marketing
+          Systems (B2B digital agency, since 2009). Co-founded Blockchain Sydney (5,500+ members, approximately
+          200 events). Winner, UTS Startups AI Pitch Competition (November 2025).
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-nc-fg font-medium text-lg mb-3">What is the origin story?</h3>
+        <div class="text-nc-fg-dim text-sm leading-relaxed space-y-4">
+          <p>
+            Neural Commander was conceived as Project Nexus in mid-2025. The founder had been building with AI
+            tools for years and recognised that every AI assistant treats each session as disposable. The
+            architectural thinking started before a single line of Go was written.
+          </p>
+          <p>
+            In October 2025, a Windows system crash destroyed about ten hours of AI session context while the
+            founder was building a cryptocurrency trading system called Dexinator. The AI forgot critical
+            requirements. That wasn't the moment NC was born. It was the moment the thesis was proven right.
+            Six months later, NC is 230,000+ lines of production Go.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </Section>
+
+  <!-- CTA -->
+  <Section>
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-display text-3xl text-nc-fg mb-6">See the architecture in action</h2>
+      <p class="text-nc-fg-dim mb-8">
+        Seven commanders. Four memory layers. One daemon on your hardware.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <Button href="/commanders" variant="primary">Meet the Commanders</Button>
+        <Button href="/waitlist" variant="secondary">Join the Waitlist</Button>
+      </div>
+    </div>
+  </Section>
+
+</Layout>
