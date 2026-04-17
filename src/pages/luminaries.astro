@@ -1,0 +1,144 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import Card from '../components/Card.astro';
+import Badge from '../components/Badge.astro';
+import Button from '../components/Button.astro';
+
+const luminaries = [
+  {
+    initials: 'AK',
+    name: 'Andrej Karpathy',
+    role: 'Former Director of AI at Tesla. Co-founder of OpenAI.',
+    color: 'nc-accent',
+    signals: [
+      'Published "LLM Knowledge Bases" workflow describing Obsidian as an "IDE frontend" for compiled knowledge, with a filing loop where query results enhance the wiki for future queries. NC\'s Knowledge Commander Diderot and encrypted Obsidian vault implement exactly this pattern.',
+      'Explicitly stated in a recent podcast that he won\'t give AI agents access to his email and calendar because of privacy concerns. NC\'s privacy-gated Provider Gateway was built six months before this statement.',
+      'Described "Group 2" market segmentation: people who already know AI works and need better infrastructure to use it. That\'s NC\'s target market.',
+    ],
+    source: '@karpathy on X, YouTube, podcast appearances',
+  },
+  {
+    initials: 'HC',
+    name: 'Harrison Chase',
+    role: 'Founder, LangChain. Creator of Deep Agents.',
+    color: 'nc-gold',
+    signals: [
+      'Published "Your harness, your memory" arguing that agent memory is inseparable from the harness, and closed harnesses mean surrendering your agent\'s memory to a third party.',
+      'Identified Anthropic\'s Managed Agents and OpenAI\'s Codex as examples of memory lock-in behind proprietary APIs.',
+      'Advocated for open, self-hostable agent infrastructure. NC extends this further: not just self-hostable, but local-first. The data never leaves your machine unless you decide it should.',
+    ],
+    source: 'LangChain blog, X thread (April 2026)',
+  },
+  {
+    initials: 'PP',
+    name: 'Peter Pang',
+    role: 'Founder, CreaO. AI-first engineering pioneer.',
+    color: 'nc-warm',
+    signals: [
+      'Dismantled his entire engineering process and rebuilt it around AI. Unified codebase into a monorepo so AI could see the full picture.',
+      'Built a six-phase CI pipeline with three parallel AI code review passes on every commit and a self-healing feedback loop.',
+      'Published results: three to eight production deployments per day. Features conceived and shipped same day.',
+      'His insight: "The competitive advantage isn\'t the tools. It\'s the decision to redesign everything around them." NC\'s build harness is exactly this decision, scaled for a solo founder.',
+    ],
+    source: 'X post (13 April 2026, 1.4M views)',
+  },
+  {
+    initials: 'CC',
+    name: 'ClawChief',
+    role: 'Independent AI power user. Built a full executive assistant from markdown files and cron jobs.',
+    color: 'nc-secondary',
+    signals: [
+      'Created HEARTBEAT.md, a single file controlling assistant behaviour, priorities, and proactive schedules. This is a degraded version of NC\'s soul file architecture (Soul, Rulesets, Protocol, Wizard Data, Project Agent, Live Context).',
+      'Demonstrated proactive autonomy: assistant wakes via cron to prep the day, sweep the inbox, follow up on unanswered emails without being asked. NC\'s daemon architecture does this continuously, not periodically.',
+      'Published: "I didn\'t get the world\'s best assistant by asking better questions. I got it by giving it a better operating system." That sentence is NC\'s founding thesis.',
+    ],
+    source: 'Published configuration guide (April 2026)',
+  },
+  {
+    initials: 'SA',
+    name: 'Steph Ango',
+    role: 'CEO, Obsidian.',
+    color: 'nc-accent',
+    signals: [
+      'Published Agent Skills in January 2026, teaching AI agents to work with markdown vaults. Four independent signals (Karpathy, Ytscribe, Ango, NC) pointing to Obsidian-compatible markdown as the knowledge substrate.',
+      'Obsidian\'s local-first, zero-telemetry architecture aligns with NC\'s Sovereignty Filter. Obsidian is NC\'s first knowledge-layer Adjuvant.',
+    ],
+    source: 'Obsidian blog (January 2026)',
+  },
+];
+---
+
+<Layout title="AI Luminaries - Neural Commander">
+
+  <!-- Hero -->
+  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto text-center">
+      <Badge variant="accent" size="lg" class="mb-8">Frontier Builders</Badge>
+      <h1 class="font-display text-5xl sm:text-6xl shimmer-text leading-[1.08] mb-6">
+        The builders shaping what comes next
+      </h1>
+      <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
+        Neural Commander didn't emerge from a vacuum. These are the frontier AI builders whose
+        public thinking has independently validated the architectural patterns NC is built on.
+        We track their work, learn from their insights, and build where their ideas converge.
+      </p>
+    </div>
+  </section>
+
+  <!-- Luminary Cards -->
+  <Section dark>
+    <SectionHeader eyebrow="Luminaries" title="Independent signals, one direction" />
+    <div class="space-y-8 max-w-4xl mx-auto">
+      {luminaries.map((l) => (
+        <Card>
+          <div class="flex flex-col sm:flex-row sm:items-start gap-6">
+            <div class="flex-shrink-0">
+              <div class={`w-16 h-16 rounded-xl bg-${l.color}/15 border border-${l.color}/30 flex items-center justify-center`}>
+                <span class={`font-mono text-xl font-bold text-${l.color}`}>{l.initials}</span>
+              </div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2 mb-3">
+                <h3 class="text-nc-fg font-display text-xl">{l.name}</h3>
+              </div>
+              <p class="text-nc-fg-muted text-sm mb-4">{l.role}</p>
+              <div class="space-y-3">
+                {l.signals.map((signal) => (
+                  <div class="flex items-start gap-3">
+                    <span class="text-nc-accent mt-1 flex-shrink-0">&#9654;</span>
+                    <p class="text-nc-fg-dim text-sm leading-relaxed">{signal}</p>
+                  </div>
+                ))}
+              </div>
+              <p class="text-nc-fg-muted text-xs mt-4 font-mono">{l.source}</p>
+            </div>
+          </div>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Footer Disclaimer + Link -->
+  <Section>
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-display text-3xl text-nc-fg mb-6">Where the threads converge</h2>
+      <p class="text-nc-fg-dim mb-8 leading-relaxed">
+        Every builder on this page arrived at similar conclusions independently. Persistent memory.
+        Local-first sovereignty. Obsidian-compatible knowledge. Human governance. Harness as infrastructure.
+        Read how these signals map to what NC has already built.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+        <Button href="/convergence" variant="primary">Read the Convergence Thesis</Button>
+        <Button href="/waitlist" variant="secondary">Join the Waitlist</Button>
+      </div>
+      <p class="text-nc-fg-muted text-xs max-w-2xl mx-auto">
+        Neural Commander tracks frontier builder insights through our Luminary Intelligence protocol.
+        These profiles represent public analysis of publicly available thought leadership.
+        NC is not affiliated with any of the individuals listed.
+      </p>
+    </div>
+  </Section>
+
+</Layout>

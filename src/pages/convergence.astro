@@ -1,0 +1,196 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import Card from '../components/Card.astro';
+import Badge from '../components/Badge.astro';
+import Button from '../components/Button.astro';
+
+const signals = [
+  {
+    number: '01',
+    title: 'Persistent memory across sessions',
+    builders: ['Karpathy', 'Chase', 'ClawChief'],
+    builderDetail: 'Karpathy (filing loop), Chase (memory inseparable from harness), ClawChief (HEARTBEAT.md state)',
+    pattern: 'Every serious AI builder hits the same wall. AI tools forget everything between sessions. The builders who push past it all arrive at the same answer: persistent, structured memory that compounds over time.',
+    answer: 'Four memory layers. Commander hot memory, cold memory archive, Commander Room transcripts, and federated agent memory. Nothing is lost. Everything compounds.',
+  },
+  {
+    number: '02',
+    title: 'Local-first sovereignty',
+    builders: ['Karpathy', 'Chase', 'Ango'],
+    builderDetail: 'Karpathy (won\'t give agents his email), Chase (harness ownership), Ango (Obsidian\'s architecture)',
+    pattern: 'The most capable AI users are the most privacy-conscious. They understand that giving an AI tool access to your data means giving its provider access to your data. Self-hostable isn\'t enough. Local-first is the only architecture that guarantees sovereignty.',
+    answer: 'Go daemon on your hardware. SQLite database on your filesystem. ChaCha20-Poly1305 encrypted vault. Zero telemetry. Verifiable by network traffic analysis.',
+  },
+  {
+    number: '03',
+    title: 'Obsidian-compatible knowledge layer',
+    builders: ['Karpathy', 'Ango', 'Ytscribe'],
+    builderDetail: 'Karpathy (Obsidian as IDE frontend), Ango (Agent Skills), Ytscribe (output to Obsidian), NC (vault since month one)',
+    pattern: 'Four independent builders all pointed to Obsidian-format markdown as the right substrate for AI knowledge. Not a proprietary format. Not a cloud database. Plain text files you own, enriched by AI, readable by humans.',
+    answer: 'Obsidian-compatible encrypted vault as the foundational Adjuvant. Diderot (Knowledge Commander) curates it. Knowledge Packs extend it. Your knowledge, your format, your files.',
+  },
+  {
+    number: '04',
+    title: 'Human editorial governance',
+    builders: ['Karpathy', 'Pang', 'ClawChief'],
+    builderDetail: 'Karpathy (quality drift when LLM self-checks), Pang (three parallel review passes), ClawChief (operator approves all actions)',
+    pattern: 'When the AI writes your knowledge AND checks its own work, quality drifts. The LLM resolves contradictions based on statistical likelihood, not ground truth. Every builder who pushes quality eventually separates creation from review.',
+    answer: 'The Editorial Desk principle. Deterministic triage decides where to look. The LLM does editorial work. The operator approves every change. In the Commander Room, seven commanders debate but the operator holds veto and casting vote. NC will never make a decision without you.',
+  },
+  {
+    number: '05',
+    title: 'Harness as infrastructure, not scaffolding',
+    builders: ['Chase', 'Pang', 'ClawChief'],
+    builderDetail: 'Chase (harness owns memory), Pang (redesign everything around AI), ClawChief (the operating system IS the assistant)',
+    pattern: 'The harness isn\'t temporary tooling you remove when models get smarter. It\'s the load-bearing infrastructure that makes AI useful. The harness owns the memory, the routing, the governance, and the persistence. Without it, every AI session starts from zero.',
+    answer: 'NC is a self-sovereign AI intelligence harness. The word is deliberate. It channels power the operator already has access to (LLMs, local compute, their own data) and gives them control over direction and force. The harness is the product.',
+  },
+];
+
+const convergenceNodes = [
+  { label: 'Persistent Memory', builders: 'Karpathy · Chase · ClawChief', angle: 0 },
+  { label: 'Local-First Sovereignty', builders: 'Karpathy · Chase · Ango', angle: 72 },
+  { label: 'Obsidian Knowledge', builders: 'Karpathy · Ango · Ytscribe', angle: 144 },
+  { label: 'Human Governance', builders: 'Karpathy · Pang · ClawChief', angle: 216 },
+  { label: 'Harness as Infra', builders: 'Chase · Pang · ClawChief', angle: 288 },
+];
+---
+
+<Layout title="The Convergence - Neural Commander">
+
+  <!-- Hero -->
+  <section class="pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto text-center">
+      <Badge variant="gold" size="lg" class="mb-8">Convergence Thesis</Badge>
+      <h1 class="font-display text-5xl sm:text-6xl shimmer-text leading-[1.08] mb-6">
+        Every thread leads here.
+      </h1>
+      <p class="text-lg text-nc-fg-dim max-w-3xl mx-auto leading-relaxed">
+        The world's best AI builders are independently arriving at the same conclusions.
+        Persistent memory. Local-first sovereignty. Obsidian-compatible knowledge.
+        Human governance over AI output. Harness as infrastructure, not scaffolding.
+        They're describing the architecture. We've built it.
+      </p>
+    </div>
+  </section>
+
+  <!-- Convergence Map -->
+  <Section dark>
+    <SectionHeader eyebrow="The Pattern" title="Five signals, one destination" />
+    <div class="max-w-4xl mx-auto">
+      <div class="relative py-8">
+        <!-- Centre node -->
+        <div class="flex justify-center mb-12">
+          <div class="w-24 h-24 rounded-2xl bg-nc-accent/20 border-2 border-nc-accent/50 flex items-center justify-center shadow-lg shadow-nc-accent/10">
+            <span class="font-mono text-nc-accent text-sm font-bold">NC</span>
+          </div>
+        </div>
+        <!-- Signal nodes -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {convergenceNodes.map((node) => (
+            <div class="rounded-xl border border-nc-accent/20 bg-nc-accent/5 p-4 text-center">
+              <div class="text-nc-accent font-mono text-xs font-semibold uppercase tracking-wider mb-2">
+                {node.label}
+              </div>
+              <div class="w-8 h-px bg-nc-accent/30 mx-auto mb-2"></div>
+              <p class="text-nc-fg-muted text-xs">{node.builders}</p>
+            </div>
+          ))}
+        </div>
+        <p class="text-center text-nc-fg-muted text-sm mt-8">
+          Five architectural patterns. Independent builders. Same destination.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Five Convergence Signals -->
+  <Section>
+    <SectionHeader
+      eyebrow="The Five Signals"
+      title="Where the builders agree"
+      subtitle="Each signal maps an architectural pattern to the builders who independently validated it."
+    />
+    <div class="space-y-8 max-w-4xl mx-auto">
+      {signals.map((s) => (
+        <div class="rounded-xl border border-nc-border bg-nc-surface p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-6">
+            <span class="font-mono text-3xl font-bold text-nc-accent">{s.number}</span>
+            <div class="flex-1">
+              <h3 class="text-nc-fg font-display text-xl">{s.title}</h3>
+              <p class="text-nc-fg-muted text-xs font-mono mt-1">{s.builderDetail}</p>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <h4 class="text-nc-fg-muted font-mono text-xs uppercase tracking-wider mb-3">The Pattern</h4>
+              <p class="text-nc-fg-dim text-sm leading-relaxed">{s.pattern}</p>
+            </div>
+            <div>
+              <h4 class="text-nc-accent font-mono text-xs uppercase tracking-wider mb-3">NC's Answer</h4>
+              <p class="text-nc-fg-dim text-sm leading-relaxed">{s.answer}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- The Gap -->
+  <Section dark>
+    <SectionHeader
+      eyebrow="The Gap"
+      title="They described the architecture. We built it."
+    />
+    <div class="max-w-3xl mx-auto">
+      <div class="space-y-6 text-nc-fg-dim text-lg leading-relaxed">
+        <p>
+          Every builder on this page has solved one or two of these problems. Karpathy built a knowledge
+          system but not a harness. Chase built an open harness but not a local-first one. Pang built
+          a CI pipeline but not a multi-commander platform. ClawChief built a proactive assistant but
+          from duct tape and cron jobs.
+        </p>
+        <p>
+          None of them converged all five signals into one product. None of them built it to run on
+          your hardware with zero telemetry. None of them structured it as a four-axis platform where
+          each component compounds the value of the others.
+        </p>
+        <p class="text-nc-fg font-display text-2xl">
+          Neural Commander is where the threads meet.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- CTA -->
+  <Section>
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-display text-3xl text-nc-fg mb-6">See the architecture in action</h2>
+      <p class="text-nc-fg-dim mb-8">
+        Seven commanders. Four memory layers. One daemon on your hardware.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+        <Button href="/commanders" variant="primary">Read about the Commanders</Button>
+        <Button href="/waitlist" variant="secondary">Join the beta waitlist</Button>
+      </div>
+
+      <div class="flex items-center justify-center gap-4 mb-8">
+        <a href="/luminaries" class="text-nc-accent hover:text-nc-fg text-sm transition-colors">
+          &larr; Back to Luminaries
+        </a>
+      </div>
+
+      <p class="text-nc-fg-muted text-xs max-w-2xl mx-auto">
+        This analysis reflects publicly available thought leadership as of April 2026.
+        Neural Commander is not affiliated with any of the individuals referenced.
+      </p>
+      <p class="text-nc-fg-muted text-xs mt-2">
+        &copy; 2026 Artilect Ventures Pty Ltd. All Rights Reserved.
+      </p>
+    </div>
+  </Section>
+
+</Layout>
